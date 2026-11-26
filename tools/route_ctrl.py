@@ -289,16 +289,38 @@ for net, layer, w, p, q in base_t:
 for net, x, y, d in base_v:
     add_copper(net, [0, 1], Point(x, y).buffer(d / 2))
 
-# はんだを載せる表面のパッドの中にはビアを打たない（打つと穴埋めが要る。2026-11-27）
+# はんだを載せる表面のパッドの中にはビアを打たない（打つと穴埋めが要る。2026-11-27）。混んだ所で引けないときだけ NOVIA_T に緩める
 NOVIA = np.zeros((NY, NX), bool)
+NOVIA_T = np.zeros((NY, NX), bool)
+# 穴どうしの間隔（穴0.3mm、規則0.25mm → 中心で0.55mm）。ネットに関係なく効く
+HOLES = np.zeros((NY, NX), bool)
+
+
+def add_hole(x, y, dia=.3):
+    rr = raster(Point(x, y).buffer(dia / 2 + .25 + .15 + .01))
+    if rr is not None:
+        j0, i0, m = rr
+        HOLES[j0:j0 + m.shape[0], i0:i0 + m.shape[1]] |= m
+
+
+for t in b.GetTracks():
+    if t.Type() == pcbnew.PCB_VIA_T:
+        add_hole(t.GetPosition().x / 1e6, t.GetPosition().y / 1e6)
+for f in b.Footprints():
+    for p in f.Pads():
+        if p.GetDrillSizeX() > 0:
+            add_hole(p.GetPosition().x / 1e6, p.GetPosition().y / 1e6, p.GetDrillSizeX() / 1e6)
+for net_, x, y, d in base_v:
+    add_hole(x, y)
 for f in b.Footprints():
     for p in f.Pads():
         if p.GetDrillSizeX() == 0 and p.IsOnLayer(pcbnew.F_Paste):
             for q in poly_of(p, pcbnew.F_Cu):
-                rr = raster(q.buffer(VD / 2 + .05))
-                if rr is not None:
-                    j0, i0, m = rr
-                    NOVIA[j0:j0 + m.shape[0], i0:i0 + m.shape[1]] |= m
+                for arr, e in ((NOVIA, .35), (NOVIA_T, .05)):    # 0.35mmより近いとJLCでインクで塞げない
+                    rr = raster(q.buffer(VD / 2 + e))
+                    if rr is not None:
+                        j0, i0, m = rr
+                        arr[j0:j0 + m.shape[0], i0:i0 + m.shape[1]] |= m
 
 
 def blocked(net, key):
@@ -316,7 +338,7 @@ def astar(net, w, srcs, goal, tight=False):
     blk = blocked(net, "t4" if w > .3 else ("t2s" if tight else "t2"))
     blk |= ~shapely.contains_xy(BOARD.buffer(-(.3 + w / 2)), gx, gy)[None]
     vb = blocked(net, "vs" if tight else "v")
-    vblk = vb[0] | vb[1] | ~shapely.contains_xy(BOARD.buffer(-(.3 + VD / 2)), gx, gy) | NOVIA
+    vblk = vb[0] | vb[1] | ~shapely.contains_xy(BOARD.buffer(-(.3 + VD / 2)), gx, gy) | (NOVIA_T if tight else NOVIA) | HOLES
     isgoal = goal if callable(goal) else goal.__contains__
     D, prev, pq = {}, {}, []
     for s in srcs:
@@ -367,6 +389,7 @@ def emit(net, w, path):
                 add_copper(net, [a[0]], LineString([pts[k][1:], a[1:]]).buffer(w / 2))
             new_v.append([net, a[1], a[2], VD])
             add_copper(net, [0, 1], Point(a[1:]).buffer(VD / 2))
+            add_hole(a[1], a[2])
             k = n
         elif n + 1 == len(pts) or pts[n + 1][0] != c[0] or (round(pts[n + 1][1] - c[1], 3), round(pts[n + 1][2] - c[2], 3)) != (round(c[1] - a[1], 3), round(c[2] - a[2], 3)):
             if n > k:
@@ -435,6 +458,7 @@ for i, (ref, c) in enumerate((("TH2", 20.8), ("TH3", 40.2), ("TH1", 57.6))):
         new_t.append([ntc_net, "B.Cu", .2, p_, q_])
         add_copper(ntc_net, [1], LineString([p_, q_]).buffer(.1))
     new_v.append([ntc_net, c - 3.9, yb, VD])
+    add_hole(c - 3.9, yb)
     add_copper(ntc_net, [0, 1], Point(c - 3.9, yb).buffer(VD / 2))
 # GND・+3V3 の表面パッド（切り口の中）から内層へのビア。信号より先に場所を取る
 for net in ("GND", "+3V3"):
@@ -443,7 +467,7 @@ for net in ("GND", "+3V3"):
         if not pd["smd"] or 0 not in pd["shp"] or not (X0 + 1 < x < X1 and Y0 < y < Y1 - 1) or pd["ref"].startswith("NT") or pd["ref"] in ("R11", "R13", "R15"):    # シャントのGND端は横のGNDの島のビアで落とす
             continue
         # +3V3は内層にしか面が無いので、線もビアも無いパッドは全部。GNDは表面のベタがあるので切り口の近くだけ
-        if net == "GND" and not (in_cut(x, y) or any(a - 1 <= x <= c + 1 and b_ - 1 <= y <= d + 1 for a, b_, c, d in CUT_BOXES)):
+        if net == "GND" and not (in_cut(x, y) or pd["ref"] in MOVED or any(a - 1 <= x <= c + 1 and b_ - 1 <= y <= d + 1 for a, b_, c, d in CUT_BOXES)):
             continue
         sh = pd["shp"][0]
         if any(n2 == net and sh.distance(LineString([p, q])) < .01 for n2, l, w_, p, q in base_t + new_t if l == "F.Cu"):
@@ -457,7 +481,7 @@ for net in ("GND", "+3V3"):
         src = list(cells(Point(pd["x"], pd["y"]).buffer(.12), 0))
         far = pd["shp"][0].buffer(.35)
         vb = blocked(net, "v")
-        vok = ~(vb[0] | vb[1] | NOVIA)
+        vok = ~(vb[0] | vb[1] | NOVIA | HOLES)
 
         def goal(s, far=far, vok=vok):
             l, j, i = s
@@ -471,9 +495,11 @@ for net in ("GND", "+3V3"):
         emit(net, .25, path)
         new_v.append([net, round(X0 + i * S, 3), round(Y0 + j * S, 3), VD])
         add_copper(net, [0, 1], Point(X0 + i * S, Y0 + j * S).buffer(VD / 2))
+        add_hole(X0 + i * S, Y0 + j * S)
 
 # マイコンの右のピン8〜11（VBUS_SENSE・ISENSE_A・NTC_A・NTC_B）は出口を取り合うので、近い2本を先に、NTCを次に
-FIRST = ("/制御 (MCU・CAN・エンコーダ)/VBUS_SENSE", "/パワー段/ISENSE_A", "Net-(U3-PB9)", "Net-(U3-PB10)")    # LEDの2本も、NTCに道をふさがれないよう先に
+FIRST = ("/制御 (MCU・CAN・エンコーダ)/VBUS_SENSE", "/パワー段/ISENSE_A", "Net-(U3-PB9)", "Net-(U3-PB10)",
+         "Net-(U3-PB3)", "Net-(U3-PB4)", "Net-(U3-PB5)")    # LEDの2本も、NTCに道をふさがれないよう先に
 order = sorted(RER, key=lambda n: (n not in FIRST, "NTC" not in n, n in W40, n))
 for net in order:
     w = .4 if net in W40 else .2
@@ -508,6 +534,33 @@ for net in order:
 
 # GND・+3V3 の表面パッド（切り口の中）から内層へのビア
 all_t, all_v = prune(base_t + new_t, base_v + new_v, CUTN)
+
+
+def split_tees(ts):
+    """線の端が別の線の途中に乗っているとき、その別の線を端の点で2本に分ける（KiCadはT字の途中をつながりと見ない）"""
+    changed = True
+    while changed:
+        changed = False
+        for k, (net, layer, w, p, q) in enumerate(ts):
+            sg = LineString([p, q])
+            for k2, t2 in enumerate(ts):
+                if k2 == k or t2[0] != net or t2[1] != layer:
+                    continue
+                for e in (t2[3], t2[4]):
+                    pe = Point(e)
+                    if sg.distance(pe) < .01 and pe.distance(Point(p)) > .02 and pe.distance(Point(q)) > .02:
+                        ts[k] = [net, layer, w, p, tuple(e)]
+                        ts.append([net, layer, w, tuple(e), q])
+                        changed = True
+                        break
+                if changed:
+                    break
+            if changed:
+                break
+    return ts
+
+
+all_t = split_tees([list(t) for t in all_t])
 json.dump(dict(tracks=new_t, vias=new_v), open(os.path.join(BUILD, "routes_ctrl.json"), "w", encoding="utf-8"), ensure_ascii=False)
 for net, layer, w, p, q in all_t:
     t = pcbnew.PCB_TRACK(b)
@@ -525,5 +578,47 @@ for net, x, y, d in all_v:
     v.SetNet(b.FindNet(net))
     b.Add(v)
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+# ビアの無いGNDの島（表・裏）に、空いている所を探してビアを打つ（切り口の整理で古いGNDビアが消えた所など）
+gv = [Point(t.GetPosition().x / 1e6, t.GetPosition().y / 1e6) for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T and t.GetNetname() == "GND"]
+gv += [Point(p.GetPosition().x / 1e6, p.GetPosition().y / 1e6) for f in b.Footprints() for p in f.Pads() if p.GetNetname() == "GND" and p.GetDrillSizeX() > 0]
+vb = blocked("GND", "v")
+vok = ~(vb[0] | vb[1] | NOVIA | HOLES)
+added = 0
+for z in b.Zones():
+    if z.GetNetname() != "GND":
+        continue
+    for li, l in enumerate(LAY):
+        if not z.IsOnLayer(l):
+            continue
+        fp = z.GetFilledPolysList(l)
+        for k in range(fp.OutlineCount()):
+            ol = fp.Outline(k)
+            pg = Polygon([(ol.CPoint(j).x / 1e6, ol.CPoint(j).y / 1e6) for j in range(ol.PointCount())]).buffer(0)
+            if any(pg.contains(v) for v in gv):
+                continue
+            inner = pg.buffer(-(VD / 2 + .05))
+            if inner.is_empty:
+                continue
+            m = shapely.contains_xy(inner, gx, gy) & vok
+            js, is_ = np.nonzero(m)
+            if len(js) == 0:
+                print("  GND island without via", round(pg.centroid.x, 1), round(pg.centroid.y, 1))
+                continue
+            c0 = inner.centroid
+            n = int(np.argmin((X0 + is_ * S - c0.x) ** 2 + (Y0 + js * S - c0.y) ** 2))
+            x, y = round(X0 + is_[n] * S, 3), round(Y0 + js[n] * S, 3)
+            v = pcbnew.PCB_VIA(b)
+            v.SetPosition(V(x, y))
+            v.SetWidth(MM(VD))
+            v.SetDrill(MM(.3))
+            v.SetNet(b.FindNet("GND"))
+            b.Add(v)
+            gv.append(Point(x, y))
+            add_hole(x, y)
+            vok &= ~HOLES
+            added += 1
+if added:
+    print("GND stitching vias", added)
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 b.Save(OUT)
 print("new", len(new_t), "tracks", len(new_v), "vias; fails", fails)
