@@ -257,7 +257,7 @@ CUSTOM = {
 # ---------------------------------------------------------------- design
 FP = {
     "R0402": "Resistor_SMD:R_0402_1005Metric", "R0603": "Resistor_SMD:R_0603_1608Metric",
-    "R2512": "Resistor_SMD:R_2512_6332Metric",
+    "R2512": "Resistor_SMD:R_2512_6332Metric", "R1206": "Resistor_SMD:R_1206_3216Metric",
     "C0402": "Capacitor_SMD:C_0402_1005Metric", "C0603": "Capacitor_SMD:C_0603_1608Metric",
     "C0805": "Capacitor_SMD:C_0805_2012Metric", "C1206": "Capacitor_SMD:C_1206_3216Metric",
     "C1210": "Capacitor_SMD:C_1210_3225Metric", "CP10": "Capacitor_SMD:CP_Elec_10x10.5",
@@ -289,6 +289,7 @@ LCSC = {
     ("SS16", None): "C2481", ("22uH", None): "C83454", ("NTMFS5C628NLT1G", None): "C145537",
     ("0.5m", None): "C710260", ("10k NTC", None): "C13564", ("DRV8323RHRGZR", None): "C543035",
     ("1uF 50V", "C_1206_3216"): "C1848", ("SN74LVC1G17", None): "C2862344",
+    ("1", "R_1206_3216"): "C17928", ("4.7nF 50V", "C_0603_1608"): "C53987",
 }
 
 PAGES = {}    # page -> list of comps
@@ -440,7 +441,7 @@ for k, ph in enumerate("ABC"):
     _counts["C"] += 1
     tie(B, "VBUS~" + ph, (ox + 92, oy - 24))
     tie(B, "GND~" + ph, (ox + 40.54, oy + 42))
-block("FET温度検出 (NTCはFET近傍に配置)")
+block("FET温度検出 (TH1=C相 PB11、TH2=A相 PA2、TH3=B相 PA3。各相のFETの間に置く)")
 R(B, "10k", "+3V3", "NTC_SENSE", (365, 60))
 comp(B, "TH", "Device:Thermistor_NTC", "10k NTC", {"1": "NTC_SENSE", "2": "GND"}, (365, 77),
      0, "R0603", "NCP18XH103F03RB")
@@ -450,7 +451,7 @@ port(B, "NTC_SENSE", (385, 68.58), "R", "output")
 M = "ctrl"
 block("MCU")
 mcu = {"1": "+3V3", "2": NC, "3": NC, "4": NC, "5": "OSC_IN", "6": "OSC_OUT",
-       "7": "NRST", "8": "VBUS_SENSE", "9": "ISENSE_A", "10": NC, "11": NC,
+       "7": "NRST", "8": "VBUS_SENSE", "9": "ISENSE_A", "10": "NTC_A", "11": "NTC_B",
        "12": "ENC2_B", "13": "ENC2_Z", "14": "ENC2_A", "15": "ISENSE_B", "16": "ISENSE_C",
        "17": "DRV_CAL", "18": "DRV_EN", "19": "GND", "20": "+3V3", "21": "+3V3", "22": "LED1", "23": "GND",
        "24": "+3V3", "25": "NTC_SENSE", "26": "DRV_NFAULT", "27": "PWM_AL", "28": "PWM_BL",
@@ -617,6 +618,30 @@ C(M, "100nF", "+3V3", "GND", (302, 64))
 # エンコーダ端子のVCCのすぐ横に置く1µF（ケーブルから入るノイズ・ESD対策。2026-11-26）。番号がずれないよう最後に足す
 C(M, "1uF 50V", "ENC1_VCC", "GND", (58, 128), fp="C0603")
 C(M, "1uF 50V", "ENC2_VCC", "GND", (372, 128), fp="C0603")
+
+# ---- 2026-11-26 各FETのRCスナバと相ごとのNTC（40kHz駆動を想定）。部品番号がずれないよう最後に足す
+# スナバ: D-S間に 1Ω(1206) + 4.7nF(50V X7R 0603)。Coss 1700pF(25V)の約3倍。損失は CV²f = 4.7n×25.2²×40k = 0.12W/個（1206は0.25W）。
+# シミュ(sim/run_snub.py)ではVDSの跳ねは30〜32Vでほぼ変わらず、SPxの負側が-1.6→-1.1V（寄生2倍で-2.0→-1.5V）
+for k, ph in enumerate("ABC"):
+    block("%s相 ハーフブリッジ" % ph)
+    ox, oy = 225, 44 + 86 * k
+    R(B, "1", "VBUS~" + ph, "SNUB_%sH" % ph, (ox + 108, oy - 16), fp="R1206")
+    C(B, "4.7nF 50V", "SNUB_%sH" % ph, "PHASE_" + ph, (ox + 108, oy - 4), fp="C0603")
+    R(B, "1", "PHASE_" + ph, "SNUB_%sL" % ph, (ox + 108, oy + 14), fp="R1206")
+    C(B, "4.7nF 50V", "SNUB_%sL" % ph, "SHUNT_" + ph, (ox + 108, oy + 26), fp="C0603")
+# 温度: 相ごとに1個（高側と低側のFETの間に置く想定）。空きのADCは PA2(ADC1_IN3)・PA3(ADC1_IN4) の2本だけなので、
+# FET6個それぞれには付けられない。TH1（既存、PB11=NTC_SENSE）はC相、TH2はA相(PA2)、TH3はB相(PA3)。
+# 各ADC入力に100nF（FETの近くでスイッチングのノイズを拾うため。5kΩと100nFで0.5ms）
+block("FET温度検出 (TH1=C相 PB11、TH2=A相 PA2、TH3=B相 PA3。各相のFETの間に置く)")
+C(B, "100nF", "NTC_SENSE", "GND", (378, 77))
+for k, ph in enumerate("AB"):
+    y = 110 + 50 * k
+    R(B, "10k", "+3V3", "NTC_" + ph, (365, y))
+    comp(B, "TH", "Device:Thermistor_NTC", "10k NTC", {"1": "NTC_" + ph, "2": "GND"}, (365, y + 17),
+         0, "R0603", "NCP18XH103F03RB")
+    C(B, "100nF", "NTC_" + ph, "GND", (378, y + 17))
+    port(B, "NTC_" + ph, (385, y + 8.58), "R", "output")
+    port(M, "NTC_" + ph, (242, None), "R", "input")
 
 SHEETS = [("power", "電源"), ("bridge", "パワー段"), ("ctrl", "制御 (MCU・CAN・エンコーダ)")]
 PAPER = {"power": ("A3", 420, 297), "bridge": ("A3", 420, 297), "ctrl": ("A3", 420, 297)}
