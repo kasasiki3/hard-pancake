@@ -289,6 +289,18 @@ for net, layer, w, p, q in base_t:
 for net, x, y, d in base_v:
     add_copper(net, [0, 1], Point(x, y).buffer(d / 2))
 
+# はんだを載せる表面のパッドの中にはビアを打たない（打つと穴埋めが要る。2026-11-27）
+NOVIA = np.zeros((NY, NX), bool)
+for f in b.Footprints():
+    for p in f.Pads():
+        if p.GetDrillSizeX() == 0 and p.IsOnLayer(pcbnew.F_Paste):
+            for q in poly_of(p, pcbnew.F_Cu):
+                rr = raster(q.buffer(VD / 2 + .05))
+                if rr is not None:
+                    j0, i0, m = rr
+                    NOVIA[j0:j0 + m.shape[0], i0:i0 + m.shape[1]] |= m
+
+
 def blocked(net, key):
     c = cnt[key].copy()
     for k, li, j0, i0, m in own.get(net, []):
@@ -298,12 +310,13 @@ def blocked(net, key):
     return blk
 
 
-def astar(net, w, srcs, goal):
-    """goal はセルの集合か、(l, j, i) を受けて真偽を返す関数"""
-    blk = blocked(net, "t4" if w > .3 else ("t2s" if net in TIGHT else "t2"))
+def astar(net, w, srcs, goal, tight=False):
+    """goal はセルの集合か、(l, j, i) を受けて真偽を返す関数。tight: 余白を規則ぎりぎりにする"""
+    tight = tight or net in TIGHT
+    blk = blocked(net, "t4" if w > .3 else ("t2s" if tight else "t2"))
     blk |= ~shapely.contains_xy(BOARD.buffer(-(.3 + w / 2)), gx, gy)[None]
-    vb = blocked(net, "vs" if net in TIGHT else "v")
-    vblk = vb[0] | vb[1] | ~shapely.contains_xy(BOARD.buffer(-(.3 + VD / 2)), gx, gy)
+    vb = blocked(net, "vs" if tight else "v")
+    vblk = vb[0] | vb[1] | ~shapely.contains_xy(BOARD.buffer(-(.3 + VD / 2)), gx, gy) | NOVIA
     isgoal = goal if callable(goal) else goal.__contains__
     D, prev, pq = {}, {}, []
     for s in srcs:
@@ -418,7 +431,7 @@ for i, (ref, c) in enumerate((("TH2", 20.8), ("TH3", 40.2), ("TH1", 57.6))):
     nn = next(pd for lst in pads_by_net.values() for pd in lst if pd["ref"] == ref and pd["num"] == "1")
     ntc_net = next(n for n, lst in pads_by_net.items() if nn in lst)
     yb = round(65.2 + .6 * i, 2)
-    for p_, q_ in (((c - .825, 57.2), (c - 3.9, 57.2)), ((c - 3.9, 57.2), (c - 3.9, yb))):
+    for p_, q_ in (((c - 1.7, 57.35), (c - 3.9, 57.35)), ((c - 3.9, 57.35), (c - 3.9, yb))):
         new_t.append([ntc_net, "B.Cu", .2, p_, q_])
         add_copper(ntc_net, [1], LineString([p_, q_]).buffer(.1))
     new_v.append([ntc_net, c - 3.9, yb, VD])
@@ -427,7 +440,7 @@ for i, (ref, c) in enumerate((("TH2", 20.8), ("TH3", 40.2), ("TH1", 57.6))):
 for net in ("GND", "+3V3"):
     for pd in pads_by_net[net]:
         x, y = pd["x"], pd["y"]
-        if not pd["smd"] or 0 not in pd["shp"] or not (X0 + 1 < x < X1 and Y0 < y < Y1 - 1) or pd["ref"].startswith("NT"):
+        if not pd["smd"] or 0 not in pd["shp"] or not (X0 + 1 < x < X1 and Y0 < y < Y1 - 1) or pd["ref"].startswith("NT") or pd["ref"] in ("R11", "R13", "R15"):    # シャントのGND端は横のGNDの島のビアで落とす
             continue
         # +3V3は内層にしか面が無いので、線もビアも無いパッドは全部。GNDは表面のベタがあるので切り口の近くだけ
         if net == "GND" and not (in_cut(x, y) or any(a - 1 <= x <= c + 1 and b_ - 1 <= y <= d + 1 for a, b_, c, d in CUT_BOXES)):
@@ -444,7 +457,7 @@ for net in ("GND", "+3V3"):
         src = list(cells(Point(pd["x"], pd["y"]).buffer(.12), 0))
         far = pd["shp"][0].buffer(.35)
         vb = blocked(net, "v")
-        vok = ~(vb[0] | vb[1])
+        vok = ~(vb[0] | vb[1] | NOVIA)
 
         def goal(s, far=far, vok=vok):
             l, j, i = s
@@ -476,11 +489,20 @@ for net in order:
         rest.sort(key=lambda g: min(abs(a[1] - c[1]) + abs(a[2] - c[2]) for a in list(g[0])[:20] for c in tl))
         goal = rest.pop(0)
         path, _ = astar(net, w, list(tree), goal[0])
+        used = w
+        # 引けなければ、細い線（0.25mm）→ 余白を詰めた0.2mmの線で試す（SOT-23-6の真ん中のピンなど出口が狭い所）
+        for ww, tg in ((.25, False), (.2, True)):
+            if path is not None or (ww >= w and not tg):
+                continue
+            path, _ = astar(net, ww, list(tree), goal[0], tg)
+            if path is not None:
+                used = ww
+                print("  narrow", net, goal[1], ww, tg)
         if path is None:
             fails.append((net, goal[1]))
             print("  FAIL", net, goal[1])
             continue
-        emit(net, w, path)
+        emit(net, used, path)
         tree |= set(path) | goal[0]
     print(net, "ok")
 
