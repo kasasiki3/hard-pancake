@@ -1,9 +1,9 @@
-"""エンコーダ周り・リセット・LED・SWD・VBUS分圧を動かした後の配線（2026-11-26、KiCad 10付属のpythonで実行）。
+"""エンコーダ周り・リセット・LED・SWD・VBUS分圧、パワー段を動かした後の配線（2026-11-26、KiCad 10付属のpythonで実行）。
 
   <KiCad>/bin/python tools/gen_pcb.py place     配置 → build/placed.kicad_pcb
   <KiCad>/bin/python tools/route_ctrl.py        → kicad/pancake.kicad_pcb（新しく引いた線は build/routes_ctrl.json）
 
-tools/routes_92.json（92mm版の配線、51bbd18）を固定で入れ、動かした部品につながるネットだけ、右側（x>=CUT_X）とSWD端子の旧位置で切る。
+tools/routes_92.json（92mm版の配線、51bbd18）を固定で入れ、動かした部品につながるネットだけ、右側（x>=CUT_X）・SWD端子の旧位置・パワー段で切る。
 切り口から先の余り（どこにもつながらない線）を消し、残った塊とパッドを表裏2層の迷路法（route_enc.py と同じ）でつなぐ。
 GND・+3V3の表面パッドは、近くにビアを打って内層へ落とす。
 """
@@ -20,14 +20,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "tools", "build")
 OUT = os.path.join(ROOT, "kicad", "pancake.kicad_pcb")
 MOVED = ("U4", "U5", "R21", "R22", "R23", "R24", "R25", "R26", "U7", "U8", "U9", "C48", "JP5", "JP6", "J7", "SW1", "D4", "D5",
-         "R19", "R20", "R1", "J5", "J6", "C49", "C50")
+         "R19", "R20", "R1", "J5", "J6", "C49", "C50") + tuple(
+    # 2026-11-26 パワー段を横並びに作り直した（スナバ・相ごとのNTCも追加）
+    "Q1 Q2 Q3 Q4 Q5 Q6 R11 R13 R15 C45 C46 C47 NT1 NT2 NT3 NT4 NT5 NT6 J2 J3 J4 TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 "
+    "R31 R32 R33 R34 R35 R36 R37 R38 C51 C52 C53 C54 C55 C56 C57 C58 C59 TH1 TH2 TH3".split())
 PLANE = ("GND", "+3V3", "VBUS")
 CUT_X = 70.4
-CUT_BOXES = [(59.3, 1.5, 73.3, 8.8)]   # SWD端子の旧位置
+CUT_BOXES = [(59.3, 1.5, 73.3, 8.8),   # SWD端子の旧位置
+             (10, 39.05, 72, 68),   # パワー段（DRVからの束は y=39 でつなぐ）
+             (65.3, 14.5, 68.6, 19.2)]   # マイコンの右（PA2・PA3を出すため、隣のISENSE_A等も引き直す）
+EXTRA = ("/パワー段/ISENSE_A",)
 W40 = ("+5V", "Net-(J5-Pin_1)", "Net-(J6-Pin_1)", "/制御 (MCU・CAN・エンコーダ)/SWD_5V")
 CLR = .2
 VD = .5
-X0, Y0, X1, Y1 = 46.0, .5, 91.4, 55.0
+X0, Y0, X1, Y1 = 10.0, .5, 91.4, 67.8
 S = .1
 NX, NY = int((X1 - X0) / S) + 1, int((Y1 - Y0) / S) + 1
 LAY = [pcbnew.F_Cu, pcbnew.B_Cu]
@@ -70,7 +76,7 @@ def raster(q):
 
 b = pcbnew.LoadBoard(os.path.join(BUILD, "placed.kicad_pcb"))
 nets_of_moved = {p.GetNetname() for f in b.Footprints() if f.GetReference() in MOVED for p in f.Pads()}
-RER = sorted(n for n in nets_of_moved if n and n not in PLANE and not n.startswith("unconnected-"))
+RER = sorted(n for n in nets_of_moved | set(EXTRA) if n and n not in PLANE and not n.startswith("unconnected-"))
 CUTN = set(RER) | set(PLANE)
 print("reroute", len(RER), RER)
 
@@ -132,7 +138,7 @@ def prune(tracks, vias, nets):
         add_t = []
         while True:
             segs = [LineString([p, q]) for _, _, _, p, q in ts]
-            drop_t, drop_v = set(), set()
+            drop_t, drop_v, shrink = set(), set(), {}
             for k, (_, layer, w, p, q) in enumerate(ts):
                 li = LN.index(layer)
                 for e in (p, q):
@@ -145,7 +151,23 @@ def prune(tracks, vias, nets):
                     ok = ok or any(l2 == li and sg.distance(pt) < w2 / 2 - .02 for l2, sg, w2 in fixed_t.get(net, []))
                     ok = ok or any(pt.distance(Point(x, y)) < d / 2 + .01 for x, y, d in fixed_v.get(net, []))
                     if not ok:
-                        drop_t.add(k)
+                        # 途中に別の線の端・ビアがつながっていれば、そこまで縮める（まるごと消すと、つながりが切れる）
+                        sg = segs[k]
+                        cand = [Point(t2[3]) for k2, t2 in enumerate(ts) if k2 != k and t2[1] == layer for _ in (0,)
+                                if sg.distance(Point(t2[3])) < .02] + \
+                               [Point(t2[4]) for k2, t2 in enumerate(ts) if k2 != k and t2[1] == layer if sg.distance(Point(t2[4])) < .02] + \
+                               [Point(x, y) for _, x, y, d in vs if sg.distance(Point(x, y)) < .02]
+                        cand = [c_ for c_ in cand if c_.distance(pt) > .02]
+                        if cand:
+                            c_ = min(cand, key=lambda c_: c_.distance(pt))
+                            nt = list(ts[k])
+                            nt[3 if e is p else 4] = (round(c_.x, 4), round(c_.y, 4))
+                            if Point(nt[3]).distance(Point(nt[4])) > .01:
+                                shrink[k] = nt
+                            else:
+                                drop_t.add(k)
+                        else:
+                            drop_t.add(k)
                         break
             for k, (_, x, y, d) in enumerate(vs):
                 pt = Point(x, y)
@@ -165,9 +187,9 @@ def prune(tracks, vias, nets):
                                 e = min((ts[k2][3], ts[k2][4]), key=lambda e: pt.distance(Point(e)))
                                 if pt.distance(Point(e)) > .005:
                                     add_t.append([net, LN[li], ts[k2][2], (x, y), tuple(e)])
-            if not drop_t and not drop_v:
+            if not drop_t and not drop_v and not shrink:
                 break
-            ts = [t for k, t in enumerate(ts) if k not in drop_t] + add_t
+            ts = [shrink.get(k, t) for k, t in enumerate(ts) if k not in drop_t] + add_t
             add_t = []
             vs = [v for k, v in enumerate(vs) if k not in drop_v]
         keep_t += ts
@@ -207,7 +229,10 @@ for n in RER:
 print("base", len(base_t), "tracks", len(base_v), "vias")
 
 # 障害物の数え上げ（太さごと）。セルを覆う他ネットの銅の数が0なら通れる
-SIZES = {"t2": CLR + .1, "t4": CLR + .2, "v": CLR + VD / 2}
+SIZES = {"t2": CLR + .1, "t4": CLR + .2, "v": CLR + VD / 2,
+         # 規則（0.15mm）に格子の丸めの分だけ足した余白。マイコンの右のピン8〜11の出口だけで使う
+         "t2s": .17 + .1, "vs": .17 + VD / 2}
+TIGHT = ("/制御 (MCU・CAN・エンコーダ)/VBUS_SENSE", "/パワー段/ISENSE_A", "/パワー段/NTC_A", "/パワー段/NTC_B")
 cnt = {k: np.zeros((2, NY, NX), np.int16) for k in SIZES}
 own = {}   # net -> [(size, li, j0, i0, m)]
 
@@ -232,6 +257,18 @@ for f in b.Footprints():
         if not p.GetNetname():
             for li, l in enumerate(LAY):
                 for q in poly_of(p, l):
+                    add_copper("", [li], q)
+# パワー段の中（FETの列とHFループ・SHの帯）には、ルーターが引く信号線を通さない。ゲート・検出線の束は gen_pcb.py で固定済み。
+# 相の中心は gen_pcb.py の COLS と同じ。表面はモーターパッドまで、裏面はFETの下まで（NTCのビアは y=57.2 なので裏面から外へ出られる）
+for c in (20.8, 40.2, 57.6):
+    add_copper("", [0], box(c - 8.7, 43.6, c + 8.7, 64.8))
+    add_copper("", [1], box(c - 6.5, 43.6, c + 6.5, 56.6))
+# フットプリントの銅の図形（ネットタイのパッドの間の銅など）。パッドではないので別に足す
+for f in b.Footprints():
+    for g in f.GraphicalItems():
+        for li, l in enumerate(LAY):
+            if g.IsOnLayer(l):
+                for q in poly_of(g, l):
                     add_copper("", [li], q)
 for n, lst in zones_by_net.items():
     if n in ("GND", "GND_ISO"):
@@ -263,9 +300,9 @@ def blocked(net, key):
 
 def astar(net, w, srcs, goal):
     """goal はセルの集合か、(l, j, i) を受けて真偽を返す関数"""
-    blk = blocked(net, "t4" if w > .3 else "t2")
+    blk = blocked(net, "t4" if w > .3 else ("t2s" if net in TIGHT else "t2"))
     blk |= ~shapely.contains_xy(BOARD.buffer(-(.3 + w / 2)), gx, gy)[None]
-    vb = blocked(net, "v")
+    vb = blocked(net, "vs" if net in TIGHT else "v")
     vblk = vb[0] | vb[1] | ~shapely.contains_xy(BOARD.buffer(-(.3 + VD / 2)), gx, gy)
     isgoal = goal if callable(goal) else goal.__contains__
     D, prev, pq = {}, {}, []
@@ -343,7 +380,14 @@ def groups(net):
         if n2 == net:
             li = LN.index(layer)
             items.append(({li: LineString([p, q]).buffer(w / 2)}, cells(LineString([p, q]).buffer(.06), li), None))
-    for n2, x, y, d in base_v + new_v:
+    # 同じネットのゾーン（SH・SPのベタなど）の上のパッドは、すでにつながっている
+    for li, pg in zones_by_net.get(net, []):
+        items.append(({li: pg}, cells(pg.buffer(-.3), li), None))
+    # gen_pcb.py の固定の線・ビア（束やパッド内のビア）もつながりに入れる
+    for li, sg, w in fixed_t.get(net, []):
+        items.append(({li: sg.buffer(w / 2)}, cells(sg.buffer(.06), li), None))
+    fv = [(net, x, y, d) for x, y, d in fixed_v.get(net, [])]
+    for n2, x, y, d in base_v + new_v + fv:
         if n2 == net:
             c = Point(x, y).buffer(d / 2)
             items.append(({0: c, 1: c}, cells(Point(x, y).buffer(.12), 0) | cells(Point(x, y).buffer(.12), 1), None))
@@ -368,11 +412,22 @@ def groups(net):
 
 
 fails = []
+# NTCの線の出口の下書き: 裏面でFETの列の下を左へ、モーターパッドの左を下り、下端で表面へ（相ごとに高さをずらして重ねない）。
+# 使われなかった部分は最後の整理で消える
+for i, (ref, c) in enumerate((("TH2", 20.8), ("TH3", 40.2), ("TH1", 57.6))):
+    nn = next(pd for lst in pads_by_net.values() for pd in lst if pd["ref"] == ref and pd["num"] == "1")
+    ntc_net = next(n for n, lst in pads_by_net.items() if nn in lst)
+    yb = round(65.2 + .6 * i, 2)
+    for p_, q_ in (((c - .825, 57.2), (c - 3.9, 57.2)), ((c - 3.9, 57.2), (c - 3.9, yb))):
+        new_t.append([ntc_net, "B.Cu", .2, p_, q_])
+        add_copper(ntc_net, [1], LineString([p_, q_]).buffer(.1))
+    new_v.append([ntc_net, c - 3.9, yb, VD])
+    add_copper(ntc_net, [0, 1], Point(c - 3.9, yb).buffer(VD / 2))
 # GND・+3V3 の表面パッド（切り口の中）から内層へのビア。信号より先に場所を取る
 for net in ("GND", "+3V3"):
     for pd in pads_by_net[net]:
         x, y = pd["x"], pd["y"]
-        if not pd["smd"] or 0 not in pd["shp"] or not (X0 + 1 < x < X1 and Y0 < y < Y1 - 1):
+        if not pd["smd"] or 0 not in pd["shp"] or not (X0 + 1 < x < X1 and Y0 < y < Y1 - 1) or pd["ref"].startswith("NT"):
             continue
         # +3V3は内層にしか面が無いので、線もビアも無いパッドは全部。GNDは表面のベタがあるので切り口の近くだけ
         if net == "GND" and not (in_cut(x, y) or any(a - 1 <= x <= c + 1 and b_ - 1 <= y <= d + 1 for a, b_, c, d in CUT_BOXES)):
@@ -404,7 +459,9 @@ for net in ("GND", "+3V3"):
         new_v.append([net, round(X0 + i * S, 3), round(Y0 + j * S, 3), VD])
         add_copper(net, [0, 1], Point(X0 + i * S, Y0 + j * S).buffer(VD / 2))
 
-order = sorted(RER, key=lambda n: (n in W40, n))
+# マイコンの右のピン8〜11（VBUS_SENSE・ISENSE_A・NTC_A・NTC_B）は出口を取り合うので、近い2本を先に、NTCを次に
+FIRST = ("/制御 (MCU・CAN・エンコーダ)/VBUS_SENSE", "/パワー段/ISENSE_A", "Net-(U3-PB9)", "Net-(U3-PB10)")    # LEDの2本も、NTCに道をふさがれないよう先に
+order = sorted(RER, key=lambda n: (n not in FIRST, "NTC" not in n, n in W40, n))
 for net in order:
     w = .4 if net in W40 else .2
     gs = groups(net)
