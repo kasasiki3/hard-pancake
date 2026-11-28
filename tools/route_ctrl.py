@@ -264,6 +264,8 @@ for f in b.Footprints():
 for c in (20.8, 40.2, 57.6):
     add_copper("", [0], box(c - 8.7, 43.6, c + 8.7, 64.8))
     add_copper("", [1], box(c - 6.5, 43.6, c + 6.5, 56.6))
+# 2026-11-28 C相のシャントのGND端の島（パッド2の右と下のビア、gen_pcb.py の SHUNT_GND_C）。NTCの線を島の外（右）へ出す
+add_copper("", [0], box(63.9, 43.6, 68.6, 50.2))
 # フットプリントの銅の図形（ネットタイのパッドの間の銅など）。パッドではないので別に足す
 for f in b.Footprints():
     for g in f.GraphicalItems():

@@ -257,7 +257,8 @@ CUSTOM = {
 # ---------------------------------------------------------------- design
 FP = {
     "R0402": "Resistor_SMD:R_0402_1005Metric", "R0603": "Resistor_SMD:R_0603_1608Metric",
-    "R2512": "Resistor_SMD:R_2512_6332Metric", "R1206": "Resistor_SMD:R_1206_3216Metric",
+    "R2512": "pancake:RLM25_Shunt_Pad3.1x4.0mm",    # シャント専用（RLM25の推奨ランド、2026-11-28 査読r1128の#1）
+    "R1206": "Resistor_SMD:R_1206_3216Metric",
     "C0402": "Capacitor_SMD:C_0402_1005Metric", "C0603": "Capacitor_SMD:C_0603_1608Metric",
     "C0805": "Capacitor_SMD:C_0805_2012Metric", "C1206": "Capacitor_SMD:C_1206_3216Metric",
     "C1210": "Capacitor_SMD:C_1210_3225Metric", "CP10": "Capacitor_SMD:CP_Elec_10x10.5",

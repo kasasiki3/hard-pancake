@@ -63,3 +63,24 @@ fp("MotorPad_6x6_moteus", "exclude_from_pos_files exclude_from_bom", 3.1, pads)
 pads = [("1", "circle", 0, 0, 5.45, 3.2)]
 pads += [("1", "circle", 2.2 * math.cos(k * math.pi / 4), 2.2 * math.sin(k * math.pi / 4), .46, .3) for k in range(8)]
 fp("M3_Mount_moteus", "exclude_from_pos_files exclude_from_bom", 2.9, pads)
+
+# 電流検出のシャント RLM25FEGMR50M（TA-I RLMシリーズ、2026-11-28 査読r1128の#1）。
+# 仕様書（datasheet/RLM25FEGMR50M(シャント).pdf）p.3「6. Recommended Solder Pad Dimension」の0.5〜0.75mΩ:
+# パッド b=3.1mm（電流の向き）× a=4.0mm、パッドの隙間 L=1.3mm（中心間4.4mm）。本体は p.1 の 6.4×3.2mm、電極 C=2.6mm。
+# 原点は本体の中心（JLCのCPLの中心）。汎用の2512（1.225×3.35、隙間4.7mm）では電極2.6mmのうち0.85mmしか乗らなかった
+N = "RLM25_Shunt_Pad3.1x4.0mm"
+u.n = 0
+o = ['(footprint "%s" (version 20240108) (generator "gen") (layer "F.Cu")' % N,
+     '(descr "TA-I RLM25 2512 metal shunt 0.5-0.75mOhm, recommended pad a=4.0 b=3.1 L=1.3 (TRLM-256Z001A p.3)") (attr smd)',
+     '(property "Reference" "REF**" (at 0 -3 0) (layer "F.SilkS") %s (effects (font (size 1 1) (thickness 0.15))))' % u(),
+     '(property "Value" "%s" (at 0 3 0) (layer "F.Fab") %s (effects (font (size 1 1) (thickness 0.15))))' % (N, u()),
+     '(fp_rect (start -3.2 -1.6) (end 3.2 1.6) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab") %s)' % u(),
+     # 電極（端から2.6mm）の境目
+     '(fp_line (start -0.6 -1.6) (end -0.6 1.6) (stroke (width 0.1) (type solid)) (layer "F.Fab") %s)' % u(),
+     '(fp_line (start 0.6 -1.6) (end 0.6 1.6) (stroke (width 0.1) (type solid)) (layer "F.Fab") %s)' % u(),
+     # 外形の余白は0.15mm（A相とB相のシャントはGND側のパッドどうしが0.5mmで向き合うので、0.25mmだと重なる）
+     '(fp_rect (start -3.9 -2.15) (end 3.9 2.15) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") %s)' % u()]
+for num, x in (("1", -2.2), ("2", 2.2)):
+    o.append('(pad "%s" smd rect (at %s 0) (size 3.1 4.0) (layers "F.Cu" "F.Paste" "F.Mask") %s)' % (num, x, u()))
+o.append(")")
+open(os.path.join(PRETTY, N + ".kicad_mod"), "w", encoding="utf-8", newline=chr(10)).write(chr(10).join(o) + chr(10))

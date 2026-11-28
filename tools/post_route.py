@@ -1,7 +1,7 @@
 """route_ctrl.py の後の仕上げ（2026-11-28、KiCad 10付属のpythonで実行）。何度実行しても同じ結果。
 
 1. In2のVBUSのベタのうち、裏面の束（ゲート・検出線）の真下をGNDにする。
-2. gen_pcb.py で後から変えた所（スナバのC–R間の線0.9mm、A–BのシャントのGND端のビア3本）を、配線を引き直さずに今の基板へ入れる。
+2. gen_pcb.py で後から変えた所（スナバのC–R間の線0.9mm）を、配線を引き直さずに今の基板へ入れる。
 
   <KiCad>/bin/python tools/route_ctrl.py   → kicad/pancake.kicad_pcb
   <KiCad>/bin/python tools/post_route.py   → 同じファイルを上書き
@@ -33,17 +33,7 @@ tracks = list(b.GetTracks())
 for t in tracks:
     if t.Type() == pcbnew.PCB_TRACE_T and re.fullmatch(r"Net-\(C5[1-6]-Pad1\)", t.GetNetname()):
         t.SetWidth(MM(0.9))
-# A–BのシャントのGND端のビア（gen_pcb.py と同じ位置。無ければ足す）
-gnd_net = b.FindNet("GND")
-have = {(round(t.GetPosition().x / 1e6, 2), round(t.GetPosition().y / 1e6, 2)) for t in tracks if t.Type() == pcbnew.PCB_VIA_T}
-for y in (48.2, 49.0, 49.8):
-    if (30.5, y) not in have:
-        v = pcbnew.PCB_VIA(b)
-        v.SetPosition(pcbnew.VECTOR2I(MM(30.5), MM(y)))
-        v.SetWidth(MM(.5))
-        v.SetDrill(MM(.3))
-        v.SetNet(gnd_net)
-        b.Add(v)
+# A–BのシャントのGND端のビアは gen_pcb.py の SHUNT_GND_AB で入る（2026-11-28 専用ランドにして位置を変えたので、ここでは足さない）
 for z in [z for z in b.Zones() if z.GetZoneName() == NAME]:
     b.Delete(z)
 
@@ -89,4 +79,29 @@ for g in getattr(area, "geoms", [area]):
     print("zone %d: bounds %s area %.1f mm2" % (n, [round(v, 1) for v in g.bounds], g.area))
 
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+# GNDのビア・穴のパッドを1つも含まない片は、どこにもつながらない島になるので作らない（そこはVBUSのまま）。
+# 2026-11-28 NTCの線の引き直しで、VBUSの右端（x≈70）の上を通る短い線の下に2mm²の島ができた
+from shapely.geometry import Point
+gp = [Point(t.GetPosition().x / 1e6, t.GetPosition().y / 1e6) for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T and t.GetNetname() == "GND"]
+gp += [Point(p.GetPosition().x / 1e6, p.GetPosition().y / 1e6) for f in b.Footprints() for p in f.Pads() if p.GetNetname() == "GND" and p.GetDrillSizeX() > 0]
+
+
+def fills(z):
+    fp = z.GetFilledPolysList(pcbnew.In2_Cu)
+    return [Polygon([(fp.Outline(k).CPoint(j).x / 1e6, fp.Outline(k).CPoint(j).y / 1e6) for j in range(fp.Outline(k).PointCount())]).buffer(0)
+            for k in range(fp.OutlineCount())]
+
+
+# 他のIn2のGND（y<35.6 と y>49.7 のベタ）に重なっていればつながっている
+other = [q for z in b.Zones() if z.GetNetname() == "GND" and z.IsOnLayer(pcbnew.In2_Cu) and z.GetZoneName() != NAME for q in fills(z)]
+drop = []
+for z in [z for z in b.Zones() if z.GetZoneName() == NAME]:
+    pg = fills(z)
+    if not any(q.buffer(.01).contains(v) for q in pg for v in gp) and not any(q.distance(o) < .01 for q in pg for o in other):
+        drop.append(z)
+for z in drop:
+    print("drop isolated zone", [round(v / 1e6, 1) for v in (z.GetBoundingBox().GetLeft(), z.GetBoundingBox().GetTop(), z.GetBoundingBox().GetRight(), z.GetBoundingBox().GetBottom())])
+    b.Delete(z)
+if drop:
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 b.Save(PCB)
