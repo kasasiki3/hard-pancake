@@ -646,6 +646,13 @@ for k, ph in enumerate("AB"):
     port(B, "NTC_" + ph, (385, y + 8.58), "R", "output")
     port(M, "NTC_" + ph, (242, None), "R", "input")
 
+# ---- 2026-11-28 C45〜C47に並列の1µF（同じC28323）。高周波のループ（C→高側→低側→SP）のコンデンサの誘導分を下げる。
+# 置き場所はC45〜C47のすぐ上（2mm遠い）。部品番号がずれないよう最後に足す（C60=A、C61=B、C62=C）
+for k, ph in enumerate("ABC"):
+    block("%s相 ハーフブリッジ" % ph)
+    ox, oy = 225, 44 + 86 * k
+    C(B, "1uF 50V", "VBUS~" + ph, "SHUNT_" + ph, (ox + 85, oy + 24), fp="C0805")
+
 SHEETS = [("power", "電源"), ("bridge", "パワー段"), ("ctrl", "制御 (MCU・CAN・エンコーダ)")]
 PAPER = {"power": ("A3", 420, 297), "bridge": ("A3", 420, 297), "ctrl": ("A3", 420, 297)}
 

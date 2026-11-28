@@ -2,6 +2,7 @@
 
   <KiCad>/bin/python tools/gen_pcb.py place     配置 → build/placed.kicad_pcb
   <KiCad>/bin/python tools/route_ctrl.py        → kicad/pancake.kicad_pcb（新しく引いた線は build/routes_ctrl.json）
+  <KiCad>/bin/python tools/post_route.py        仕上げ: 束の下のIn2をGND・後から変えた線とビア（2026-11-28〜、同じファイルを上書き）
 
 tools/routes_92.json（92mm版の配線、51bbd18）を固定で入れ、動かした部品につながるネットだけ、右側（x>=CUT_X）・SWD端子の旧位置・パワー段で切る。
 切り口から先の余り（どこにもつながらない線）を消し、残った塊とパッドを表裏2層の迷路法（route_enc.py と同じ）でつなぐ。
@@ -22,7 +23,7 @@ OUT = os.path.join(ROOT, "kicad", "pancake.kicad_pcb")
 MOVED = ("U4", "U5", "R21", "R22", "R23", "R24", "R25", "R26", "U7", "U8", "U9", "C48", "JP5", "JP6", "J7", "SW1", "D4", "D5",
          "R19", "R20", "R1", "J5", "J6", "C49", "C50") + tuple(
     # 2026-11-26 パワー段を横並びに作り直した（スナバ・相ごとのNTCも追加）
-    "Q1 Q2 Q3 Q4 Q5 Q6 R11 R13 R15 C45 C46 C47 NT1 NT2 NT3 NT4 NT5 NT6 J2 J3 J4 TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 "
+    "Q1 Q2 Q3 Q4 Q5 Q6 R11 R13 R15 C45 C46 C47 C60 C61 C62 NT1 NT2 NT3 NT4 NT5 NT6 J2 J3 J4 TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 "
     "R31 R32 R33 R34 R35 R36 R37 R38 C51 C52 C53 C54 C55 C56 C57 C58 C59 TH1 TH2 TH3".split())
 PLANE = ("GND", "+3V3", "VBUS")
 CUT_X = 70.4
