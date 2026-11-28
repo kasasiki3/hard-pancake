@@ -192,6 +192,28 @@ PLACE = {
 # 上の真ん中にC45（VBUS–SP）を渡して「C45→高側→SH→低側→SP→C45」のループをFETの外形まで小さくする。
 # シャントは低側のソースの上に横向き、GND端は真下のビアで内層へ。スナバはFETの外側に縦、NTCは2つのFETの間の下（SHの上）
 NTC_REF = {"A": "TH2", "B": "TH3", "C": "TH1"}
+# 検出線の取り出し（2026-11-28 査読r1128の#2）。仕様書p.3の図のとおり、各パッドの内側の縁（隙間の側）の、パッドの高さの真ん中（y=45.8）から取る。
+# ネットタイ（0.5mmの丸パッド2つ、中心間1mm）のシャント側（2番）をパッドの縁に0.1mm重ね（中心が縁から0.1mm内側）、
+# 検出側（1番）を45°で隙間へ出す。SPとSNの検出側は上下に分け、ビアは隙間の上（y=44.35）と下（47.25）、パッドから0.4mm。
+# 上へ出すのは、裏面で束のレーンへ先に曲がる方（A・CはSP、BはSN）
+SENSE_Y, VIA_UP, VIA_DN = 45.8, 44.35, 47.25
+
+
+def NT_PINS(X, sx):
+    """[(SPの2番, SPの1番), (SNの2番, SNの1番)] の座標"""
+    k = .5 ** .5
+    u = 1 if sx > 0 else -1    # +1: SPが上
+    sp = ((X(SX - .75), SENSE_Y), (X(SX - .75 + k), SENSE_Y - k * u))
+    sn = ((X(SX + .75), SENSE_Y), (X(SX + .75 - k), SENSE_Y + k * u))
+    return sp, sn
+
+
+def nt_place(p2, p1):
+    """2番が p2、1番が p1 に来る (x, y, 回転)。ネットタイの1番は (-0.5, 0)"""
+    cx, cy = (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2
+    return (round(cx, 4), round(cy, 4), round(math.degrees(math.atan2(p1[1] - cy, -(p1[0] - cx))), 3))
+
+
 for i, (ph, c) in enumerate(COLS.items()):
     n = lambda p, base, step: p + str(base + step * i)
     sx, L = MIRROR[ph], LANE[ph]
@@ -202,7 +224,7 @@ for i, (ph, c) in enumerate(COLS.items()):
         n("C", 45, 1): (c, 47.9, 0 if sx > 0 else 180),
         # 2026-11-28 C45〜C47に並列の1µF（すぐ上。SPの銅をシャントのパッドまで上へ伸ばす）
         n("C", 60, 1): (c, 45.9, 0 if sx > 0 else 180),
-        n("NT", 1, 2): (X(3.3), 48.1, 90), n("NT", 2, 2): (X(8.3), 48.1, 90),
+        n("NT", 1, 2): nt_place(*NT_PINS(X, sx)[0]), n("NT", 2, 2): nt_place(*NT_PINS(X, sx)[1]),
         n("J", 2, 1): (c, 61.5, 0),
         # 主のセラミック（VBUS–GND）は前の位置のまま（バーの上、GNDは上へ）
         n("C", 19, 3): (L + 2.1, 41, 90), n("C", 20, 3): (L - 1.2, 40.4, 90),
@@ -214,9 +236,9 @@ for i, (ph, c) in enumerate(COLS.items()):
         n("TP", 1, 3): ((c - 1.0, 47.0) if sx > 0 else (c + 5.65, 53.5)) + ("up",),
         n("TP", 2, 3): ((c + 2.7, 46.6) if sx > 0 else (c - 4.2, 49.4)) + ("up",),
         n("TP", 3, 3): (X(4.9), 57.4, 0)})
-# シャントのGND端のビア（2026-11-28）。A–Bは2つのパッドの下（検出線のNT2・NT4のビア(29.1, 48.6)(31.9, 48.6)をよける）、
-# Cはパッド2の右の縁から0.6mm（x=67.7）と下
-SHUNT_GND_AB = [(x, y) for x in (30.05, 30.95) for y in (48.45, 49.3, 50.15)] + [(30.5, 51.0)]
+# シャントのGND端のビア（2026-11-28）。A–Bは2つのパッドの下（パッドの縁から0.35mm以上）に、1列目9本（パッドの幅いっぱい）、
+# 2・3列目はスナバのC（C52・C54）の間に4本ずつ。Cはパッド2の右の縁から0.6mm（x=67.65）と下
+SHUNT_GND_AB = [(round(30.5 + .75 * k, 3), 48.45) for k in range(-4, 5)] + [(round(30.5 + .75 * (k + .5), 3), y) for k in range(-2, 2) for y in (49.3, 50.15)]
 SHUNT_GND_C = [(COLS["C"] + SX + 4.35, y) for y in (44.25, 45.1, 45.95, 46.8, 47.65, 48.5)] + [(COLS["C"] + SX + 3.55, y) for y in (48.5, 49.35)]
 # NTCのプルアップと100nFはマイコンの近く
 C57_AT = (54.3, 26.7, 0)    # NTC_SENSEの100nF。既存の線のない所（R17の左）
@@ -507,18 +529,32 @@ def place():
         trk(gh, F_Cu, .25, hg, (hg[0], 55.95), hv)
         via(gl, *lv, .5)
         trk(gl, F_Cu, .25, lg, (lg[0], 49.45), lv)
-        via(spk, X(3.3), 48.6, .5)
-        via(snk, X(8.3), 48.6, .5)
-        if sx > 0:
-            trk(gh, B_Cu, .25, (lx["gh"], 39), (lx["gh"], 44.0), (c - .6, 44.0), (c - .6, 56.6), hv)
-            trk(sh, B_Cu, .25, (lx["sh"], 39), (lx["sh"], 44.6), (c, 44.6), (c, 56.3))
-            via(sh, c, 56.3, .5)
-            trk(gl, B_Cu, .25, (lx["gl"], 39), (lx["gl"], 46.6), (lv[0], 46.6), lv)
-            trk(spk, B_Cu, .2, (lx["sp"], 39), (lx["sp"], 48.6), (X(3.3), 48.6))
-            trk(snk, B_Cu, .2, (lx["sn"], 39), (lx["sn"], 48.0), (X(8.3), 48.0), (X(8.3), 48.6))
+        # 検出線（2026-11-28 #2）: ネットタイの検出側→隙間の中のビア（表面は隙間の中だけ）→裏面で並べて束のレーンへ
+        (sp2, sp1), (sn2, sn1) = NT_PINS(X, sx)
+        gx = X(SX)
+        up, dn = ((spk, sp1), (snk, sn1)) if sx > 0 else ((snk, sn1), (spk, sp1))
+        via(up[0], gx, VIA_UP, .5)
+        via(dn[0], gx, VIA_DN, .5)
+        trk(up[0], F_Cu, .2, up[1], (gx, VIA_UP))
+        trk(dn[0], F_Cu, .2, dn[1], (gx, VIA_DN))
+        lu = lx["sp"] if sx > 0 else lx["sn"]    # 上のビアへ行くレーン（左）
+        ld = lx["sn"] if sx > 0 else lx["sp"]
+        if lu > gx + 1:
+            # A・B: レーンが隙間の右。上は y=44.95、下は y=45.55 で左へ並べて曲がり、下のビアへは隙間の右の縁の下（gx+0.55）を下りる
+            trk(up[0], B_Cu, .2, (lu, 39), (lu, 44.95), (gx, 44.95), (gx, VIA_UP))
+            trk(dn[0], B_Cu, .2, (ld, 39), (ld, 45.55), (gx + .55, 45.55), (gx + .55, VIA_DN), (gx, VIA_DN))
         else:
-            trk(snk, B_Cu, .2, (lx["sn"], 39), (lx["sn"], 47.8), (X(8.3), 47.8), (X(8.3), 48.6))
-            trk(spk, B_Cu, .2, (lx["sp"], 39), (lx["sp"], 48.6), (X(3.3), 48.6))
+            # C: レーンが隙間の真上を通る。上はそのまま下りてビアへ、下は上のビアを右へよけてから下のビアへ
+            trk(up[0], B_Cu, .2, (lu, 39), (lu, VIA_UP), (gx, VIA_UP))
+            trk(dn[0], B_Cu, .2, (ld, 39), (ld, 43.3), (gx + .75, 43.8), (gx + .75, VIA_DN), (gx, VIA_DN))
+        # Aはゲート線（GH・SH・GL）のレーンが隙間の真下を通るので、束の下端（y=39）のすぐ下で1.6mm左へ寄せ、隙間の下（検出線のビア）を空ける
+        jog = 1.6 if ph == "A" else 0
+        if sx > 0:
+            trk(gh, B_Cu, .25, (lx["gh"], 39), (lx["gh"] - jog, 39 + jog), (lx["gh"] - jog, 44.0), (c - .6, 44.0), (c - .6, 56.6), hv)
+            trk(sh, B_Cu, .25, (lx["sh"], 39), (lx["sh"] - jog, 39 + jog), (lx["sh"] - jog, 44.6), (c, 44.6), (c, 56.3))
+            via(sh, c, 56.3, .5)
+            trk(gl, B_Cu, .25, (lx["gl"], 39), (lx["gl"] - jog, 39 + jog), (lx["gl"] - jog, 46.6), (lv[0], 46.6), lv)
+        else:
             trk(gl, B_Cu, .25, (lx["gl"], 39), (lx["gl"], 49.3), (c - 4.6, 49.3), lv)
             # SHの線は高側のゲート（ビア）の手前で止め、ドレインとピンの間のビアから表面でソースのピンへ
             trk(sh, B_Cu, .25, (lx["sh"], 39), (lx["sh"], 54.45))
@@ -537,7 +573,7 @@ def place():
     # 2026-11-28 専用ランド（パッド2は SX+0.65〜SX+3.75）にしたので、A–Bの2つのGNDパッドの間は0.5mmしかなくビアが入らない。
     # ビアはパッドの縁から0.35mm以上離して（ビアの中心で0.6mm）パッドの下に並べる。銅はパッドの内側の縁（隙間）には入れない
     zone("GND", [F_Cu], rect(cA + SX + .65, 43.9, cB - SX - .65, 48.0), 4)
-    zone("GND", [F_Cu], rect(cA + 8.15, 47.9, cB - 8.15, 51.0), 5)
+    zone("GND", [F_Cu], rect(cA + SX + .65, 47.9, cB - SX - .65, 51.0), 3)
     for x, y in SHUNT_GND_AB:
         via("GND", x, y, .5)
     # Cはパッド2の右（パッドの縁から0.6mm）に5本、下に3本。右のNTCの線は route_ctrl.py でこの島の外へ出す

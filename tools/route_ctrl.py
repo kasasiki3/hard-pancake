@@ -266,6 +266,8 @@ for c in (20.8, 40.2, 57.6):
     add_copper("", [1], box(c - 6.5, 43.6, c + 6.5, 56.6))
 # 2026-11-28 C相のシャントのGND端の島（パッド2の右と下のビア、gen_pcb.py の SHUNT_GND_C）。NTCの線を島の外（右）へ出す
 add_copper("", [0], box(63.9, 43.6, 68.6, 50.2))
+# 裏面もシャントのGND端（パッド2）の下は通さない。#2で検出線を隙間から取るようにしたら、ここが空いてNTC_Aが通り、マイコンの近くでNTC_Bの道をふさいだ
+add_copper("", [1], box(63.9, 43.6, 67.3, 56.6))
 # フットプリントの銅の図形（ネットタイのパッドの間の銅など）。パッドではないので別に足す
 for f in b.Footprints():
     for g in f.GraphicalItems():
@@ -503,7 +505,8 @@ for net in ("GND", "+3V3"):
 # マイコンの右のピン8〜11（VBUS_SENSE・ISENSE_A・NTC_A・NTC_B）は出口を取り合うので、近い2本を先に、NTCを次に
 FIRST = ("/制御 (MCU・CAN・エンコーダ)/VBUS_SENSE", "/パワー段/ISENSE_A", "Net-(U3-PB9)", "Net-(U3-PB10)",
          "Net-(U3-PB3)", "Net-(U3-PB4)", "Net-(U3-PB5)")    # LEDの2本も、NTCに道をふさがれないよう先に
-order = sorted(RER, key=lambda n: (n not in FIRST, "NTC" not in n, n in W40, n))
+NTC_ORDER = {}
+order = sorted(RER, key=lambda n: (n not in FIRST, "NTC" not in n, NTC_ORDER.get(n, 9), n in W40, n))
 for net in order:
     w = .4 if net in W40 else .2
     gs = groups(net)
