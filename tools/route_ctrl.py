@@ -9,6 +9,7 @@ tools/routes_92.json（92mm版の配線、51bbd18）を固定で入れ、動か�
 GND・+3V3の表面パッドは、近くにビアを打って内層へ落とす。
 """
 import heapq
+import re
 import json
 import os
 
@@ -236,9 +237,22 @@ SIZES = {"t2": CLR + .1, "t4": CLR + .2, "v": CLR + VD / 2,
 TIGHT = ("/制御 (MCU・CAN・エンコーダ)/VBUS_SENSE", "/パワー段/ISENSE_A", "/パワー段/NTC_A", "/パワー段/NTC_B")
 cnt = {k: np.zeros((2, NY, NX), np.int16) for k in SIZES}
 own = {}   # net -> [(size, li, j0, i0, m)]
+# 2026-11-28 査読r1128の#7（kicad/pancake.kicad_dru の ntc_hv）: NTCの3本と、パワー段の電圧のかかるネットの間は0.5mm。
+# 互いの銅（パッド・線・ビア。ゾーンは充填で逃げるので除く）を0.5mm＋自分の半幅だけ太らせた範囲を、相手を引くときに通さない
+NTCN = ("/パワー段/NTC_A", "/パワー段/NTC_B", "/パワー段/NTC_SENSE")
+HVRE = re.compile(r"VBUS|Net-\(J[234]-Pin_1\)|Net-\(Q\d-G\)|Net-\(C5\d-Pad1\)|Net-\(C4\d-Pad2\)")
+KEEP = {g: {"t": np.zeros((2, NY, NX), bool), "v": np.zeros((2, NY, NX), bool)} for g in ("hv", "ntc")}
 
 
-def add_copper(net, li_list, q):
+def add_copper(net, li_list, q, keep=True):
+    g = "ntc" if net in NTCN else ("hv" if HVRE.fullmatch(net or "") else None)
+    if keep and g:
+        for k, e in (("t", .5 + .2 + .02), ("v", .5 + VD / 2 + .02)):
+            for li in li_list:
+                rr = raster(q.buffer(e))
+                if rr is not None:
+                    j0, i0, m = rr
+                    KEEP[g][k][li, j0:j0 + m.shape[0], i0:i0 + m.shape[1]] |= m
     for k, e in SIZES.items():
         for li in li_list:
             rr = raster(q.buffer(e))
@@ -279,7 +293,7 @@ for n, lst in zones_by_net.items():
     if n in ("GND", "GND_ISO"):
         continue    # 表裏の全面GNDは障害物にしない（後で充填）
     for li, pg in lst:
-        add_copper(n, [li], pg)
+        add_copper(n, [li], pg, keep=False)
 # gen_pcb.py の固定の線・ビア（placed に入っている）
 for t in b.GetTracks():
     n = t.GetNetname()
@@ -344,6 +358,10 @@ def astar(net, w, srcs, goal, tight=False):
     blk |= ~shapely.contains_xy(BOARD.buffer(-(.3 + w / 2)), gx, gy)[None]
     vb = blocked(net, "vs" if tight else "v")
     vblk = vb[0] | vb[1] | ~shapely.contains_xy(BOARD.buffer(-(.3 + VD / 2)), gx, gy) | (NOVIA_T if tight else NOVIA) | HOLES
+    other = "hv" if net in NTCN else ("ntc" if HVRE.fullmatch(net) else None)
+    if other:
+        blk = blk | KEEP[other]["t"]
+        vblk = vblk | KEEP[other]["v"][0] | KEEP[other]["v"][1]
     isgoal = goal if callable(goal) else goal.__contains__
     D, prev, pq = {}, {}, []
     for s in srcs:
@@ -459,7 +477,8 @@ for i, (ref, c) in enumerate((("TH2", 20.8), ("TH3", 40.2), ("TH1", 57.6))):
     nn = next(pd for lst in pads_by_net.values() for pd in lst if pd["ref"] == ref and pd["num"] == "1")
     ntc_net = next(n for n, lst in pads_by_net.items() if nn in lst)
     yb = round(65.2 + .6 * i, 2)
-    for p_, q_ in (((c - 1.7, 57.35), (c - 3.9, 57.35)), ((c - 3.9, 57.35), (c - 3.9, yb))):
+    # 2026-11-28 #7: ビアは gen_pcb.py の NTC_VIA（c-1.9, 57.65）。GHのビア(c-2.0, 56.6)・モーターパッドから0.5mm以上離す
+    for p_, q_ in (((c - 1.9, 57.65), (c - 3.9, 57.65)), ((c - 3.9, 57.65), (c - 3.9, yb))):
         new_t.append([ntc_net, "B.Cu", .2, p_, q_])
         add_copper(ntc_net, [1], LineString([p_, q_]).buffer(.1))
     new_v.append([ntc_net, c - 3.9, yb, VD])

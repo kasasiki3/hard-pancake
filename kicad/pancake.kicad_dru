@@ -5,3 +5,9 @@
 # 信号端子のサーマルは、配線で1本に減ってもよい（ビアでもつながっている）
 (rule "spokes"
 	(constraint min_resolved_spokes 1))
+# 2026-11-28 査読r1128の#7: NTC（TH1〜TH3）は相の出力（SHx）のベタの穴の中にあり、はんだのブリッジでVBUS（最大48V）がマイコンのADCに直結する。
+# NTCの3本の信号と、パワー段の電圧のかかるネット（VBUS・SHx・ゲート・スナバの中間・SPx）の間を0.5mm以上にする。
+# 他のネット全部にはしない（マイコンのピンは0.5mmピッチで、GNDや隣の信号とは0.5mm離せない。GND・3.3Vとのブリッジは壊れない）
+(rule "ntc_hv"
+	(constraint clearance (min 0.5mm))
+	(condition "(A.NetName == '/パワー段/NTC_A' || A.NetName == '/パワー段/NTC_B' || A.NetName == '/パワー段/NTC_SENSE') && (B.NetName == 'VBUS' || B.NetName == 'Net-(J?-Pin_1)' || B.NetName == 'Net-(Q?-G)' || B.NetName == 'Net-(C5?-Pad1)' || B.NetName == 'Net-(C4?-Pad2)')"))
