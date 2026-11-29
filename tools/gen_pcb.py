@@ -68,6 +68,11 @@ VBUS_IN2 = [(33.6, 17), (42.4, 17), (42.4, 27), (41, 27), (41, 36), (70.6, 36), 
             (19.8, 31), (33.6, 31)]
 GND_IN2 = [(.8, 49), (10.4, 49), (10.4, 49.7), (64, 49.7), (64, 67.2)] + arc(CR, H - CR, CR - .8, 90)
 
+# テストポイントの名前の位置（パッドの中心からのずれ、mm）。パッドにも他のシルクにも重ならない最も近い所を探した（2026-11-29）。
+# ゲート（TP1・2・4・5・7・8）は裏面の部品なので、名前も裏面のシルク
+TPOFF = {"TP16": (0, -1.8), "TP13": (0, 1.8), "TP18": (0, -1.8), "TP17": (-1.8, 0), "TP19": (0, 1.8),
+         "TP1": (0, -1.8), "TP2": (0, -1.8), "TP4": (0, -1.8), "TP5": (0, -1.8), "TP7": (0, -1.8), "TP8": (0, -1.8),
+         "TP3": (0, 1.8), "TP6": (0, 1.8), "TP9": (0, 1.8)}
 # 部品: ref -> (x, y, 回転)
 PLACE = {
     "J1": (7.6, 52.8, 90),
@@ -698,7 +703,21 @@ def place():
     text("TERM", 17.6, 18.8, .8, angle=90)
     text("TERM", 17.6, 10.6, .8, angle=90)
     text("CAN1", 17.6, 24.3, .8, angle=90)
-    text("CAN2", 27.0, 24.3, .8, angle=90)
+    text("CAN2", 28.2, 24.3, .8, angle=90)
+    # 2026-11-29 使い方: 行ごとのH・L、終端は端の基板だけ、H・Lは同じ側へ
+    text("H", 26.8, 22.5, .8)
+    text("L", 26.8, 26.1, .8)
+    text("TERM ON = bus end", 20.0, 5.6, .8)
+    text("H, L: same side", 20.0, 7.1, .8)
+    # テストポイントは番号でなく名前を書く（SOA〜GNDの6個は上で書いた）
+    TPN = {"TP16": "VBUS", "TP13": "VCP", "TP18": "3V3", "TP17": "5V", "TP19": "GND",
+           "TP1": "GHA", "TP2": "GLA", "TP3": "SHA", "TP4": "GHB", "TP5": "GLB", "TP6": "SHB",
+           "TP7": "GHC", "TP8": "GLC", "TP9": "SHC"}
+    for ref, nm in TPN.items():
+        f = b.FindFootprintByReference(ref)
+        f.Reference().SetVisible(False)
+        dx, dy = TPOFF[ref]
+        text(nm, f.GetPosition().x / 1e6 + dx, f.GetPosition().y / 1e6 + dy, .8, B_Cu if f.GetLayer() == B_Cu else F_Cu)
     for i, t in enumerate(("5", "D", "C", "R", "G")):
         text(t, PLACE["J7"][0] + 2 * i, 1.4, .8)
     text("SWD", PLACE["J7"][0] - 2.9, 1.4, .8)
@@ -708,7 +727,7 @@ def place():
     text("HARD PANCAKE", 24.6, 28.9, .9)
     text("r1", 31, 28.9, .8)
     text("CAN", 17.7, 33.6, .9)
-    text("ISOLATED", 22.5, 4, .8)
+    text("ISOLATED", 22.5, 2.4, .8)
     for i, t in enumerate(("SOA", "SOB", "SOC", "FLT", "DVD", "GND")):
         text(t, 54.6 + 2.6 * i, 27.7 if i >= 4 else 30.75, .8)    # SOA〜FLTはTPの下（上はR17と重なる）、DVD・GNDは上（下はC3のパッド）
     ds = b.GetDesignSettings()
