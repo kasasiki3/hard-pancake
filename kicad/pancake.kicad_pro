@@ -658,13 +658,30 @@
       {
         "filename": "pancake.kicad_sch",
         "name": "pancake",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "64ced4ab-49b2-4b1e-a2e5-29c08b178783"
       }
     ],
     "used_designators": "",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "64ced4ab-49b2-4b1e-a2e5-29c08b178783",
+      "pancake"
+    ],
+    [
+      "b7972ce6-b076-47aa-8e84-de3f5641432d",
+      "電源"
+    ],
+    [
+      "3914dac4-fb71-4133-a317-08286a63474c",
+      "制御 (MCU・CAN・エンコーダ)"
+    ],
+    [
+      "d1358ec9-d594-4fbd-b14a-144aa66ae523",
+      "パワー段"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {

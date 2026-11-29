@@ -22,28 +22,29 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "tools", "build")
 OUT = os.path.join(ROOT, "kicad", "pancake.kicad_pcb")
 MOVED = ("U4", "U5", "R21", "R22", "R23", "R24", "R25", "R26", "U7", "U8", "U9", "C48", "JP1", "JP2", "JP3", "JP4", "J7", "SW1", "D4", "D5",
-         "R19", "R20", "R1", "J5", "J6", "C49", "C50", "R39") + tuple(
+         "R19", "R20", "R1", "J5", "J6", "C49", "C50", "R39", "D7", "D8", "D9", "TP13", "NT7") + tuple(
     # 2026-11-26 パワー段を横並びに作り直した（スナバ・相ごとのNTCも追加）
     "Q1 Q2 Q3 Q4 Q5 Q6 R11 R13 R15 C45 C46 C47 C60 C61 C62 NT1 NT2 NT3 NT4 NT5 NT6 J2 J3 J4 TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 "
     "R31 R32 R33 R34 R35 R36 R37 R38 C51 C52 C53 C54 C55 C56 C57 C58 C59 TH1 TH2 TH3".split())
+DY = 5.0    # gen_pcb.py と同じ（2026-11-29 H=68→73mm）
 PLANE = ("GND", "+3V3", "VBUS")
 CUT_X = 70.4
 CUT_BOXES = [(59.3, 1.5, 73.3, 8.8),   # SWD端子の旧位置
-             (10, 39.05, 72, 68),   # パワー段（DRVからの束は y=39 でつなぐ）
+             (10, 34.5, 72, 68 + DY),   # パワー段（C1〜C3がy=35へ下がったので34.5から切る。DRVからの束は y=39 で固定線とつなぐ）
              (65.3, 14.5, 68.6, 19.2),   # マイコンの右（PA2・PA3を出すため、隣のISENSE_A等も引き直す）
              (16.8, 8.6, 29.0, 26.6)]   # CANの島のジャンパ（2026-11-29 ピンヘッダに変更）。左端はJ9からCAN2Lへの斜めの線（端16.7）を残す位置
 EXTRA = ("/パワー段/ISENSE_A",)
 W40 = ("+5V", "/制御 (MCU・CAN・エンコーダ)/SWD_5V")
 CLR = .2
 VD = .5
-X0, Y0, X1, Y1 = 10.0, .5, 91.4, 67.8
+X0, Y0, X1, Y1 = 10.0, .5, 91.4, 67.8 + DY
 S = .1
 NX, NY = int((X1 - X0) / S) + 1, int((Y1 - Y0) / S) + 1
 LAY = [pcbnew.F_Cu, pcbnew.B_Cu]
 LN = ["F.Cu", "B.Cu"]
 MM = pcbnew.FromMM
 gx, gy = np.meshgrid(X0 + np.arange(NX) * S, Y0 + np.arange(NY) * S)
-BOARD = box(4.5, 4.5, 87.5, 63.5).buffer(4.5, 32)
+BOARD = box(4.5, 4.5, 87.5, 63.5 + DY).buffer(4.5, 32)
 
 
 def V(x, y):
@@ -86,16 +87,31 @@ print("reroute", len(RER), RER)
 # 前回の配線を入れる。対象ネットは切り口の中の線・ビアを除く
 r = json.load(open(os.path.join(ROOT, "tools", "routes_92.json"), encoding="utf-8"))
 # 2026-11-29 JP5・JP6をやめ、エンコーダの電源を直結にした（ENC1=+3V3、ENC2=+5V）。前の配線のネット名を今の名前へ
-RENAME = {"Net-(J5-Pin_1)": "+3V3", "Net-(J6-Pin_1)": "+5V"}
+RENAME = {"Net-(J5-Pin_1)": "+3V3", "Net-(J6-Pin_1)": "+5V",
+          # 2026-11-29 GLxにショットキー（D7〜D9）を足したので、低側のゲートのネット名がカソードの名前になった
+          "Net-(Q2-G)": "Net-(D7-K)", "Net-(Q4-G)": "Net-(D8-K)", "Net-(Q6-G)": "Net-(D9-K)"}
 for t in r["tracks"] + r["vias"]:
     t[0] = RENAME.get(t[0], t[0])
+# 2026-11-29 TP13（VCP）をC15の左へ移したので、前のTP13（39.4,30.2）へ下りていたVCPの枝を消す。
+# さらにH=73mm化でD7・D9をU2直下へ移すため、GLA（via 38.6,27.1より先）とGLC・SHC・GHC（ファンアウト後 y>=28.7）を切り直してD7・D9のパッドを通す
+DROP_BASE = [("Net-(U2-VCP)", (36.45, 25.62, 39.6, 30.0)),
+             ("Net-(D7-K)", (25.0, 27.2, 39.0, 39.0)),
+             ("Net-(D9-K)", (43.5, 28.7, 62.5, 39.0)),
+             ("Net-(J4-Pin_1)", (43.5, 28.8, 62.5, 39.0)),
+             ("Net-(Q5-G)", (43.5, 28.7, 62.5, 39.0))]
+
+
+def dropped(net, p, q):
+    return any(net == n and any(a <= x <= c and b <= y <= d for x, y in (p, q)) for n, (a, b, c, d) in DROP_BASE)
+
+
 base_t, base_v = [], []
 for net, layer, w, p, q in r["tracks"]:
-    if net in CUTN and (in_cut(*p) or in_cut(*q)):
+    if net in CUTN and (in_cut(*p) or in_cut(*q)) or dropped(net, p, q):
         continue
     base_t.append([net, layer, w, tuple(p), tuple(q)])
 for net, x, y, d in r["vias"]:
-    if net in CUTN and in_cut(x, y):
+    if net in CUTN and in_cut(x, y) or dropped(net, (x, y), (x, y)):
         continue
     base_v.append([net, x, y, d])
 
@@ -242,17 +258,16 @@ SIZES = {"t2": CLR + .1, "t4": CLR + .2, "v": CLR + VD / 2,
 TIGHT = ("/制御 (MCU・CAN・エンコーダ)/VBUS_SENSE", "/パワー段/ISENSE_A", "/パワー段/NTC_A", "/パワー段/NTC_B")
 cnt = {k: np.zeros((2, NY, NX), np.int16) for k in SIZES}
 own = {}   # net -> [(size, li, j0, i0, m)]
-# 2026-11-28 査読r1128の#7（kicad/pancake.kicad_dru の ntc_hv）: NTCの3本と、パワー段の電圧のかかるネットの間は0.5mm。
-# 互いの銅（パッド・線・ビア。ゾーンは充填で逃げるので除く）を0.5mm＋自分の半幅だけ太らせた範囲を、相手を引くときに通さない
+# 2026-11-29 ntc_hv を0.5→0.25mmへ緩和（kicad/pancake.kicad_dru と合わせる）
 NTCN = ("/パワー段/NTC_A", "/パワー段/NTC_B", "/パワー段/NTC_SENSE")
-HVRE = re.compile(r"VBUS|Net-\(J[234]-Pin_1\)|Net-\(Q\d-G\)|Net-\(C5\d-Pad1\)|Net-\(C4\d-Pad2\)")
+HVRE = re.compile(r"VBUS|Net-\(J[234]-Pin_1\)|Net-\(Q\d-G\)|Net-\(D[789]-K\)|Net-\(C5\d-Pad1\)|Net-\(C4\d-Pad2\)")
 KEEP = {g: {"t": np.zeros((2, NY, NX), bool), "v": np.zeros((2, NY, NX), bool)} for g in ("hv", "ntc")}
 
 
 def add_copper(net, li_list, q, keep=True):
     g = "ntc" if net in NTCN else ("hv" if HVRE.fullmatch(net or "") else None)
     if keep and g:
-        for k, e in (("t", .5 + .2 + .02), ("v", .5 + VD / 2 + .02)):
+        for k, e in (("t", .25 + .2 + .02), ("v", .25 + VD / 2 + .02)):
             for li in li_list:
                 rr = raster(q.buffer(e))
                 if rr is not None:
@@ -281,12 +296,12 @@ for f in b.Footprints():
 # パワー段の中（FETの列とHFループ・SHの帯）には、ルーターが引く信号線を通さない。ゲート・検出線の束は gen_pcb.py で固定済み。
 # 相の中心は gen_pcb.py の COLS と同じ。表面はモーターパッドまで、裏面はFETの下まで（NTCのビアは y=57.2 なので裏面から外へ出られる）
 for c in (20.8, 40.2, 57.6):
-    add_copper("", [0], box(c - 8.7, 43.6, c + 8.7, 64.8))
-    add_copper("", [1], box(c - 6.5, 43.6, c + 6.5, 56.6))
+    add_copper("", [0], box(c - 8.7, 43.6 + DY, c + 8.7, 64.8 + DY))
+    add_copper("", [1], box(c - 6.5, 43.6 + DY, c + 6.5, 56.6 + DY))
 # 2026-11-28 C相のシャントのGND端の島（パッド2の右と下のビア、gen_pcb.py の SHUNT_GND_C）。NTCの線を島の外（右）へ出す
-add_copper("", [0], box(63.9, 43.6, 68.6, 50.2))
+add_copper("", [0], box(63.9, 43.6 + DY, 68.6, 50.2 + DY))
 # 裏面もシャントのGND端（パッド2）の下は通さない。#2で検出線を隙間から取るようにしたら、ここが空いてNTC_Aが通り、マイコンの近くでNTC_Bの道をふさいだ
-add_copper("", [1], box(63.9, 43.6, 67.3, 56.6))
+add_copper("", [1], box(63.9, 43.6 + DY, 67.3, 56.6 + DY))
 # フットプリントの銅の図形（ネットタイのパッドの間の銅など）。パッドではないので別に足す
 for f in b.Footprints():
     for g in f.GraphicalItems():
@@ -316,6 +331,11 @@ for net, x, y, d in base_v:
 # はんだを載せる表面のパッドの中にはビアを打たない（打つと穴埋めが要る。2026-11-27）。混んだ所で引けないときだけ NOVIA_T に緩める
 NOVIA = np.zeros((NY, NX), bool)
 NOVIA_T = np.zeros((NY, NX), bool)
+# 2026-11-29 In2のVBUSの首（DRVの右下、x=41〜42.4、gen_pcb.py の VBUS_IN2）にビアを打つと、DRVの左のVBUS（C12・C13・C15）が
+# 切り離される。首とその両側0.4mmにはビアを打たない
+_nv = shapely.contains_xy(box(40.6, 26.6, 42.8, 36.4 + DY), gx, gy)
+NOVIA |= _nv
+NOVIA_T |= _nv
 # 穴どうしの間隔（穴0.3mm、規則0.25mm → 中心で0.55mm）。ネットに関係なく効く
 HOLES = np.zeros((NY, NX), bool)
 
@@ -481,9 +501,9 @@ fails = []
 for i, (ref, c) in enumerate((("TH2", 20.8), ("TH3", 40.2), ("TH1", 57.6))):
     nn = next(pd for lst in pads_by_net.values() for pd in lst if pd["ref"] == ref and pd["num"] == "1")
     ntc_net = next(n for n, lst in pads_by_net.items() if nn in lst)
-    yb = round(65.2 + .6 * i, 2)
-    # 2026-11-28 #7: ビアは gen_pcb.py の NTC_VIA（c-1.9, 57.65）。GHのビア(c-2.0, 56.6)・モーターパッドから0.5mm以上離す
-    for p_, q_ in (((c - 1.9, 57.65), (c - 3.9, 57.65)), ((c - 3.9, 57.65), (c - 3.9, yb))):
+    yb = round(65.2 + DY + .6 * i, 2)
+    # 2026-11-28 #7: ビアは gen_pcb.py の NTC_VIA（c-1.9, 57.65+DY）。GHのビア(c-2.0, 56.6+DY)・モーターパッドから0.5mm以上離す
+    for p_, q_ in (((c - 1.9, 57.65 + DY), (c - 3.9, 57.65 + DY)), ((c - 3.9, 57.65 + DY), (c - 3.9, yb))):
         new_t.append([ntc_net, "B.Cu", .2, p_, q_])
         add_copper(ntc_net, [1], LineString([p_, q_]).buffer(.1))
     new_v.append([ntc_net, c - 3.9, yb, VD])
@@ -527,10 +547,11 @@ for net in ("GND", "+3V3"):
         add_hole(X0 + i * S, Y0 + j * S)
 
 # マイコンの右のピン8〜11（VBUS_SENSE・ISENSE_A・NTC_A・NTC_B）は出口を取り合うので、近い2本を先に、NTCを次に
-FIRST = ("/制御 (MCU・CAN・エンコーダ)/VBUS_SENSE", "/パワー段/ISENSE_A", "Net-(U3-PB9)", "Net-(U3-PB10)",
-         "Net-(U3-PB3)", "Net-(U3-PB4)", "Net-(U3-PB5)")    # LEDの2本も、NTCに道をふさがれないよう先に
+FIRST = ("Net-(Q5-G)", "Net-(J4-Pin_1)", "Net-(D9-K)", "Net-(D7-K)", "Net-(U2-VDRAIN)",
+         "/制御 (MCU・CAN・エンコーダ)/VBUS_SENSE", "/パワー段/ISENSE_A", "Net-(U3-PB9)", "Net-(U3-PB10)",
+         "Net-(U3-PB3)", "Net-(U3-PB4)", "Net-(U3-PB5)")    # ゲート・VDRAIN・LEDを先に引いて道をふさがれないようにする
 NTC_ORDER = {}
-order = sorted(RER, key=lambda n: (n not in FIRST, "NTC" not in n, NTC_ORDER.get(n, 9), n in W40, n))
+order = sorted(RER, key=lambda n: (n not in FIRST, FIRST.index(n) if n in FIRST else 99, "NTC" not in n, NTC_ORDER.get(n, 9), n in W40, n))
 for net in order:
     w = .4 if net in W40 else .2
     gs = groups(net)

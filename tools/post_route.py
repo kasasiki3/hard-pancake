@@ -21,10 +21,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PCB = os.path.join(ROOT, "kicad", "pancake.kicad_pcb")
 NAME = "IN2_BUNDLE_GND"
 MARGIN = 0.5    # 0.8・0.3と比べてVBUSの抵抗はほぼ同じ（束をまたぐ断面は表面のバーで決まる）。A相の検出線がVBUSの上を通る長さは0.8より短い
-BUNDLE = re.compile(r"Q\d-G|U2-S[PNO]|U2-VDRAIN|J[234]-Pin_1|NTC")
+BUNDLE = re.compile(r"Q\d-G|D[789]-K|U2-S[PNO]|U2-VDRAIN|J[234]-Pin_1|NTC")    # D7〜D9-K = 低側のゲート（2026-11-29〜）
+DY = 5.0    # gen_pcb.py と同じ（2026-11-29 H=68→73mm）
 # gen_pcb.py の VBUS_IN2 と同じ
-VBUS_IN2 = Polygon([(33.6, 17), (42.4, 17), (42.4, 27), (41, 27), (41, 36), (70.6, 36), (70.6, 44.2), (65.4, 44.2), (65.4, 49.2),
-                    (11, 49.2), (11, 48.4), (.8, 48.4), (.8, 41.8), (19.8, 41.8), (19.8, 31), (33.6, 31)])
+VBUS_IN2 = Polygon([(33.6, 17), (42.4, 17), (42.4, 27), (41, 27), (41, 36 + DY), (70.6, 36 + DY), (70.6, 44.2 + DY), (65.4, 44.2 + DY), (65.4, 49.2 + DY),
+                    (11, 49.2 + DY), (11, 48.4 + DY), (.8, 48.4 + DY), (.8, 41.8 + DY), (19.8, 41.8 + DY), (19.8, 31 + DY), (33.6, 31 + DY)])
 MM = pcbnew.FromMM
 
 b = pcbnew.LoadBoard(PCB)
@@ -46,13 +47,13 @@ for t in tracks:
     p, q = t.GetStart(), t.GetEnd()
     shapes.append(LineString([(p.x / 1e6, p.y / 1e6), (q.x / 1e6, q.y / 1e6)]).buffer(t.GetWidth() / 2e6 + MARGIN, cap_style=2))
 area = unary_union(shapes).intersection(VBUS_IN2)
-# 束がVBUSのベタの下端（y=49.2）まで来ている所は、下のGND（y>=49.7）へ届くように伸ばす
-ext = [box(g.bounds[0], 49.0, g.bounds[2], 50.0) for g in getattr(area, "geoms", [area]) if g.bounds[3] > 49.0]
+# 束がVBUSのベタの下端（y=49.2+DY）まで来ている所は、下のGND（y>=49.7+DY）へ届くように伸ばす
+ext = [box(g.bounds[0], 49.0 + DY, g.bounds[2], 50.0 + DY) for g in getattr(area, "geoms", [area]) if g.bounds[3] > 49.0 + DY]
 area = unary_union([area] + ext)
 # DRVのVM（C12・C13、上のVBUSの指）は束に囲まれるので、VBUSのビア(37.3, 30.1)を通る縦の帯だけVBUSを残す（DRV・降圧の電流だけ）
-area = area.difference(box(36.5, 27.0, 38.1, 37.0))
+area = area.difference(box(36.5, 27.0, 38.1, 37.0 + DY))
 # 帯の右の片は、x=41のVBUSの縁で上のIn2のGND（x>=41.4）と離れて島になるので、そこまで伸ばす
-area = unary_union([area, box(40.6, 28.0, 41.8, 35.6).intersection(area.buffer(1.0))]).simplify(0.05)
+area = unary_union([area, box(40.6, 28.0, 41.8, 35.6 + DY).intersection(area.buffer(1.0))]).simplify(0.05)
 
 gnd = b.FindNet("GND")
 n = 0

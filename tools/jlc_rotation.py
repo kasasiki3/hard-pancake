@@ -34,7 +34,9 @@ def kicad_pads(fp):
         dx, dy = pcbnew.ToMM(q.x - o.x), pcbnew.ToMM(q.y - o.y)
         # 基板上の回転を戻して0°の座標にする（Y下向き、角度は反時計回り正）
         c, s = math.cos(-ang), math.sin(-ang)
-        x, y = dx * c + dy * s, -dx * s + dy * c
+        # 2026-11-29 修正: 前は x = dx*c + dy*s, y = -dx*s + dy*c で、戻すつもりが同じ向きにもう一度回していた
+        # （基板で90°・270°の部品は補正が180°ずれて出た。0°・180°の部品は同じ結果）
+        x, y = dx * c - dy * s, dx * s + dy * c
         pads.setdefault(p.GetNumber(), []).append((x, y))
     return pads
 
@@ -84,6 +86,7 @@ for fp in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
     ep = {n: [(x - ec[0], y - ec[1]) for x, y in v] for n, v in ep.items()}
     res = sorted((score(kp, ep, d), d) for d in (0, 90, 180, 270))
     seen[key] = res[0][1]
-    print("%-6s %-10s %-42s %-36s 補正%3d° 誤差%.2fmm (次点%3d° %.2f) ofs=(%.2f,%.2f)" % (
-        fp.GetReference(), lcsc, name[:42], title[:36], res[0][1], res[0][0], res[1][1], res[1][0], ec[0] - 0, ec[1] - 0))
+    # d = EasyEDAがKiCadを反時計回りに何度回したものか。export_jlc.py の ROT に入れる補正は -d（2026-11-29 表示を補正そのものに直した）
+    print("%-6s %-10s %-42s %-36s 補正%3d° (d=%3d°) 誤差%.2fmm (次点d=%3d° %.2f) ofs=(%.2f,%.2f)" % (
+        fp.GetReference(), lcsc, name[:42], title[:36], (-res[0][1]) % 360, res[0][1], res[0][0], res[1][1], res[1][0], ec[0] - 0, ec[1] - 0))
 json.dump({"%s|%s" % k: v for k, v in seen.items()}, open(os.path.join(CACHE, "rot.json"), "w"), indent=1)

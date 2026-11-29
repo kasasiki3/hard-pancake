@@ -11,6 +11,8 @@ from shapely.geometry import Polygon
 import shapely
 
 b = pcbnew.LoadBoard(sys.argv[1] if len(sys.argv) > 1 else "kicad/pancake.kicad_pcb")
+# 低側のゲートのネット名（2026-11-29 GLxにショットキーD7〜D9を足してからはカソードの名前）
+GL = {l: ("Net-(D%d-K)" % d if b.FindNet("Net-(D%d-K)" % d) else "Net-(Q%d-G)" % l) for l, d in ((2, 7), (4, 8), (6, 9))}
 S = .25
 bb = b.GetBoardEdgesBoundingBox()
 X0, Y0 = bb.GetLeft() / 1e6, bb.GetTop() / 1e6
@@ -65,8 +67,8 @@ for t in b.GetTracks():
 for ph, (h, l, sh) in {"A": (1, 2, 2), "B": (3, 4, 3), "C": (5, 6, 4)}.items():
     nv = lambda n: sum(1 for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T and t.GetNetname() == n)
     print(ph, "GH %.0f GL %.0f SH %.0f SP %.0f SN %.0f mm" % tuple(
-        ln[n] for n in ("Net-(Q%d-G)" % h, "Net-(Q%d-G)" % l, "Net-(J%d-Pin_1)" % sh, "Net-(U2-SP%s)" % ph, "Net-(U2-SN%s)" % ph)),
-        "gate vias", nv("Net-(Q%d-G)" % h), nv("Net-(Q%d-G)" % l))
+        ln[n] for n in ("Net-(Q%d-G)" % h, GL[l], "Net-(J%d-Pin_1)" % sh, "Net-(U2-SP%s)" % ph, "Net-(U2-SN%s)" % ph)),
+        "gate vias", nv("Net-(Q%d-G)" % h), nv(GL[l]))
 for net in out:
     m = np.load("tools/build/mask_%s.npy" % (net.replace("/", "").replace("(", "").replace(")", "")))
     zs = [sum(z.GetFilledPolysList(l).Area() for z in b.Zones() if z.GetNetname() == net and z.IsOnLayer(l)) / 1e12 for l in L]
