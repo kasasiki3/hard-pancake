@@ -21,7 +21,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "tools", "build")
 OUT = os.path.join(ROOT, "kicad", "pancake.kicad_pcb")
-MOVED = ("U4", "U5", "R21", "R22", "R23", "R24", "R25", "R26", "U7", "U8", "U9", "C48", "JP5", "JP6", "J7", "SW1", "D4", "D5",
+MOVED = ("U4", "U5", "R21", "R22", "R23", "R24", "R25", "R26", "U7", "U8", "U9", "C48", "JP1", "JP2", "JP3", "JP4", "J7", "SW1", "D4", "D5",
          "R19", "R20", "R1", "J5", "J6", "C49", "C50", "R39") + tuple(
     # 2026-11-26 パワー段を横並びに作り直した（スナバ・相ごとのNTCも追加）
     "Q1 Q2 Q3 Q4 Q5 Q6 R11 R13 R15 C45 C46 C47 C60 C61 C62 NT1 NT2 NT3 NT4 NT5 NT6 J2 J3 J4 TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 "
@@ -30,9 +30,10 @@ PLANE = ("GND", "+3V3", "VBUS")
 CUT_X = 70.4
 CUT_BOXES = [(59.3, 1.5, 73.3, 8.8),   # SWD端子の旧位置
              (10, 39.05, 72, 68),   # パワー段（DRVからの束は y=39 でつなぐ）
-             (65.3, 14.5, 68.6, 19.2)]   # マイコンの右（PA2・PA3を出すため、隣のISENSE_A等も引き直す）
+             (65.3, 14.5, 68.6, 19.2),   # マイコンの右（PA2・PA3を出すため、隣のISENSE_A等も引き直す）
+             (16.8, 8.6, 29.0, 26.6)]   # CANの島のジャンパ（2026-11-29 ピンヘッダに変更）。左端はJ9からCAN2Lへの斜めの線（端16.7）を残す位置
 EXTRA = ("/パワー段/ISENSE_A",)
-W40 = ("+5V", "Net-(J5-Pin_1)", "Net-(J6-Pin_1)", "/制御 (MCU・CAN・エンコーダ)/SWD_5V")
+W40 = ("+5V", "/制御 (MCU・CAN・エンコーダ)/SWD_5V")
 CLR = .2
 VD = .5
 X0, Y0, X1, Y1 = 10.0, .5, 91.4, 67.8
@@ -84,6 +85,10 @@ print("reroute", len(RER), RER)
 
 # 前回の配線を入れる。対象ネットは切り口の中の線・ビアを除く
 r = json.load(open(os.path.join(ROOT, "tools", "routes_92.json"), encoding="utf-8"))
+# 2026-11-29 JP5・JP6をやめ、エンコーダの電源を直結にした（ENC1=+3V3、ENC2=+5V）。前の配線のネット名を今の名前へ
+RENAME = {"Net-(J5-Pin_1)": "+3V3", "Net-(J6-Pin_1)": "+5V"}
+for t in r["tracks"] + r["vias"]:
+    t[0] = RENAME.get(t[0], t[0])
 base_t, base_v = [], []
 for net, layer, w, p, q in r["tracks"]:
     if net in CUTN and (in_cut(*p) or in_cut(*q)):

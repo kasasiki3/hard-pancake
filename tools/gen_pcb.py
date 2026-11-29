@@ -101,8 +101,6 @@ PLACE = {
     "U8": (73.4, 27.1, 180),
     "U9": (73.4, 19.9, 180),
     "C48": (70.75, 22.8, 90),
-    "JP5": (78.6, 37.3, 90),
-    "JP6": (78.6, 14.2, 90),
     "C14": (39.05, 17.4, 90),
     "R10": (38.3, 21.4, 180),
     "R9": (38.3, 20.35, 0),
@@ -178,10 +176,12 @@ PLACE = {
     "C41": (25.0, 13.4, -90),
     "C43": (26.2, 10.6, -180),
     "D6": (25.9, 17.8, -180),
-    "JP1": (20.8, 18.8, -180),
-    "JP2": (20.8, 10.8, -180),
-    "JP3": (26.6, 22.7, -180),
-    "JP4": (21.4, 22.7, -180),
+    # 2026-11-29 はんだジャンパ→2.54mmピンヘッダ（手はんだ）。位置は1番ピン、1番が左で右へ並ぶ。
+    # JP3・JP4（CAN1/CAN2、3ピン）は左がCAN1・右がCAN2、JP1・JP2は終端
+    "JP1": (19.5, 18.8, 90),
+    "JP2": (19.5, 10.6, 90),
+    "JP3": (19.5, 22.5, 90),
+    "JP4": (19.5, 26.1, 90),
     "R27": (21.4, 16.0, 90),
     "R28": (21.4, 13.6, 90),
     "R29": (20.2, 16.0, 90),
@@ -296,7 +296,7 @@ def place():
         nets[nm] = pcbnew.NETINFO_ITEM(b, nm)
         b.Add(nets[nm])
     for ref in ("H1", "H2", "H3", "H4"):
-        comps[ref] = dict(value="M3", fp="pancake:M3_Mount_moteus", path=None, dnp=False)
+        comps[ref] = dict(value="M3", fp="pancake:M3_NPTH_Insulated", path=None, dnp=False)
     for ref, c in comps.items():
         f = load_fp(c["fp"])
         f.SetReference(ref)
@@ -328,17 +328,12 @@ def place():
         # 部品が密な所の番号は実装図(F.Fab)側だけにし、シルクには出さない
         if ref[0] in "HRCT" and (ref[0] == "H" or ref in DENSE) or ref in ("J2", "J3", "J4", "J1", "R21", "R22", "R23", "R24", "R25", "R26", "TP10", "TP11", "TP12", "TP14", "TP15", "TP20", "U4", "U5", "D1", "R17", "C38", "J8", "J9", "D6", "R11", "R13", "R15", "J5", "J6", "J7", "SW1", "D4", "D5", "C17", "D3", "U2", "R19",
                                                                                     # 文字が他の部品やパッドに重なるもの（2026-11-26）
-                                                                                    "C37", "C45", "C46", "C47", "C60", "C61", "C62", "Q1", "Q3", "Q5", "U3", "U7", "U8", "U9", "JP2", "Y1", "JP5", "JP6", "Q2", "Q4", "Q6", "TP19", "TP1", "TP2", "TP3", "TP4", "TP5", "TP6", "TP7", "TP8", "TP9"):
+                                                                                    "C37", "C45", "C46", "C47", "C60", "C61", "C62", "Q1", "Q3", "Q5", "U3", "U7", "U8", "U9", "JP1", "JP2", "JP3", "JP4", "Y1", "Q2", "Q4", "Q6", "TP19", "TP1", "TP2", "TP3", "TP4", "TP5", "TP6", "TP7", "TP8", "TP9"):
             f.Reference().SetVisible(False)
         if ref in ("TP2", "TP5", "TP8"):    # 上はTP3等の丸に重なるので右へ
             f.Reference().SetPosition(V(x + 1.8, y))
         f.Reference().SetTextSize(V(.8, .8))
         f.Reference().SetTextThickness(MM(.12))
-        if ref[0] == "H":
-            nets["MOUNT_" + ref] = pcbnew.NETINFO_ITEM(b, "MOUNT_" + ref)
-            b.Add(nets["MOUNT_" + ref])
-            for p in f.Pads():
-                p.SetNet(nets["MOUNT_" + ref])
         for p in f.Pads():
             nm = pins.get((ref, p.GetNumber()))
             if nm:
@@ -673,9 +668,10 @@ def place():
             if f.GetReference() in ("R11", "R13", "R15", "J1", "D1", "C1", "C2", "C3", "C19", "C20", "C22", "C23", "C25", "C26", "C7", "C8", "C39", "U2", "C12", "C13") or f.GetReference() == "J1":
                 p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     # 表示
-    def text(t, x, y, size=1.0, side=F_Cu):
+    def text(t, x, y, size=1.0, side=F_Cu, angle=0):
         s = pcbnew.PCB_TEXT(b)
         s.SetText(t)
+        s.SetTextAngleDegrees(angle)
         s.SetPosition(V(x, y))
         s.SetLayer(pcbnew.F_SilkS if side == F_Cu else pcbnew.B_SilkS)
         s.SetMirrored(side == B_Cu)
@@ -698,8 +694,11 @@ def place():
     x6, y6 = PLACE["J5"][0], PLACE["J5"][1] + 12.5
     for i, t in enumerate(("ENC1 SSI", "A=DO", "B=CLK", "Z=CSN")):
         text(t, x6 - .6, y6 + 4.4 + 1.2 * i, .8)
-    text("E1", 76.4, 37.3, .8)
-    text("E2", 76.4, 14.2, .8)
+    # CANのジャンパ（ピンヘッダ）: 終端（JP1・JP2）と、CAN1/CAN2の切替（JP3・JP4、左がCAN1・右がCAN2）
+    text("TERM", 17.6, 18.8, .8, angle=90)
+    text("TERM", 17.6, 10.6, .8, angle=90)
+    text("CAN1", 17.6, 24.3, .8, angle=90)
+    text("CAN2", 27.0, 24.3, .8, angle=90)
     for i, t in enumerate(("5", "D", "C", "R", "G")):
         text(t, PLACE["J7"][0] + 2 * i, 1.4, .8)
     text("SWD", PLACE["J7"][0] - 2.9, 1.4, .8)

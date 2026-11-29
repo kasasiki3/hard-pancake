@@ -64,6 +64,25 @@ pads = [("1", "circle", 0, 0, 5.45, 3.2)]
 pads += [("1", "circle", 2.2 * math.cos(k * math.pi / 4), 2.2 * math.sin(k * math.pi / 4), .46, .3) for k in range(8)]
 fp("M3_Mount_moteus", "exclude_from_pos_files exclude_from_bom", 2.9, pads)
 
+# 取付穴（2026-11-29 本人指定で絶縁に）: メッキなしの穴（NPTH）3.2mm。ねじ・ワッシャ（M3、外径7mm）が銅に触れないよう、
+# 中心から半径3.5mmは全層で銅を置かない（線・ビア・ベタの禁止の領域）。moteus形（メッキの穴＋ビア8本、どこにもつながない）から変更
+N = "M3_NPTH_Insulated"
+u.n = 0
+RK = 3.5
+o = ['(footprint "%s" (version 20240108) (generator "gen") (layer "F.Cu")' % N,
+     '(descr "M3 mounting hole, NPTH 3.2mm, copper keepout r=3.5mm on all layers") (attr exclude_from_pos_files exclude_from_bom)',
+     '(property "Reference" "REF**" (at 0 -4.5 0) (layer "F.SilkS") %s (effects (font (size 1 1) (thickness 0.15))))' % u(),
+     '(property "Value" "%s" (at 0 4.5 0) (layer "F.Fab") %s (effects (font (size 1 1) (thickness 0.15))))' % (N, u()),
+     '(fp_circle (center 0 0) (end %s 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") %s)' % (RK, u()),
+     '(pad "" np_thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) (layers "*.Cu" "*.Mask") %s)' % u()]
+pts = " ".join("(xy %.4f %.4f)" % (RK * math.cos(k * math.pi / 18), RK * math.sin(k * math.pi / 18)) for k in range(36))
+o.append('(zone (net 0) (net_name "") (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") %s (hatch edge 0.5) (connect_pads (clearance 0)) '
+         '(min_thickness 0.25) (filled_areas_thickness no) '
+         '(keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) '
+         '(fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts %s)))' % (u(), pts))
+o.append(")")
+open(os.path.join(PRETTY, N + ".kicad_mod"), "w", encoding="utf-8", newline=chr(10)).write(chr(10).join(o) + chr(10))
+
 # 電流検出のシャント RLM25FEGMR50M（TA-I RLMシリーズ、2026-11-28 査読r1128の#1）。
 # 仕様書（datasheet/RLM25FEGMR50M(シャント).pdf）p.3「6. Recommended Solder Pad Dimension」の0.5〜0.75mΩ:
 # パッド b=3.1mm（電流の向き）× a=4.0mm、パッドの隙間 L=1.3mm（中心間4.4mm）。本体は p.1 の 6.4×3.2mm、電極 C=2.6mm。

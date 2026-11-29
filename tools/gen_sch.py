@@ -32,6 +32,32 @@ def uid():
     return str(uuid.uuid4())
 
 
+# 基板のフットプリントは回路図のUUIDで部品を引くので、作り直しても前回のUUIDを引き継ぐ
+def load_old_uuids():
+    old = {"sym": {}, "file": {}, "sheet": {}, "root": None}
+    rootp = os.path.join(OUT, PROJECT + ".kicad_sch")
+    if not os.path.exists(rootp):
+        return old
+    t = parse(open(rootp, encoding="utf-8").read())[0]
+    old["root"] = first(t, "uuid")[1]
+    for sh in find(t, "sheet"):
+        fn = next(p[2] for p in find(sh, "property") if p[1] == "Sheetfile")
+        old["sheet"][fn.removesuffix(".kicad_sch")] = first(sh, "uuid")[1]
+    for pg in old["sheet"]:
+        fp = os.path.join(OUT, pg + ".kicad_sch")
+        if not os.path.exists(fp):
+            continue
+        t = parse(open(fp, encoding="utf-8").read())[0]
+        old["file"][pg] = first(t, "uuid")[1]
+        for s in find(t, "symbol"):
+            if not first(s, "lib_id"):
+                continue
+            ref = next((p[2] for p in find(s, "property") if p[1] == "Reference"), None)
+            if ref and not ref.startswith("#"):
+                old["sym"][(pg, ref)] = first(s, "uuid")[1]
+    return old
+
+
 # ---------------------------------------------------------------- symbols
 _libcache = {}
 
@@ -292,6 +318,8 @@ LCSC = {
     ("1uF 50V", "C_1206_3216"): "C1848", ("SN74LVC1G17", None): "C2862344",
     ("1", "R_1206_3216"): "C17928", ("4.7nF 50V", "C_0603_1608"): "C53987",
     ("1uF 50V", "C_0805_2012"): "C28323",
+    # 手はんだのピンヘッダ（2026-11-29）
+    ("終端ON", "PinHeader_1x02_P2.54mm_Vertical"): "C124375", ("CAN1/CAN2", "PinHeader_1x03_P2.54mm_Vertical"): "C49257",
 }
 
 PAGES = {}    # page -> list of comps
@@ -497,11 +525,12 @@ block("エンコーダ1 (ABZ または SSI: A=DO, B=CLK, Z=CSN)")
 e1 = ["ENC1_Z", "ENC1_B", "ENC1_A"]
 for i, s_ in enumerate(e1):
     R(M, "100", s_, s_ + "_C", (135, 127 + 7.62 * i), 270)
+# ENC1は3.3V固定なので、ESDのVBUSも+3V3（2026-11-29。+5Vだと、SWDだけの給電で信号の3.3Vが+5Vへ回り込む。クランプもPB4・PB6(FT_c)に合う）
 comp(M, "U", "Power_Protection:USBLC6-4SC6", "SRV05-4",
-     {"5": "+5V", "2": "GND", "1": "ENC1_A_C", "3": "ENC1_B_C", "4": "ENC1_Z_C", "6": NC},
+     {"5": "+3V3", "2": "GND", "1": "ENC1_A_C", "3": "ENC1_B_C", "4": "ENC1_Z_C", "6": NC},
      (95, 112), 90, None, "SRV05-4-P-T7", txt="right")
 comp(M, "J", "Connector_Generic:Conn_01x06", "エンコーダ1",
-     {"1": "ENC1_VCC", "2": "GND", "3": "GND", "4": "ENC1_A_C", "5": "ENC1_B_C", "6": "ENC1_Z_C"},
+     {"1": "+3V3", "2": "GND", "3": "GND", "4": "ENC1_A_C", "5": "ENC1_B_C", "6": "ENC1_Z_C"},
      (40, 140), 180, txt="left", fp="Connector_JST:JST_XA_B06B-XASK-1_1x06_P2.50mm_Vertical")
 
 block("エンコーダ2 (ABZ、5V入力はSN74LVC1G17で3.3Vへ変換)")
@@ -512,7 +541,7 @@ comp(M, "U", "Power_Protection:USBLC6-4SC6", "SRV05-4",
      {"5": "+5V", "2": "GND", "1": "ENC2_B_C", "3": "ENC2_Z_C", "4": "ENC2_A_C", "6": NC},
      (345, 97), 90, None, "SRV05-4-P-T7", txt="right")
 comp(M, "J", "Connector_Generic:Conn_01x06", "エンコーダ2",
-     {"1": "ENC2_VCC", "2": "GND", "3": "GND", "4": "ENC2_A_C", "5": "ENC2_B_C", "6": "ENC2_Z_C"},
+     {"1": "+5V", "2": "GND", "3": "GND", "4": "ENC2_A_C", "5": "ENC2_B_C", "6": "ENC2_Z_C"},
      (388, 119.38), 0, txt="right",
      fp="Connector_JST:JST_XA_B06B-XASK-1_1x06_P2.50mm_Vertical")
 
@@ -542,12 +571,11 @@ flag(M, "GND_ISO", (222, 224))
 block("CAN保護・スプリット終端・RJ45×2 (数珠つなぎ)")
 comp(M, "D", "Power_Protection:NUP2105L", "ESDCAN24-2BLY",
      {"1": "CANH", "2": "CANL", "3": "GND_ISO"}, (328, 200), 0, "SOT23", txt="left")
-comp(M, "JP", "Jumper:SolderJumper_2_Open", "終端ON", {"1": "CANH", "2": "CANH_T"},
-     (346, 202), 270,
-     "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm", in_bom=False)
-comp(M, "JP", "Jumper:SolderJumper_2_Open", "終端ON", {"1": "CANL_T", "2": "CANL"},
-     (346, 245), 270,
-     "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm", in_bom=False)
+# 2026-11-29 はんだジャンパ→2.54mmピンヘッダ＋ジャンパピン（手はんだ、JLCのBOM・CPLには入れない）
+comp(M, "JP", "Jumper:Jumper_2_Open", "終端ON", {"1": "CANH", "2": "CANH_T"},
+     (346, 202), 270, "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+comp(M, "JP", "Jumper:Jumper_2_Open", "終端ON", {"1": "CANL_T", "2": "CANL"},
+     (346, 245), 270, "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
 # 60Ω = 120Ω×2並列 (60.4ΩはJLCのBasicに無い)
 for x in (346, 356):
     R(M, "120", "CANH_T", "CAN_SPLIT", (x, 215))
@@ -555,11 +583,11 @@ for x in (346, 356):
 C(M, "4.7nF", "CAN_SPLIT", "GND_ISO", (338, 223.5), 270)
 # ピン配置は桔梗の雛形に合わせる: 1-2 CAN1、3-6 CAN2、4-5 12V(素通し)、7-8 GND。
 # 7-8 GNDと素通しの12Vは絶縁側だけで完結させる (基板のGNDとつながない)。
-# CAN1が既定 (JPの1-2が銅箔でつながっている)。CAN2を使うときは切って2-3をはんだ付けする。
+# 2.54mmピンヘッダ（3ピン）。ジャンパピンを1-2に挿すとCAN1、2-3でCAN2（2026-11-29 はんだジャンパから変更）
 for k, w in enumerate("HL"):
-    comp(M, "JP", "Jumper:SolderJumper_3_Bridged12", "CAN1/CAN2",
+    comp(M, "JP", "Jumper:Jumper_3_Open", "CAN1/CAN2",
          {"1": "CAN1" + w, "2": "CAN" + w, "3": "CAN2" + w}, (371, 211 + 22 * k), 0,
-         "Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm", in_bom=False, txt="above")
+         "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", txt="above")
 for i in range(2):
     comp(M, "J", "Connector:RJ45", "RJ45", {"1": "CAN1H", "2": "CAN1L", "3": "CAN2H",
                                             "6": "CAN2L", "4": "CAN_12V", "5": "CAN_12V",
@@ -606,23 +634,18 @@ tp(B, "nFAULT", "DRV_NFAULT", (30, 150))
 block("テストポイント (電源)")
 for k, net in enumerate(("VBUS", "+5V", "+3V3", "GND", "GND")):
     tp(P, net, net, (262 + 16 * k, 125))
-# エンコーダ電源切替 (既定: ENC1=3.3V、ENC2=5V) と ENC2用5Vトレラントバッファ
-block("エンコーダ1 (ABZ または SSI: A=DO, B=CLK, Z=CSN)")
-comp(M, "JP", "Jumper:SolderJumper_3_Bridged12", "ENC1 3V/5V",
-     {"1": "+3V3", "2": "ENC1_VCC", "3": "+5V"}, (48, 116), 0,
-     "Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm", in_bom=False, txt="above")
+# エンコーダ電源は固定（2026-11-29 JP5・JP6をやめた）: ENC1=3.3V（MT6701。PB4・PB6はFT_cで5Vに耐えない）、ENC2=5V（バッファ経由）
 block("エンコーダ2 (ABZ、5V入力はSN74LVC1G17で3.3Vへ変換)")
-comp(M, "JP", "Jumper:SolderJumper_3_Bridged12", "ENC2 5V/3V",
-     {"1": "+5V", "2": "ENC2_VCC", "3": "+3V3"}, (382, 95), 0,
-     "Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm", in_bom=False, txt="above")
 for i, s in enumerate(e2):
     comp(M, "U", "74xGxx:74LVC1G17", "SN74LVC1G17",
          {"1": NC, "2": s + "_BUF", "3": "GND", "4": s, "5": "+3V3"},
          (278, 64 + 35.56 * i), 180, "SOT23-5", "SN74LVC1G17DBVT")
 C(M, "100nF", "+3V3", "GND", (302, 64))
 # エンコーダ端子のVCCのすぐ横に置く1µF（ケーブルから入るノイズ・ESD対策。2026-11-26）。番号がずれないよう最後に足す
-C(M, "1uF 50V", "ENC1_VCC", "GND", (58, 128), fp="C0603")
-C(M, "1uF 50V", "ENC2_VCC", "GND", (372, 128), fp="C0603")
+block("エンコーダ1 (ABZ または SSI: A=DO, B=CLK, Z=CSN)")
+C(M, "1uF 50V", "+3V3", "GND", (58, 128), fp="C0603")
+block("エンコーダ2 (ABZ、5V入力はSN74LVC1G17で3.3Vへ変換)")
+C(M, "1uF 50V", "+5V", "GND", (372, 128), fp="C0603")
 
 # ---- 2026-11-26 各FETのRCスナバと相ごとのNTC（40kHz駆動を想定）。部品番号がずれないよう最後に足す
 # スナバ: D-S間に 1Ω(1206) + 4.7nF(50V X7R 0603)。Coss 1700pF(25V)の約3倍。損失は CV²f = 4.7n×25.2²×40k = 0.12W/個（1206は0.25W）。
@@ -701,7 +724,7 @@ def text_w(s, size=1.27):
 
 # ---------------------------------------------------------------- router
 class Router:
-    BEND, CROSS, NEAR = 6, 8, 2
+    BEND, CROSS, NEAR = 20, 8, 2
 
     def __init__(self, w, h):
         self.W, self.H = int(w / G), int(h / G)
@@ -1027,7 +1050,7 @@ class Sheet:
              [Sym("exclude_from_sim"), Sym("no")],
              [Sym("in_bom"), Sym("yes" if c["in_bom"] else "no")],
              [Sym("on_board"), Sym("yes")], [Sym("dnp"), Sym("yes" if c["dnp"] else "no")],
-             [Sym("uuid"), uid()],
+             [Sym("uuid"), OLD["sym"].get((self.page, refv)) or uid()],
              tp("Reference", refv, rx, ry), tp("Value", valv, vx, vy)]
         fpv = c["fp"]
         if fpv is None:
@@ -1218,7 +1241,8 @@ def build_sheet(page, root_uuid, sheet_uuid):
     return doc, failed
 
 
-sheet_file_uuid = {n: uid() for n, _ in SHEETS}
+OLD = load_old_uuids()
+sheet_file_uuid = {n: OLD["file"].get(n) or uid() for n, _ in SHEETS}
 
 
 def sheet_symbol(x, y, w, h, title, fname, su, root_uuid, pnum, pins):
@@ -1248,8 +1272,8 @@ def sheet_symbol(x, y, w, h, title, fname, su, root_uuid, pnum, pins):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    root_uuid = uid()
-    sus = {n: uid() for n, _ in SHEETS}
+    root_uuid = OLD["root"] or uid()
+    sus = {n: OLD["sheet"].get(n) or uid() for n, _ in SHEETS}
     bad = False
     for fname, _ in SHEETS:
         doc, failed = build_sheet(fname, root_uuid, sus[fname])
