@@ -19,6 +19,7 @@ import sys
 
 import pcbnew
 from pcbnew import B_Cu, F_Cu, In1_Cu, In2_Cu
+from shapely.geometry import Point, Polygon
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sexp import find, first, parse  # noqa: E402
@@ -42,6 +43,11 @@ MIRROR = {"A": 1, "B": -1, "C": 1}
 SX = 5.7
 RP_Q = (11.9, 66.1)    # 逆接保護のFET（Q7）の中心（2026-11-29）。ドレインのパッドは x 9.62〜14.18、y 63.33〜67.38、ピンは y=68.85
 RP_DRAIN = (9.62, 63.33, 14.18, 67.38)
+# ドレインのパッドの実際の形（耳つき）。上の2つの耳 x 9.62〜10.37・13.43〜14.18 が y=62.85 まで、左右の耳 y 66.05〜66.96 が x 9.125〜14.675 まで出る。
+# 矩形 RP_DRAIN だけで離すと耳にかかるビアが4本できていた（査読r1130の#4、2026-12-01）
+DRAIN_POLY = [(9.62, 66.052), (9.62, 62.852), (10.37, 62.852), (10.37, 63.327), (13.43, 63.327), (13.43, 62.852), (14.18, 62.852),
+              (14.18, 66.052), (14.675, 66.052), (14.675, 66.957), (14.18, 66.957), (14.18, 67.382), (9.62, 67.382), (9.62, 66.957),
+              (9.125, 66.957), (9.125, 66.052)]
 CAPX = (31.5, 48.9, 66.3)    # 電解は相の間
 OFF = [0, 0]
 MM = pcbnew.FromMM
@@ -73,7 +79,7 @@ GND_IN2 = [(.8, 49 + DY), (10.4, 49 + DY), (10.4, 49.7 + DY), (64, 49.7 + DY), (
 
 # テストポイントの名前の位置（パッドの中心からのずれ、mm）。パッドにも他のシルクにも重ならない最も近い所を探した（2026-11-29）。
 # ゲート（TP1・2・4・5・7・8）は裏面の部品なので、名前も裏面のシルク
-TPOFF = {"TP16": (0, -1.8), "TP13": (0, 1.8), "TP18": (0, -1.8), "TP17": (-1.8, 0), "TP19": (1.9, 0.6),
+TPOFF = {"TP16": (0, -1.8), "TP13": (0, 1.8), "TP18": (0, -1.8), "TP17": (-1.8, 0), "TP19": (2.4, 0.6),
          "TP1": (0, -1.8), "TP2": (0, -1.8), "TP4": (0, -1.8), "TP5": (0, -1.8), "TP7": (0, -1.8), "TP8": (0, -1.8),
          "TP3": (0, 1.8), "TP6": (0, 1.8), "TP9": (0, 1.8)}
 # 部品: ref -> (x, y, 回転)
@@ -124,7 +130,9 @@ PLACE = {
     "L1": (47.7, 10.9, 0),
     "C18": (53.5, 10.9, 0),
     "C13": (35.5, 28.75, 180),
-    "NT7": (35.5, 40.7 + DY, -90),
+    # 2026-12-01 査読r1130の#3: VDRAINの取り出しをVBUSバーの途中(35.5, 45.7)からC2の＋パッドの上端へ。XT60からB・C相へ流れる電流が
+    # NT7→高側ドレインの間を通らない所にし、VDS監視に足される銅箔の降下を C 0.98→0.20mΩ・B 0.78→0.13mΩ に（work_opus/vds_tap_alt.py）
+    "NT7": (48.9, 38.25 + DY, -90),
     "D2": (49.4, 3.8, 0),
     "C4": (52.7, 3.8, -90),
     "U1": (55.8, 3.8, 0),
@@ -353,8 +361,12 @@ def place():
             f.Reference().SetVisible(False)
         if ref in ("TP2", "TP5", "TP8"):    # 上はTP3等の丸に重なるので右へ
             f.Reference().SetPosition(V(x + 1.8, y))
-        f.Reference().SetTextSize(V(.8, .8))
-        f.Reference().SetTextThickness(MM(.12))
+        # JLCの目安（高さ1.0mm・線幅0.153mm未満は読めない）に合わせる（査読r1130の#6、2026-12-01。前は0.8mm・0.12mm）
+        f.Reference().SetTextSize(V(1.0, 1.0))
+        f.Reference().SetTextThickness(MM(.16))
+        for t in f.GraphicalItems():
+            if isinstance(t, pcbnew.PCB_TEXT) and t.GetTextThickness() < MM(.16):
+                t.SetTextThickness(MM(.16))
         for p in f.Pads():
             nm = pins.get((ref, p.GetNumber()))
             if nm:
@@ -476,8 +488,7 @@ def place():
     # XT60の−の下の千鳥のビア。2026-11-29 逆接保護でXT60の−は基板のGNDでなくBATT-（Q7のドレイン）になった。
     # Q7のドレインのパッドの縁から0.35mm以内（ビアの中心で0.65mm）のものは打たない（パッドの中・近くは穴埋めが要る）
     def near_drain(x, y, m=.65):
-        a, b_, c_, d_ = RP_DRAIN
-        return a - m < x < c_ + m and b_ - m - DY < y < d_ + m - DY
+        return Polygon(DRAIN_POLY).distance(Point(x, y + DY)) < m
     y, k = 57.4, 0
     while y <= 59.5 + 1e-6:
         x = 3 + (1.2 / 2 if k % 2 else 0)
@@ -647,8 +658,8 @@ def place():
             for y in (44.3, 45.5, 46.7):
                 via("VBUS", round(x, 2), y)
             x += 1.2
-    # NT7（VDRAIN）の引き出し: ネットタイ内部の銅の図形がパッド1に重なるので、上へ1.5mmだけ固定で出す（2026-11-29）
-    trk(net_of("NT7", "1"), F_Cu, .2, (35.5, 40.2), (35.5, 38.7))
+    # NT7（VDRAIN）の引き出し: ネットタイ内部の銅の図形がパッド1に重なるので、上へ1.5mmだけ固定で出す（2026-11-29、12-01 C2の上へ移した）
+    trk(net_of("NT7", "1"), F_Cu, .2, (48.9, 37.75), (48.9, 36.25))
     # マイコンの右のピン8〜12の出口（2026-11-26）。PA2・PA3（NTC_A・NTC_B）を足したら、隣のISENSE_A・VBUS_SENSE・PA4と
     # 水晶の間で出口を取り合い、迷路法では同時に引けなかったので、ビアを縦にずらして固定で出す（余白は規則の0.15mm以上）
     OFF[:] = [0, 0]
@@ -677,14 +688,15 @@ def place():
     OFF[:] = [0, 0]
     bat = net_of("J1", "2")
     a_, b_, c_, d_ = RP_DRAIN
-    zone(bat, [F_Cu], [(.8, 53.9), (11.6, 53.9), (11.6, 62.1), (14.45, 62.1), (14.45, 67.75), (8.6, 67.75), (8.6, 65.0), (.8, 65.0)], 7)
-    zone(bat, [In1_Cu, B_Cu], [(.8, 54.0), (14.0, 54.0), (14.0, 67.75), (8.6, 67.75), (8.6, 65.0), (.8, 65.0)], 7)
-    zone(bat, [In2_Cu], [(.8, 54.0), (10.6, 54.0), (10.6, 54.8), (14.0, 54.8), (14.0, 67.75), (8.6, 67.75), (8.6, 65.0), (.8, 65.0)], 7)
+    zone(bat, [F_Cu], [(.8, 53.9), (11.6, 53.9), (11.6, 62.1), (14.45, 62.1), (14.45, 67.75), (8.0, 67.75), (8.0, 65.0), (.8, 65.0)], 7)
+    zone(bat, [In1_Cu, B_Cu], [(.8, 54.0), (14.0, 54.0), (14.0, 67.75), (8.0, 67.75), (8.0, 65.0), (.8, 65.0)], 7)
+    zone(bat, [In2_Cu], [(.8, 54.0), (10.6, 54.0), (10.6, 54.8), (14.0, 54.8), (14.0, 67.75), (8.0, 67.75), (8.0, 65.0), (.8, 65.0)], 7)
     # 内層・裏面からドレインのパッドへのビア（パッドの縁から0.35mm以上、上と左）
-    for x in (10.0, 10.9, 11.8, 12.7, 13.6):
-        via(bat, x, b_ - .65)
-    for y in (64.0, 65.0, 66.0, 67.0):
-        via(bat, a_ - .65, y)
+    # 2026-12-01 査読r1130の#4: 前は (10.0・13.6, 62.68) が上の耳に、(8.97, 66・67) が左の耳に0.16mmで、穴がパッドの縁に出ていた。
+    # 耳の角から中心0.65mm以上へ。上は耳の間の3本と左の耳の上の1本（右の耳の上はSHAのベタ）、左の耳の横の2本は x=8.45（H3の銅の禁止円の外）
+    for x, y in ((10.0, 62.2), (11.05, 62.67), (11.9, 62.67), (12.75, 62.67), (8.96, 64.0), (8.96, 65.0), (8.45, 66.0), (8.45, 67.0)):
+        assert not near_drain(x, y - DY), (x, y)
+        via(bat, x, y)
     # ソース（1〜3番、y=68.85）の下のGND。表面のGNDのベタ（全面接続）から2列のビアで内層・裏面へ
     zone("GND", [F_Cu], rect(8.6, 68.25, 13.35, 72.6), 7)
     for x in (9.0, 9.9, 10.8, 11.7, 12.6):
@@ -756,8 +768,10 @@ def place():
         s.SetPosition(V(x, y))
         s.SetLayer(pcbnew.F_SilkS if side == F_Cu else pcbnew.B_SilkS)
         s.SetMirrored(side == B_Cu)
+        # 高さ1.0mm・線幅0.16mm以上（JLCの目安は1.0mm・0.153mm。査読r1130の#6、2026-12-01）
+        size = max(size, 1.0)
         s.SetTextSize(V(size, size))
-        s.SetTextThickness(MM(size * .15))
+        s.SetTextThickness(MM(max(.16, size * .15)))
         b.Add(s)
     for side in (F_Cu, B_Cu):
         for t, c in COLS.items():
@@ -769,16 +783,16 @@ def place():
         f = b.FindFootprintByReference(ref)
         ps = sorted(f.Pads(), key=lambda p: int(p.GetNumber()))
         for p, t in zip(ps, ("V", "G", "G", "A", "B", "Z")):
-            text(t, p.GetPosition().x / 1e6 - 4.6, p.GetPosition().y / 1e6, .8)
+            text(t, p.GetPosition().x / 1e6 - 4.3, p.GetPosition().y / 1e6, .8)    # 2026-12-01 文字を1.0mmにしたのでU4の1番の印から離す
         x1, y1 = ps[0].GetPosition().x / 1e6, ps[0].GetPosition().y / 1e6
         text(nm, x1 - .3, y1 - 4.0, .8)
     x6, y6 = PLACE["J5"][0], PLACE["J5"][1] + 12.5
     for i, t in enumerate(("ENC1 SSI", "A=DO", "B=CLK", "Z=CSN")):
-        text(t, x6 - .6, y6 + 4.4 + 1.2 * i, .8)
+        text(t, x6 - .6, y6 + 4.4 + 1.35 * i, .8)
     # CANのジャンパ（ピンヘッダ）: 終端（JP1・JP2）と、CAN1/CAN2の切替（JP3・JP4、左がCAN1・右がCAN2）
-    text("TERM", 17.6, 18.8, .8, angle=90)
-    text("TERM", 17.6, 10.6, .8, angle=90)
-    text("CAN1", 17.6, 24.3, .8, angle=90)
+    text("TERM", 17.3, 18.8, .8, angle=90)
+    text("TERM", 17.3, 10.6, .8, angle=90)
+    text("CAN1", 17.3, 24.3, .8, angle=90)
     text("CAN2", 28.2, 24.3, .8, angle=90)
     # 2026-11-29 使い方: 行ごとのH・L、終端は端の基板だけ、H・Lは同じ側へ
     text("H", 26.8, 22.5, .8)
@@ -801,21 +815,21 @@ def place():
     text("RESET", 79.9, 7.9, .8)
     text("1", 77.2, 10.9, .8)
     text("2", 81.0, 10.9, .8)
-    text("HARD PANCAKE", 24.6, 28.9, .9)
-    text("r1", 31, 28.9, .8)
+    text("HARD PANCAKE r1", 25.3, 28.9, .9)
     text("CAN", 17.7, 33.6, .9)
     text("ISOLATED", 27.0, 9.6, .8)
-    for i, t in enumerate(("SOA", "SOB", "SOC", "FLT", "DVD", "GND")):
-        text(t, 54.6 + 2.6 * i, 27.7 if i >= 4 else 30.75, .8)    # SOA〜FLTはTPの下（上はR17と重なる）、DVD・GNDは上（下はC3のパッド）
+    # SOA〜SOC（電流のアンプ出力）は2.6mm間隔なので1.0mmの文字では3文字が重なる。IA〜ICにする（2026-12-01）
+    for i, t in enumerate(("IA", "IB", "IC", "FLT", "DVD", "GND")):
+        text(t, 54.6 + 2.6 * i, 27.7 if i == 4 else 30.75, .8)    # IA〜FLT・GNDはTPの下（上はR17と重なる）、DVDは上（GNDを上に書くとDVDとC37・R38にかかる）
     # 裏面シルク: 性能・IN/OUT・ピン配置（FETの放熱シート領域 x=14..65, y=50..66 を避けた空きに配置。2026-11-29）
     text("HARD PANCAKE r1", 80.2, 51.8, .95, B_Cu)
     for i, ln in enumerate(("3PH BLDC / DC DRV", "IN: 10-25.2V (3-6S)", "OUT: 50A pk / 6A cont",
                             "PWM: 20-40kHz (6x)", "CSA: 0.5mR x40 +-70A", "MCU: STM32G474 170MHz", "EXT 30A FUSE REQ")):
         text(ln, 80.2, 53.7 + 1.55 * i, .8, B_Cu)
-    for i, ln in enumerate(("DRV8323RH 60/120mA", "VDS OCP: 0.26V 4us", "PROTECT: I2t + NTC", "CAN ISO: CA-IS2062A")):
-        text(ln, 37.5, 2.5 + 1.6 * i, .8, B_Cu)
+    for i, ln in enumerate(("DRV8323RH 60/120mA", "VDS OCP: 0.26V 4us", "PROTECT: I2t + NTC", "CAN ISO: ISO1044")):
+        text(ln, 39.0, 2.5 + 1.6 * i, .8, B_Cu)
     for i, ln in enumerate(("CAN-FD IN/OUT (ISO)", "MAX 5Mbps", "1-2:CAN1 3-6:CAN2", "4-5:12V  7-8:GND")):
-        text(ln, 20.2, 2.5 + 1.6 * i, .8, B_Cu)
+        text(ln, 19.5, 2.5 + 1.6 * i, .8, B_Cu)
     text("PWR IN (XT60)", 10.5, 43.2, .85, B_Cu)
     text("10-25.2V 3-6S", 10.5, 44.8, .8, B_Cu)
     text("MOTOR OUT", 30.5, 70.6, .85, B_Cu)

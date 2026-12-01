@@ -737,7 +737,7 @@ R(B, "100k", "VBUS", "BUCK_EN", (76.2, ry(69) - 5.08))
 # ---- 2026-11-29 低側ゲートGLxの負の振れのクランプ。GLx（カソード）–PGND（アノード）にショットキー。DRVのGLxのピンのすぐそばに置く。
 # GLxの絶対最大は200nsで−1.5V。DRVにGLxの負側のクランプの規定は無い。シミュ（sim/run_glclamp.py、50A・IDRIVE 75kΩ）で
 # 無しだと−5.0V（寄生2倍で−6.1V）、RB160M-30で−0.5〜−0.8V。moteus c1（DRV8323S）もGLx–GNDPWRにBAT41KFILM。
-# RB160M-30（ROHM、30V 1A、0.48V@1A、IR 50µA@30V、JLC Preferred C7502715）はBAT41（−1.4V）より効き、1N5819WS（Basic）よりリークが1桁小さい。
+# RB160M-30（JLC Preferred C7502715は宏嘉诚（R+O）製。30V 1A、0.55V max@1A、IR 40µA max@30V。2026-12-01 ROHMと書いていたのを訂正）はBAT41（−1.4V）より効き、1N5819WS（Basic）よりリークが1桁小さい。
 # 部品番号がずれないよう最後に足す（D7=A、D8=B、D9=C）
 for k, ph in enumerate("ABC"):
     block("%s相 ハーフブリッジ" % ph)

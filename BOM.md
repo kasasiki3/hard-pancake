@@ -49,7 +49,7 @@
 | ESDCAN24-2BLY | 1 |
 | RT9013-33GB | 1 |
 | SN74LVC1G17DBVR（エンコーダ2用バッファ、UMW、Extended、C7394021） | 3 |
-| RB160M-30（GLx–PGNDのショットキー、ROHM、Preferred、C7502715） | 3 |
+| RB160M-30（GLx–PGNDのショットキー、宏嘉诚（R+O）、Preferred、C7502715） | 3 |
 | BZT52C12（逆接保護のゲートのツェナー 12V、SOD-123、Preferred、C19077410） | 1 |
 | NCP18XH103F03RB（NTC 10kΩ） | 3 |
 
