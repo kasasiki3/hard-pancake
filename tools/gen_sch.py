@@ -766,6 +766,12 @@ comp(M, "U", "Regulator_Linear:L7805", "L78M05ABDT-TR", {"1": "CAN_12V", "2": "G
 # バスの12Vはケーブルから来る（基板の中に電源の出力ピンが無い）ので、ERCのためにPWR_FLAGを付ける
 comp(M, "#FLG", "power:PWR_FLAG", "PWR_FLAG", {"1": "CAN_12V"}, (297.18, 139.7), in_bom=False, txt="left")
 
+# ---- 2026-12-01 エンコーダ2のバッファの入力（2番ピン）を10kΩで+5Vへ（査読r1130の#7）。端子を抜くと入力が浮き、雑音でTIM3が数えるため。
+# ポート1はマイコンに直接入るので内蔵プルアップで足りる。UMWのSN74LVC1G17は電源によらず入力5.5Vまで。部品番号がずれないよう最後に足す（R41=A、R42=B、R43=Z）
+block("エンコーダ2 (ABZ、5V入力はSN74LVC1G17で3.3Vへ変換)")
+for s_ in ("ENC2_A", "ENC2_B", "ENC2_Z"):
+    R(M, "10k", "+5V", s_ + "_BUF", (E2_BUF_X[s_] - 15.24, my(E2_ROW[s_]) - 5.08))
+
 SHEETS = [("power", "電源"), ("bridge", "パワー段"), ("ctrl", "制御 (MCU・CAN・エンコーダ)")]
 PAPER = {"power": ("A3", 420, 297), "bridge": ("A3", 420, 297), "ctrl": ("A3", 420, 297)}
 
