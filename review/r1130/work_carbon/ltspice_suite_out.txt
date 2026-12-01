@@ -1,0 +1,35 @@
+=== TEST 1: ハーフブリッジ過渡（実配線T字GLクランプ・2.2R+2.2nF・温度Vto・DCバイアス感度） ===
+  A_1x_25C_typ     : Vdsl= 33.8V Vdsh= 31.9V SWmin=-4.85V SPmin=-1.70V GLpin=-0.52V GLbump=0.25V Ishoot_LS= 25.4A Ipk_HS= 76.4A
+  A_1x_25C_in      : Vdsl= 32.3V Vdsh= 31.0V SWmin=-0.60V SPmin=-1.79V GLpin=-0.32V GLbump=0.02V Ishoot_LS=  0.0A Ipk_HS=-50.0A
+  B_1x_25C_typ     : Vdsl= 33.7V Vdsh= 31.9V SWmin=-4.85V SPmin=-1.75V GLpin=-0.59V GLbump=0.24V Ishoot_LS= 25.4A Ipk_HS= 76.4A
+  A_2x_25C_typ     : Vdsl= 40.6V Vdsh= 34.1V SWmin=-6.17V SPmin=-3.23V GLpin=-0.43V GLbump=0.26V Ishoot_LS= 25.2A Ipk_HS= 76.4A
+  A_2x_25C_in      : Vdsl= 34.0V Vdsh= 35.0V SWmin=-1.51V SPmin=-3.31V GLpin=-0.34V GLbump=0.06V Ishoot_LS=  0.0A Ipk_HS=-50.0A
+  A_1x_25C_vt12    : Vdsl= 33.8V Vdsh= 31.9V SWmin=-4.86V SPmin=-1.74V GLpin=-0.68V GLbump=0.25V Ishoot_LS= 25.4A Ipk_HS= 76.4A
+  A_1x_125C_vt07   : Vdsl= 41.6V Vdsh= 31.3V SWmin=-4.56V SPmin=-2.32V GLpin=-0.77V GLbump=0.40V Ishoot_LS= 31.4A Ipk_HS= 82.1A
+  A_2x_125C_vt07   : Vdsl= 49.7V Vdsh= 33.4V SWmin=-5.79V SPmin=-4.07V GLpin=-0.62V GLbump=0.44V Ishoot_LS= 31.1A Ipk_HS= 82.1A
+  A_2x_125C_nocl   : Vdsl= 49.8V Vdsh= 33.4V SWmin=-5.83V SPmin=-4.42V GLpin=-9.60V GLbump=0.26V Ishoot_LS= 31.1A Ipk_HS= 82.0A
+  A_2x_lowC22u     : Vdsl= 40.6V Vdsh= 34.1V SWmin=-6.18V SPmin=-3.26V GLpin=-0.42V GLbump=0.34V Ishoot_LS= 25.2A Ipk_HS= 76.4A
+  A_2x_70A_28V     : Vdsl= 60.7V Vdsh= 37.2V SWmin=-6.57V SPmin=-4.97V GLpin=-0.78V GLbump=0.54V Ishoot_LS= 37.0A Ipk_HS=108.0A
+
+=== TEST 2A: 正接続ホットプラグ突入電流・VBUSオーバーシュート・Q7過渡熱エネルギー ===
+  6S_lowZ_0u3H    : Vbus_pk= 0.00V Inrush=   0.0A Pq7_pk=   0.0W Eq7= 0.00mJ Itvs= 0.00A Etvs= 0.00mJ t(Vgs=4.5V)=-1.00ms t(8V)=-1.00ms
+  6S_lowZ_1uH     : Vbus_pk= 0.00V Inrush=   0.0A Pq7_pk=   0.0W Eq7= 0.00mJ Itvs= 0.00A Etvs= 0.00mJ t(Vgs=4.5V)=-1.00ms t(8V)=-1.00ms
+  6S_lowZ_3uH     : Vbus_pk= 0.00V Inrush=   0.0A Pq7_pk=   0.0W Eq7= 0.00mJ Itvs= 0.00A Etvs= 0.00mJ t(Vgs=4.5V)=-1.00ms t(8V)=-1.00ms
+  6S_cold_ESR2x   : Vbus_pk= 0.00V Inrush=   0.0A Pq7_pk=   0.0W Eq7= 0.00mJ Itvs= 0.00A Etvs= 0.00mJ t(Vgs=4.5V)=-1.00ms t(8V)=-1.00ms
+  3S_10V_1uH      : Vbus_pk= 0.00V Inrush=   0.0A Pq7_pk=   0.0W Eq7= 0.00mJ Itvs= 0.00A Etvs= 0.00mJ t(Vgs=4.5V)=-1.00ms t(8V)=-1.00ms
+  6S_30Aload_1uH  : Vbus_pk= 0.00V Inrush=   0.0A Pq7_pk=   0.0W Eq7= 0.00mJ Itvs= 0.00A Etvs= 0.00mJ t(Vgs=4.5V)=-1.00ms t(8V)=-1.00ms
+
+=== TEST 2B: 逆接続ホットプラグ過渡 & 高温リーク電流時のVBUS負電圧検証 ===
+  Rev_25C_typ     : Vgs7_pk=+0.63V Iq7_tr=  0.93A Vbus_min_tr=  -9.2mV Vbus_steady=  -4.8mV Idrv_sub= 0.00uA
+  Rev_25C_maxIDSS : Vgs7_pk=+0.50V Iq7_tr=  0.94A Vbus_min_tr=-151.8mV Vbus_steady=-147.4mV Idrv_sub= 0.00uA
+  Rev_100C_typ    : Vgs7_pk=+0.54V Iq7_tr=  0.94A Vbus_min_tr= -98.8mV Vbus_steady= -94.4mV Idrv_sub= 0.00uA
+  Rev_125C_typ    : Vgs7_pk=+0.50V Iq7_tr=  0.94A Vbus_min_tr=-151.8mV Vbus_steady=-147.4mV Idrv_sub= 0.00uA
+  Rev_125C_max    : Vgs7_pk=+0.46V Iq7_tr=  0.95A Vbus_min_tr=-257.3mV Vbus_steady=-252.8mV Idrv_sub= 0.01uA
+
+=== TEST 3: 短絡保護過渡（4usデグリッチ + DRVソフトシャットダウン vs アバランシェ耐量） ===
+  BoardShort_0u15H_soft20m  : Isc_pk=1104.2A Vds_pk= 66.3V Efet_tot=128.27mJ E_avalanche=18.11mJ
+  BoardShort_0u15H_fast120m : Isc_pk=1104.2A Vds_pk= 66.7V Efet_tot=125.35mJ E_avalanche=19.76mJ
+  WireShort_0u5H_soft20m    : Isc_pk= 906.6A Vds_pk= 66.3V Efet_tot=263.39mJ E_avalanche=49.55mJ
+  WireShort_0u5H_fast120m   : Isc_pk= 906.6A Vds_pk= 66.4V Efet_tot=263.23mJ E_avalanche=52.82mJ
+  WireShort_2u0H_soft20m    : Isc_pk= 667.2A Vds_pk= 66.1V Efet_tot=310.70mJ E_avalanche=53.69mJ
+  BoardShort_125C_soft20m   : Isc_pk=1057.2A Vds_pk= 66.3V Efet_tot=124.39mJ E_avalanche=17.16mJ

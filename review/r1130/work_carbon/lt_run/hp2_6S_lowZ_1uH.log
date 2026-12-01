@@ -1,0 +1,28 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\hp2_6S_lowZ_1uH.cir
+Start Time: Mon Nov 30 10:35:16 2026
+Options:reltol=1e-3 abstol=1e-6 vntol=1e-4
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+abstol = 1e-06
+volttol = 0.0001
+.OP point found by inspection.
+.OP point found by inspection.
+Total elapsed time: 0.134 seconds.
+Total iterations: 30283
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\hp2_6S_lowZ_1uH.cir
+
+vbus_pk: MAX(V(vbus))=37.282497406 FROM 0 TO 0.003
+inrush_pk: MAX(I(Lwire))=324.433319092 FROM 0 TO 0.003
+vds7_pk: MAX(-V(bminus))=1.37243211269 FROM 0 TO 0.003
+pq7_pk: MAX((-V(bminus))*I(Lwire))=445.09598433 FROM 0 TO 0.003
+eq7_mj: INTEG((-V(bminus))*I(Lwire)*1000)=17.8376017876 FROM 0 TO 0.003
+itvs_pk: MAX(I(Btvs))=3.15208148956 FROM 0 TO 0.003
+etvs_mj: INTEG(V(vbus)*I(Btvs)*1000)=2.19014595794 FROM 0 TO 0.003
+t_vgs45: V(g7)=4.5 AT 7.62537224891e-05
+t_vgs80: V(g7)=8.0 AT 0.000160170274329

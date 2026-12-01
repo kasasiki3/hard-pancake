@@ -1,0 +1,484 @@
+NTMFS5C628NL
+
+Power MOSFET                                                                                  www.onsemi.com
+
+60 V, 2.4 mW, 150 A, Single N-Channel
+
+Features
+
+� Small Footprint (5x6 mm) for Compact Design
+� Low RDS(on) to Minimize Conduction Losses
+� Low QG and Capacitance to Minimize Driver Losses
+� These Devices are Pb-Free and are RoHS Compliant
+
+MAXIMUM RATINGS (TJ = 25캜 unless otherwise noted)                                  V(BR)DSS   RDS(ON) MAX                    ID MAX
+                                                                                       60 V   2.4 mW @ 10 V                    150 A
+Parameter                                         Symbol Value Unit                           3.3 mW @ 4.5 V
+
+Drain-to-Source Voltage                           VDSS  60      V
+
+Gate-to-Source Voltage                            VGS   �20     V
+
+Continuous Drain                 TC = 25캜        ID    150     A                                      D (5)
+Current RqJC
+(Notes 1, 3)             Steady TC = 100캜              110
+
+Power Dissipation        State TC = 25캜          PD    110 W
+RqJC (Note 1)
+                                 TC = 100캜             56                          G (4)
+
+Continuous Drain                 TA = 25캜        ID    28      A
+Current RqJA
+(Notes 1, 2, 3)          Steady TA = 100캜              20                                                        S (1,2,3)
+                                                                                              N-CHANNEL MOSFET
+Power Dissipation        State TA = 25캜          PD    3.7     W
+RqJA (Notes 1 & 2)
+                                 TA = 100캜             1.9
+
+Pulsed Drain Current TA = 25캜, tp = 10 ms        IDM   900     A                                                   MARKING
+                                                                                                                    DIAGRAM
+
+Operating Junction and Storage Temperature        TJ, Tstg - 55 to 캜                                                      D
+                                                                 +175
+                                                                                                    1          S              D
+
+Source Current (Body Diode)                       IS    120     A                        DFN5                  S 5C628L
+                                                                                      (SO-8FL)
+Single Pulse Drain-to-Source Avalanche            EAS   565 mJ                      CASE 488AA                 S AYWZZ
+Energy (IL(pk) = 9 A)                                                                  STYLE 1
+                                                                                                               G              D
+Lead Temperature for Soldering Purposes
+(1/8 from case for 10 s)                                                                                                   D
+
+                                                  TL    260 캜
+
+                                                                                    5C628L = Specific Device Code
+
+Stresses exceeding those listed in the Maximum Ratings table may damage the         A                  = Assembly Location
+device. If any of these limits are exceeded, device functionality should not be
+assumed, damage may occur and reliability may be affected.                          Y                  = Year
+
+                                                                                    W                  = Work Week
+
+                                                                                    ZZ                 = Lot Traceability
+
+THERMAL RESISTANCE MAXIMUM RATINGS
+
+Parameter                                         Symbol Value Unit
+
+Junction-to-Case - Steady State                   RqJC  1.3 캜/W                               ORDERING INFORMATION
+
+Junction-to-Ambient - Steady State (Note 2) RqJA        40                          See detailed ordering, marking and shipping information in the
+                                                                                    package dimensions section on page 5 of this data sheet.
+
+1. The entire application environment impacts the thermal resistance values shown,
+
+    they are not constants and are only valid for the particular conditions noted.
+2. Surface-mounted on FR4 board using a 650 mm2, 2 oz. Cu pad.
+
+3. Maximum current for pulses as long as 1 second is higher but is dependent
+
+    on pulse duration and duty cycle.
+
+� Semiconductor Components Industries, LLC, 2016             1                                                 Publication Order Number:
+                                                                                                                        NTMFS5C628NL/D
+February, 2016 - Rev. 1
+                                          NTMFS5C628NL
+
+ELECTRICAL CHARACTERISTICS (TJ = 25캜 unless otherwise specified)
+
+                 Parameter          Symbol      Test Condition                      Min Typ Max Unit
+
+OFF CHARACTERISTICS
+
+Drain-to-Source Breakdown Voltage   V(BR)DSS    VGS = 0 V, ID = 250 mA              60              V
+Drain-to-Source Breakdown Voltage   V(BR)DSS/
+Temperature Coefficient                                                                  26         mV/캜
+Zero Gate Voltage Drain Current         TJ
+                                       IDSS     VGS = 0 V,         TJ = 25 캜                  10
+Gate-to-Source Leakage Current                  VDS = 60 V         TJ = 125캜                               mA
+ON CHARACTERISTICS (Note 4)            IGSS
+                                                                                               250
+
+                                                VDS = 0 V, VGS = 20 V                          100  nA
+
+Gate Threshold Voltage               VGS(TH)    VGS = VDS, ID = 135 mA              1.2        2.0  V
+Threshold Temperature Coefficient   VGS(TH)/TJ
+Drain-to-Source On Resistance                                                            -5.0       mV/캜
+                                      RDS(on)
+Forward Transconductance                        VGS = 10 V         ID = 50 A             2.0   2.4
+CHARGES AND CAPACITANCES                gFS
+                                                VGS = 4.5 V        ID = 50 A             2.6   3.3  mW
+
+                                                VDS = 15 V, ID = 50 A                    110        S
+
+Input Capacitance                   CISS                                                 3600
+
+Output Capacitance                  COSS        VGS = 0 V, f = 1 MHz, VDS = 25 V         1700       pF
+
+Reverse Transfer Capacitance        CRSS                                                 28
+
+Total Gate Charge                   QG(TOT)     VGS = 4.5 V, VDS = 48 V; ID = 50 A       24
+
+Total Gate Charge                   QG(TOT)     VGS = 10 V, VDS = 48 V; ID = 50 A        52
+
+Threshold Gate Charge               QG(TH)                                               6.0        nC
+
+Gate-to-Source Charge               QGS                                                  12
+Gate-to-Drain Charge
+                                    QGD         VGS = 4.5 V, VDS = 48 V; ID = 50 A       4.5
+
+Plateau Voltage                     VGP                                                  3.0        V
+
+SWITCHING CHARACTERISTICS (Note 5)
+
+Turn-On Delay Time                  td(ON)                                               15
+
+Rise Time                           tr          VGS = 4.5 V, VDS = 30 V,                 150
+                                                  ID = 50 A, RG = 2.5 W                                            ns
+Turn-Off Delay Time                 td(OFF)
+                                                                                         28
+Fall Time                           tf
+                                                                                         70
+
+DRAIN-SOURCE DIODE CHARACTERISTICS
+
+Forward Diode Voltage               VSD         VGS = 0 V,         TJ = 25캜             0.8   1.2
+
+                                                IS = 50 A          TJ = 125캜                                       V
+                                                                                         0.75
+
+Reverse Recovery Time               tRR                                                  55
+
+Charge Time                         ta          VGS = 0 V, dIs/dt = 100 A/ms,            28         ns
+Discharge Time
+                                    tb          IS = 50 A                                28
+
+Reverse Recovery Charge             QRR                                                  60         nC
+
+Product parametric performance is indicated in the Electrical Characteristics for the listed test conditions, unless otherwise noted. Product
+performance may not be indicated by the Electrical Characteristics if operated under different conditions.
+4. Pulse Test: pulse width v 300 ms, duty cycle v 2%.
+5. Switching characteristics are independent of operating junction temperatures.
+
+                                             www.onsemi.com
+                                                          2
+                                                                                          NTMFS5C628NL
+
+                                                                           TYPICAL CHARACTERISTICS
+
+                                          250                   VGS = 4.0 V to 10 V       3.6 V                                                     250     VDS = 5 V
+                                          225                                                                                                       225
+ID, DRAIN CURRENT (A)                     200                                             3.2 V           ID, DRAIN CURRENT (A)                     200
+                                          175                                                                                                       175
+                                          150                                             2.8 V                                                     150                TJ = 25캜
+                                          125                                                                                                       125
+                                          100                                             2.4 V                                                     100                TJ = 125캜                       TJ = -55캜
+
+                                           75     1.0              2.0               3.0             4.0                                             75     0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0
+                                           50                                                                                                        50
+                                           25                                                                                                        25
+
+                                             0                                                                                                         0
+                                               0                                                                                                         0
+
+                                                  VDS, DRAIN-TO-SOURCE VOLTAGE (V)                                                                          VGS, GATE-TO-SOURCE VOLTAGE (V)
+
+                                                  Figure 1. On-Region Characteristics                                                                       Figure 2. Transfer Characteristics
+
+RDS(on), DRAIN-TO-SOURCE RESISTANCE (mW)  9                                                               RDS(on), DRAIN-TO-SOURCE RESISTANCE (mW)  3.0
+                                                                                                                                                            TJ = 25캜
+                                          8                                               TJ = 25캜                                                                        VGS = 4.5 V
+                                                                                          ID = 50 A                                                 2.8
+
+                                          7                                                                                                         2.6
+
+                                          6
+
+                                                                                                                                                    2.4
+
+                                          5
+
+                                          4                                                                                                         2.2
+                                                                                                                                                                                            VGS = 10 V
+                                          3
+                                                                                                                                                    2.0
+
+                                          2                                                                                                         1.8
+
+                                          1                                                                                                         1.6
+                                                                                                                                                         0 20 40 60 80 100 120 140 160
+                                             23   4             5  6    7            8    9 10                                                                                 ID, DRAIN CURRENT (A)
+                                                                                                                                                         Figure 4. On-Resistance vs. Drain Current and
+                                                  VGS, GATE-TO-SOURCE VOLTAGE (V)                                                                                                 Gate Voltage
+
+                                                  Figure 3. On-Resistance vs. Gate-to-Source
+                                                                            Voltage
+
+RDS(on), NORMALIZED DRAIN-TO-             2.0                                                             IDSS, LEAKAGE (nA)1.E+06                                         TJ = 175캜
+   SOURCE RESISTANCE                                VGS = 10 V                                                              1.E+05                                         TJ = 125캜
+                                                                                                                            1.E+04
+                                          1.8 ID = 50 A
+                                          1.6
+
+                                          1.4
+
+                                          1.2                                                                               1.E+03                                         TJ = 85캜
+
+                                          1.0
+
+                                                                                                                                  1.E+02
+                                          0.8
+
+                                          0.6                                                                               1.E+01
+                                             -50
+                                                  -25 0 25 50 75 100 125 150                         175                                                 5  15         25  35                           45          55
+                                                        TJ, JUNCTION TEMPERATURE (캜)
+                                                                                                                                                            VDS, DRAIN-TO-SOURCE VOLTAGE (V)
+                                                  Figure 5. On-Resistance Variation with
+                                                                    Temperature                                                                             Figure 6. Drain-to-Source Leakage Current
+                                                                                                                                                                                   vs. Voltage
+
+                                                                                          www.onsemi.com
+                                                                                                       3
+                                                                         NTMFS5C628NL
+
+                                                                  TYPICAL CHARACTERISTICS
+
+10000                                                                     CISS          VGS, GATE-TO-SOURCE VOLTAGE (V)  10
+ 1000                                                                     COSS                                                                                    QT
+
+                                                                                                                          9
+
+C, CAPACITANCE (pF)                                                                                                      8
+
+                                                                                                                         7
+
+                       100                                                                                               6
+
+                                                                                                                         5
+
+                       10                                                                                                4     QGS            QGD
+
+                                                                          CRSS                                           3
+
+                       1 VGS = 0 V                                                                                       2                                                VDS = 48 V
+
+                                TJ = 25캜                                                                                1                                                TJ = 25캜
+
+                               f = 1 MHz                                                                                                                                  ID = 50 A
+                       0.1
+                                                                                                                         0
+
+                             0         10     20  30          40      50           60                                       0       10             20                 30          40        50
+
+                                       VDS, DRAIN-TO-SOURCE VOLTAGE (V)                                                             QG, TOTAL GATE CHARGE (nC)
+
+                                       Figure 7. Capacitance Variation                                                         Figure 8. Gate-to-Source vs. Total Charge
+
+t, TIME (ns)                      tr                                                    IS, SOURCE CURRENT (A)           100
+                                                                                                                                   VGS = 0 V
+                       100
+                                  tf                                                                                      10
+
+                              td(off)                                 VGS = 4.5 V                                        1                             TJ = 25캜 TJ = -55캜
+                                                                      VDS = 30 V                                                   TJ = 125캜
+                              td(on)                                  ID = 50 A
+                                                                                                                         0.1
+                       10                                 10                       100                                         0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0
+                           1                                                                                                             VSD, SOURCE-TO-DRAIN VOLTAGE (V)
+                                                                                                                                Figure 10. Diode Forward Voltage vs. Current
+                                                RG, GATE RESISTANCE (W)
+                                                                                                                         100
+                                Figure 9. Resistive Switching Time Variation
+                                                 vs. Gate Resistance
+
+ID, DRAIN CURRENT (A)1000                                1 ms 500 ms                    IPEAK, DRAIN CURRENT (A)
+                      100                         10 ms
+
+                       10                                                                                                                                               TJ (initial)= 25캜
+
+                                TC = 25캜                                                                                10
+                        1 VGS  10 V                                                                                                            TJ (initial)= 100캜
+
+                                Single Pulse
+
+                       0.1                 RDS(on) Limit
+
+                                           Thermal Limit
+
+                                           Package Limit                                                                 1
+                                                                                                                           1.E-05
+                       0.01                                                                                                                   1.E-04                      1.E-03            1.E-02
+
+                             0.1              1               10              100
+
+                                       VDS, DRAIN-TO-SOURCE VOLTAGE (V)                                                                        TAV, TIME IN AVALANCHE (s)
+
+                                  Figure 11. Maximum Rated Forward Biased                                                      Figure 12. Maximum Drain Current vs. Time in
+                                                  Safe Operating Area                                                                                   Avalanche
+
+                                                                          www.onsemi.com
+                                                                                       4
+                                                                       NTMFS5C628NL
+
+                                                                TYPICAL CHARACTERISTICS
+
+RqJA, EFFECTIVE TRANSIENT THERMAL100
+   RESISTANCE (캜/W)
+                                        50% Duty Cycle
+                                  10 20%
+
+                                        10%
+                                         5%
+                                    1 2%
+
+                                         1%
+                                 0.1
+
+                                 0.01
+                                          Single Pulse
+
+                                 0.001         0.00001  0.0001  0.001    0.01              0.1             1  10  100                 1000
+                                     0.000001
+
+                                                                         PULSE TIME (sec)
+
+                                                                Figure 13. Thermal Characteristics
+
+DEVICE ORDERING INFORMATION                                     Marking                         Package           Shipping
+                  Device
+
+NTMFS5C628NLT1G                                                 5C628L                            DFN5            1500 / Tape & Reel
+                                                                                                (Pb-Free)
+
+NTMFS5C628NLT3G                                                 5C628L                            DFN5            5000 / Tape & Reel
+                                                                                                (Pb-Free)
+
+For information on tape and reel specifications, including part orientation and tape sizes, please refer to our Tape and Reel Packaging
+ Specifications Brochure, BRD8011/D.
+
+                                                                        www.onsemi.com
+                                                                                     5
+                                                                  NTMFS5C628NL
+
+                                                               PACKAGE DIMENSIONS
+
+                                      2X                          DFN5 5x6, 1.27P                                     NOTES:
+                                                                      (SO-8FL)                                         1. DIMENSIONING AND TOLERANCING PER
+                                             0.20 C                                                                         ASME Y14.5M, 1994.
+                                            A                       CASE 488AA                                         2. CONTROLLING DIMENSION: MILLIMETER.
+                                                                       ISSUE L                                         3. DIMENSION D1 AND E1 DO NOT INCLUDE
+                                                 B 2X                                                                       MOLD FLASH PROTRUSIONS OR GATE
+                                   D                                                                                        BURRS.
+
+                              2                                0.20 C                                                             MILLIMETERS
+                                  D1
+                                                                                                                             MIN NOM MAX
+                                                                                                                      DIM    0.90 1.00 1.10
+                                                                                                                             0.00 --- 0.05
+                                                                                                                      A      0.33 0.41 0.51
+                                                                                                                             0.23 0.28 0.33
+                                                                                                                      A1     5.00 5.15 5.30
+                                                                                                                             4.70 4.90 5.10
+                                                     E1                                      4X                       b      3.80 4.00 4.20
+                                                     2E                                                                      6.00 6.15 6.30
+                                                                                             q                        c      5.70 5.90 6.10
+                                                                                                                             3.45 3.65 3.85
+                                                                                                                      D
+                                                                                                                                      1.27 BSC
+                                                                                                                      D1     0.51 0.61 0.71
+                                                                                                                             1.20 1.35 1.50
+                                                               c                                 A1                   D2     0.51 0.61 0.71
+                                                                                                                      E
+                                                                                                                                     0.125 REF
+                                                                                                                      E1     3.00 3.40 3.80
+
+                          1 2 34                                                                                      E2       0 _ --- 12 _
+
+                           TOP VIEW                                                                                   e                STYLE 1:
+                                                                                                                                          PIN 1. SOURCE
+                                                                                                                      G                         2. SOURCE
+                                                                                                                                                3. SOURCE
+                                                                       3X                            C                K                         4. GATE
+                                                                                                                                                5. DRAIN
+0.10 C                                                                 e                        SEATING               L
+0.10 C                                                                                           PLANE                L1
+
+                                                                       DETAIL A                                       M
+
+                                                     A                                                                q
+                                                     DETAIL A
+                          SIDE VIEW                                             RECOMMENDED
+                                                                          SOLDERING FOOTPRINT*
+
+                                                                          2X                     4.560
+
+                                                                       0.495
+
+            8X b                                                                      2X
+0.10 C A B
+0.05 c L                                                                           1.530
+
+                           1          e/2                                                                             3.200
+                                                                                                                              4.530
+                                      4
+
+                                          K
+
+                   E2                                             2X                                                  1.330
+
+        PIN 5                                        L1 M      0.905
+                                                                                          1
+(EXPOSED PAD)
+
+G                             D2                                  0.965                                           1.270
+                                                                                                                  PITCH
+                       BOTTOM VIEW                                             4X
+                                                                                                         DIMENSIONS: MILLIMETERS
+                                                                         1.000
+
+                                                                       4X 0.750
+
+                                                               *For additional information on our Pb-Free strategy and soldering
+                                                                details, please download the ON Semiconductor Soldering and
+                                                                Mounting Techniques Reference Manual, SOLDERRM/D.
+
+ON Semiconductor and the      are registered trademarks of Semiconductor Components Industries, LLC (SCILLC) or its subsidiaries in the United States and/or other countries.
+
+SCILLC owns the rights to a number of patents, trademarks, copyrights, trade secrets, and other intellectual property. A listing of SCILLC's product/patent coverage may be accessed
+
+at www.onsemi.com/site/pdf/Patent-Marking.pdf. SCILLC reserves the right to make changes without further notice to any products herein. SCILLC makes no warranty, representation
+
+or guarantee regarding the suitability of its products for any particular purpose, nor does SCILLC assume any liability arising out of the application or use of any product or circuit, and
+
+specifically disclaims any and all liability, including without limitation special, consequential or incidental damages. "Typical" parameters which may be provided in SCILLC data sheets
+
+and/or specifications can and do vary in different applications and actual performance may vary over time. All operating parameters, including "Typicals" must be validated for each
+
+customer application by customer's technical experts. SCILLC does not convey any license under its patent rights nor the rights of others. SCILLC products are not designed, intended,
+
+or authorized for use as components in systems intended for surgical implant into the body, or other applications intended to support or sustain life, or for any other application in which
+
+the failure of the SCILLC product could create a situation where personal injury or death may occur. Should Buyer purchase or use SCILLC products for any such unintended or
+
+unauthorized application, Buyer shall indemnify and hold SCILLC and its officers, employees, subsidiaries, affiliates, and distributors harmless against all claims, costs, damages, and
+
+expenses, and reasonable attorney fees arising out of, directly or indirectly, any claim of personal injury or death associated with such unintended or unauthorized use, even if such claim
+
+alleges that SCILLC was negligent regarding the design or manufacture of the part. SCILLC is an Equal Opportunity/Affirmative Action Employer. This literature is subject to all applicable
+
+copyright laws and is not for resale in any manner.
+
+PUBLICATION ORDERING INFORMATION                               N. American Technical Support: 800-282-9855 Toll Free  ON Semiconductor Website: www.onsemi.com
+                                                                USA/Canada
+ LITERATURE FULFILLMENT:                                                                                              Order Literature: http://www.onsemi.com/orderlit
+  Literature Distribution Center for ON Semiconductor          Europe, Middle East and Africa Technical Support:
+  19521 E. 32nd Pkwy, Aurora, Colorado 80011 USA                Phone: 421 33 790 2910                                For additional information, please contact your local
+  Phone: 303-675-2175 or 800-344-3860 Toll Free USA/Canada                                                            Sales Representative
+  Fax: 303-675-2176 or 800-344-3867 Toll Free USA/Canada       Japan Customer Focus Center
+  Email: orderlit@onsemi.com                                    Phone: 81-3-5817-1050
+
+                                                                  www.onsemi.com                                                     NTMFS5C628NL/D
+                                                                               6
+

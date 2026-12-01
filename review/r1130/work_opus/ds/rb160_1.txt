@@ -1,0 +1,629 @@
+Data Sheet
+www.rohm.com
+© 2015  ROHM Co., Ltd. All rights reserved.
+Schottky barrier diode
+     RB160M-30
+Applications
+Dimensions (Unit :  mm)
+Land size figure (Unit : mm)
+General rectification
+Features
+1) Small power mold type. (PMDU)
+2) Low IR.
+3) High reliability
+Construction
+Silicon epitaxial planer
+              Structure
+Taping specifications (Unit : mm)
+Absolute maximum ratings (Ta=25°C)
+Symbol
+Unit
+Reverse voltage (repetitive peak)
+VRM
+V
+VR
+V
+Average rectified forward current
+Io
+A
+Forward current surge peak (60Hz / 1cyc) 
+IFSM
+A
+Tj
+C
+Tstg
+C
+(*1)Mounted on epoxy board. 180° Half sine wave
+Electrical characteristic (Ta=25°C)
+Symbol
+Min.
+Typ.
+Max.
+Unit
+VF1
+-
+0.39
+0.46
+V
+IF=0.5A
+VF2
+-
+0.43
+0.48
+V
+IF=1.0A
+IR1
+-
+3.0
+20
+A
+VR=15V
+IR2
+-
+9.0
+50
+A
+VR=30V
+Conditions
+Parameter
+Forward voltage
+Parameter
+Limits
+30
+Reverse voltage (DC)
+30
+Reverse current
+1
+30
+Junction temperature
+125
+Storage temperature
+40 to 125
+ROHM :
+JEDEC :SOD-123
+Manufacture Date
+PMDU
+1.2
+3.05
+0.85
+0.9±0.1
+1.6±0.1
+2.6±0.1
+3.5±0.2
+0.8±0.1
+0.1±0.1
+　　　 0.05
+1
+0.
+1
+4.0±0.1
+2.0±0.05
+φ1.55±0.05
+1.81±0.1
+4.0±0.1
+φ1.0±0.1
+3.5±0.05
+1.75±0.1
+8.0±0.2
+0.25±0.05
+1.5MAX
+3.71±0.1
+1.550.05
+1.00.1
+3.710.08
+3.5±0.12
+1/3
+ 2015.09 -  Rev.D
+Not Recommended for 
+New Designs
+
+=====PAGE=====
+ 
+www.rohm.com
+© 2015  ROHM Co., Ltd. All rights reserved.
+Data Sheet
+RB160M-30
+Electrical characteristic curves
+0.1
+1
+10
+100
+1000
+0.001
+0.01
+0.1
+1
+10
+100
+1000
+Rth(j-a)
+Rth(j-c)
+Mounted on epoxy board
+0
+5
+10
+15
+20
+AVE:11.7ns
+Ta=25℃
+IF=0.5A
+IR=1A
+Irr=0.25*IR
+n=10pcs
+0
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100
+FORWARD VOLTAGE：VF(mV)
+VF-IF CHARACTERISTICS
+FORWARD CURRENT:IF(A)
+REVERSE CURRENT:IR(uA)
+REVERSE VOLTAGE：VR(V)
+VR-IR CHARACTERISTICS
+CAPACITANCE BETWEEN
+TERMINALS:Ct(pF)
+REVERSE VOLTAGE:VR(V)
+VR-Ct CHARACTERISTICS
+VF DISPERSION MAP
+FORWARD VOLTAGE:VF(mV)
+REVERSE CURRENT:IR(uA)
+IR DISPERSION MAP
+CAPACITANCE BETWEEN
+TERMINALS:Ct(pF)
+Ct DISPERSION MAP
+IFSM DISRESION MAP
+PEAK SURGE
+FORWARD CURRENT:IFSM(A)
+PEAK SURGE
+FORWARD CURRENT:IFSM(A)
+NUMBER OF CYCLES
+IFSM-CYCLE CHARACTERISTICS
+PEAK SURGE
+FORWARD CURRENT:IFSM(A)
+TIME:t(ms)
+IFSM-t CHARACTERISTICS
+TIME:t(s)
+Rth-t CHARACTERISTICS
+TRANSIENT
+THAERMAL IMPEDANCE:Rth (℃/W)
+FORWARD POWER
+DISSIPATION:Pf(W)
+AVERAGE RECTIFIED
+FORWARD CURRENT：Io(A)
+Io-Pf CHARACTERISTICS
+trr DISPERSION MAP
+REVERSE RECOVERY TIME:trr(ns)
+0.001
+0.01
+0.1
+1
+0
+100
+200
+300
+400
+500
+600
+Ta=-25℃
+Ta=125℃
+Ta=75℃
+Ta=25℃
+0.01
+0.1
+1
+10
+100
+1000
+10000
+0
+5
+10
+15
+20
+25
+30
+Ta=125℃
+Ta=75℃
+Ta=25℃
+Ta=-25℃
+1
+10
+100
+1000
+0
+5
+10
+15
+20
+25
+30
+f=1MHz
+400
+410
+420
+430
+440
+450
+AVE:424.2mV
+Ta=25℃
+IF=1A
+n=30pcs
+Ta=25℃
+VR=30V
+n=30pcs
+AVE:8.172uA
+300
+310
+320
+330
+340
+350
+360
+370
+380
+390
+400
+AVE:324.4pF
+Ta=25℃
+f=1MHz
+VR=0V
+n=10pcs
+0
+50
+100
+150
+AVE:98.0A
+8.3ms
+Ifsm
+1cyc
+0
+50
+100
+1
+10
+100
+8.3ms
+Ifsm
+1cyc
+8.3ms
+0
+50
+100
+150
+1
+10
+100
+t
+Ifsm
+1ms
+IM=10mA
+IF=0.5A
+300us
+time
+0
+0.2
+0.4
+0.6
+0.8
+1
+0
+0.5
+1
+1.5
+2
+ 
+DC
+D=1/2
+Sin(θ＝180)
+2/3
+ 2015.09 -  Rev.D
+Not Recommended for 
+New Designs
+
+=====PAGE=====
+ 
+www.rohm.com
+© 2015  ROHM Co., Ltd. All rights reserved.
+Data Sheet
+RB160M-30
+0
+0.5
+1
+1.5
+2
+2.5
+3
+0
+25
+50
+75
+100
+125
+REVERSE POWER
+DISSIPATION:PR (W)
+REVERSE VOLTAGE:VR(V)
+VR-PR CHARACTERISTICS
+AMBIENT TEMPERATURE:Ta(℃)
+Derating Curveﾞ(Io-Ta)
+AVERAGE RECTIFIED
+FORWARD CURRENT:Io(A)
+AVERAGE RECTIFIED
+FORWARD CURRENT:Io(A)
+CASE TEMPARATURE:Tc(℃)
+Derating Curveﾞ(Io-Tc)
+0
+0.02
+0.04
+0.06
+0.08
+0.1
+0
+5
+10
+15
+20
+Sin(θ＝180)
+DC
+D=1/2
+Sin(θ＝180)
+DC
+D=1/2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+0
+25
+50
+75
+100
+125
+Sin(θ＝180)
+DC
+D=1/2
+T
+Tj=125℃
+D=t/T
+t
+VR
+Io
+VR=15V
+0A
+0V
+T
+Tj=125℃
+D=t/T
+t
+VR
+Io
+VR=15V
+0A
+0V
+ELECTROSTATIC
+DISCHARGE TEST ESD(KV)
+ESD DISPERSION MAP
+0
+5
+10
+15
+20
+25
+30
+C=200pF
+R=0Ω
+C=100pF
+R=1.5kΩ
+AVE:6.90kV
+No break at 30kV
+3/3
+ 2015.09 -  Rev.D
+Not Recommended for 
+New Designs
+
+=====PAGE=====
+Datasheet
+Datasheet
+ 
+ Notice-PGA-E 
+Rev.001
+© 2015 ROHM Co., Ltd. All rights reserved. 
+Notice 
+ 
+Precaution on using ROHM Products 
+1. 
+Our Products are designed and manufactured for application in ordinary electronic equipments (such as AV equipment, 
+OA equipment, telecommunication equipment, home electronic appliances, amusement equipment, etc.).  If you 
+intend to use our Products in devices requiring extremely high reliability (such as medical equipment (Note 1), transport 
+equipment, traffic equipment, aircraft/spacecraft, nuclear power controllers, fuel controllers, car equipment including car 
+accessories, safety devices, etc.) and whose malfunction or failure may cause loss of human life, bodily injury or 
+serious damage to property (“Specific Applications”), please consult with the ROHM sales representative in advance. 
+Unless otherwise agreed in writing by ROHM in advance, ROHM shall not be in any way responsible or liable for any 
+damages, expenses or losses incurred by you or third parties arising from the use of any ROHM’s Products for Specific 
+Applications. 
+(Note1) Medical Equipment Classification of the Specific Applications 
+JAPAN 
+USA 
+EU 
+CHINA 
+CLASSⅢ 
+CLASSⅢ 
+CLASSⅡb 
+CLASSⅢ 
+CLASSⅣ 
+CLASSⅢ 
+ 
+2.  ROHM designs and manufactures its Products subject to strict quality control system. However, semiconductor 
+products can fail or malfunction at a certain rate. Please be sure to implement, at your own responsibilities, adequate 
+safety measures including but not limited to fail-safe design against the physical injury, damage to any property, which 
+a failure or malfunction of our Products may cause. The following are examples of safety measures: 
+[a] Installation of protection circuits or other protective devices to improve system safety 
+[b] Installation of redundant circuits to reduce the impact of single or multiple circuit failure 
+ 
+3. 
+Our Products are designed and manufactured for use under standard conditions and not under any special or 
+extraordinary environments or conditions, as exemplified below. Accordingly, ROHM shall not be in any way 
+responsible or liable for any damages, expenses or losses arising from the use of any ROHM’s Products under any 
+special or extraordinary environments or conditions.  If you intend to use our Products under any special or 
+extraordinary environments or conditions (as exemplified below), your independent verification and confirmation of 
+product performance, reliability, etc, prior to use, must be necessary: 
+[a] Use of our Products in any types of liquid, including water, oils, chemicals, and organic solvents 
+[b] Use of our Products outdoors or in places where the Products are exposed to direct sunlight or dust 
+[c] Use of our Products in places where the Products are exposed to sea wind or corrosive gases, including Cl2, 
+H2S, NH3, SO2, and NO2 
+[d] Use of our Products in places where the Products are exposed to static electricity or electromagnetic waves 
+[e] Use of our Products in proximity to heat-producing components, plastic cords, or other flammable items 
+[f] Sealing or coating our Products with resin or other coating materials 
+[g] Use of our Products without cleaning residue of flux (even if you use no-clean type fluxes, cleaning residue of 
+flux is recommended); or Washing our Products by using water or water-soluble cleaning agents for cleaning 
+residue after soldering 
+[h] Use of the Products in places subject to dew condensation 
+ 
+4. 
+The Products are not subject to radiation-proof design. 
+ 
+5. 
+Please verify and confirm characteristics of the final or mounted products in using the Products. 
+ 
+6.  In particular, if a transient load (a large amount of load applied in a short period of time, such as pulse. is applied, 
+confirmation of performance characteristics after on-board mounting is strongly recommended. Avoid applying power 
+exceeding normal rated power; exceeding the power rating under steady-state loading condition may negatively affect 
+product performance and reliability. 
+ 
+7.  De-rate Power Dissipation (Pd) depending on Ambient temperature (Ta). When used in sealed area, confirm the actual 
+ambient temperature. 
+ 
+8.  Confirm that operation temperature is within the specified range described in the product specification. 
+ 
+9.  ROHM shall not be in any way responsible or liable for failure induced under deviant condition from what is defined in 
+this document. 
+ 
+Precaution for Mounting / Circuit board design 
+1. 
+When a highly active halogenous (chlorine, bromine, etc.) flux is used, the residue of flux may negatively affect product 
+performance and reliability. 
+2.  In principle, the reflow soldering method must be used on a surface-mount products, the flow soldering method must 
+be used on a through hole mount products. If the flow soldering method is preferred on a surface-mount products, 
+please consult with the ROHM representative in advance. 
+For details, please refer to ROHM Mounting specification 
+Not Recommended for 
+New Designs
+
+=====PAGE=====
+Datasheet
+Datasheet
+ 
+ Notice-PGA-E 
+Rev.001
+© 2015 ROHM Co., Ltd. All rights reserved. 
+Precautions Regarding Application Examples and External Circuits 
+1. 
+If change is made to the constant of an external circuit, please allow a sufficient margin considering variations of the 
+characteristics of the Products and external components, including transient characteristics, as well as static 
+characteristics. 
+ 
+2. 
+You agree that application notes, reference designs, and associated data and information contained in this document 
+are presented only as guidance for Products use.  Therefore, in case you use such information, you are solely 
+responsible for it and you must exercise your own independent verification and judgment in the use of such information 
+contained in this document.  ROHM shall not be in any way responsible or liable for any damages, expenses or losses 
+incurred by you or third parties arising from the use of such information. 
+ 
+Precaution for Electrostatic 
+This Product is electrostatic sensitive product, which may be damaged due to electrostatic discharge. Please take proper 
+caution in your manufacturing process and storage so that voltage exceeding the Products maximum rating will not be 
+applied to Products. Please take special care under dry condition (e.g. Grounding of human body / equipment / solder iron, 
+isolation from charged objects, setting of Ionizer, friction prevention and temperature / humidity control). 
+ 
+Precaution for Storage / Transportation 
+1. 
+Product performance and soldered connections may deteriorate if the Products are stored in the places where: 
+[a] the Products are exposed to sea winds or corrosive gases, including Cl2, H2S, NH3, SO2, and NO2 
+[b] the temperature or humidity exceeds those recommended by ROHM 
+[c] the Products are exposed to direct sunshine or condensation 
+[d] the Products are exposed to high Electrostatic 
+ 
+2. 
+Even under ROHM recommended storage condition, solderability of products out of recommended storage time period 
+may be degraded. It is strongly recommended to confirm solderability before using Products of which storage time is 
+exceeding the recommended storage time period. 
+ 
+3.  Store / transport cartons in the correct direction, which is indicated on a carton with a symbol. Otherwise bent leads 
+may occur due to excessive stress applied when dropping of a carton. 
+ 
+4.  Use Products within the specified time after opening a humidity barrier bag. Baking is required before using Products of 
+which storage time is exceeding the recommended storage time period. 
+ 
+Precaution for Product Label 
+QR code printed on ROHM Products label is for ROHM’s internal use only. 
+ 
+Precaution for Disposition 
+When disposing Products please dispose them properly using an authorized industry waste company. 
+ 
+Precaution for Foreign Exchange and Foreign Trade act 
+Since concerned goods might be fallen under listed items of export control prescribed by Foreign exchange and Foreign 
+trade act, please consult with ROHM in case of export. 
+ 
+Precaution Regarding Intellectual Property Rights 
+1. 
+All information and data including but not limited to application example contained in this document is for reference 
+only. ROHM does not warrant that foregoing information or data will not infringe any intellectual property rights or any 
+other rights of any third party regarding such information or data. 
+2. 
+ROHM shall not have any obligations where the claims, actions or demands arising from the combination of the 
+Products with other articles such as components, circuits, systems or external equipment (including software). 
+3. 
+No license, expressly or implied, is granted hereby under any intellectual property rights or other rights of ROHM or any 
+third parties with respect to the Products or the information contained in this document. Provided, however, that ROHM 
+will not assert its intellectual property rights or other rights against you or your customers to the extent necessary to 
+manufacture or sell products containing the Products, subject to the terms and conditions herein. 
+Other Precaution 
+1. 
+This document may not be reprinted or reproduced, in whole or in part, without prior written consent of ROHM.  
+2. 
+The Products may not be disassembled, converted, modified, reproduced or otherwise changed without prior written 
+consent of ROHM. 
+3. 
+In no event shall you use in any way whatsoever the Products and the related technical information contained in the 
+Products or this document for any military purposes, including but not limited to, the development of mass-destruction 
+weapons. 
+4. 
+The proper names of companies or products described in this document are trademarks or registered trademarks of 
+ROHM, its affiliated companies or third parties.  
+Not Recommended for 
+New Designs
+
+=====PAGE=====
+Datasheet
+Datasheet
+ 
+  Notice – WE 
+Rev.001
+© 2015 ROHM Co., Ltd. All rights reserved. 
+General Precaution 
+1. Before you use our Pro ducts, you are requested to care fully read this document and fully understand its contents. 
+ROHM shall not be in an y way responsible or liable for failure, malfunction or accident arising from the use of a ny 
+ROHM’s Products against warning, caution or note contained in this document.  
+  
+2. All information contained in this docume nt is current as  of the issuing date and subj ect to change without any prior 
+notice. Before purchasing or using ROHM’s Products, please confirm the la test information with a ROHM sale s 
+representative. 
+ 
+3. 
+The information contained in this doc ument is provi ded on an “as is” basis and ROHM does not warrant that all 
+information contained in this  document is accurate an d/or error-free. ROHM shall not  be in an y way responsible or 
+liable for any damages, expenses or losses incurred by you or third parties resulting from inaccuracy or errors of or  
+concerning such information. 
+ 
+ 
+Not Recommended for 
+New Designs

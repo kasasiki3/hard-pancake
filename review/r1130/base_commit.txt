@@ -1,0 +1,30 @@
+2b180ab
+ M AGENTS.md
+ M BOM.md
+ M kicad/bridge.kicad_sch
+ M kicad/ctrl.kicad_sch
+ M kicad/pancake.kicad_pcb
+ M kicad/pancake.kicad_sch
+ M kicad/pancake.kicad_sym
+ M kicad/power.kicad_sch
+ M kicad/production/pancake_bom_jlc.csv
+ M kicad/production/pancake_cpl_jlc.csv
+ M kicad/production/pancake_gerber.zip
+ M "kicad/production/\347\231\272\346\263\250\343\203\241\343\203\242.md"
+ M readme.md
+ M tools/export_jlc.py
+ M tools/gen_pcb.py
+ M tools/gen_sch.py
+ M tools/post_route.py
+ M tools/route_ctrl.py
+?? "datasheet/ISO1044(\347\265\266\347\270\201CAN\343\203\210\343\203\251\343\203\263\343\202\267\343\203\274\343\203\220).pdf"
+?? "datasheet/L78M05(CAN\345\201\2645V).pdf"
+?? review/r1130/
+?? sim/__pycache__/bridge_sim.cpython-311.pyc
+?? sim/__pycache__/check_fix.cpython-312.pyc
+?? sim/__pycache__/foc_sense.cpython-312.pyc
+?? sim/__pycache__/run_glclamp.cpython-312.pyc
+?? sim/__pycache__/run_sidebyside.cpython-312.pyc
+?? sim/__pycache__/run_snub.cpython-311.pyc
+?? sim/__pycache__/run_snub.cpython-312.pyc
+?? sim/__pycache__/thermal_50A.cpython-312.pyc

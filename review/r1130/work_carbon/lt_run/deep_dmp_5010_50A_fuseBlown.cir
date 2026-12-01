@@ -1,0 +1,27 @@
+* Inductive load dump on all-FET Hi-Z turn-off (with or without battery connected)
+.param VB=25.2 LMOT=40u RMOT=0.16 IMOT0=50.0 BATT_ON=0
+* Battery branch (disconnected at t=10u if BATT_ON=0, e.g. 30A fuse blown or XT60 unplugged)
+Vbat batp 0 {VB}
+Sbat batp b1 c_bat 0 SWBAT
+Vcbat c_bat 0 0
+.model SWBAT SW(Ron=15m Roff=10Meg Vt=0.5)
+Lwire b1 vbus 1.0u Rser=10m Rpar=200
+* Bulk 3x 100uF 63V (nominal 300uF or -20% tol 240uF) + ceramics 12uF
+Cbk vbus 0 240u Rser=10m Lser=3n
+Ccer vbus 0 12u Rser=2m Lser=1n
+* TVS D1 SMBJ30A (Vbr=33.3..36.9V, Vc=48.4V @ Ipp=12.4A => dynamic R ~ 1.15 ohm)
+Btvs vbus 0 I=if(V(vbus)>36.5, (V(vbus)-36.5)/1.15, 0)
+* Motor winding carrying IMOT0 when all FETs turn OFF -> freewheels through HS/LS body diodes into VBUS!
+Lmot n_mot sh {LMOT} Rser={RMOT}
+Vm_bemf n_mot 0 0.0
+* Freewheeling diode path (LS body diode from GND->m_neg + HS body diode sh->vbus)
+Dfw sh vbus D_2BODY
+.model D_2BODY D(Is=2p N=2.1 Rs=4m)
+.ic V(vbus)={VB} I(Lmot)={IMOT0}
+.tran 0 1.5m 0 0.5u
+.meas TRAN vbus_pk MAX V(vbus)
+.meas TRAN itvs_pk MAX I(Btvs)
+.meas TRAN ptvs_pk MAX (V(vbus)*I(Btvs))
+.meas TRAN etvs_mj INTEG (V(vbus)*I(Btvs)*1000) FROM 0 TO 1.5m
+.meas TRAN t_tvs_us INTEG (if(I(Btvs)>0.05, 1e6, 0)) FROM 0 TO 1.5m
+.end

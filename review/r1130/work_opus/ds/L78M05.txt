@@ -1,0 +1,1322 @@
+                                                                                                      L78M
+
+                                                                                                           Datasheet
+
+                                                                             Precision 500 mA regulators
+
+TO-220   TO-220FP     Features
+   DPAK   IPAK
+                      · Output current to 0.5 A
+                      · Output voltages of 5; 6; 8; 9; 10; 12; 15; 24 V
+                      · Thermal overload protection
+                      · Short circuit protection
+                      · Output transition SOA protection
+                      · Output voltage tolerance: 2 % (AB and AC versions) or 4 % (C version)
+                      · Guaranteed in extended temperature range
+
+                      Description
+
+                      The L78M series of three-terminal positive regulators is available in TO-220,
+                      TO-220FP, DPAK and IPAK packages and with several fixed output voltages, making
+                      it useful in a wide range of applications. These regulators can provide local on-card
+                      regulation, eliminating the distribution problems associated with single point
+                      regulation. Each type employs internal current limiting, thermal shutdown and safe
+                      area protection, resulting it essentially indestructible. If adequate heat sinking is
+                      provided, they can deliver over 0.5 A output current. Although designed primarily as
+                      fixed voltage regulators, these devices can be used with external components to
+                      obtain adjustable voltage and currents.
+
+Maturity status link
+          L78M
+
+DS0425 - Rev 24 - September 2020                                             www.st.com
+For further information contact your local STMicroelectronics sales office.
+                                                   L78M
+
+                                                   Diagram
+
+1                Diagram
+
+                          Figure 1. Block diagram
+
+                                                   AMG080320171800MT
+
+DS0425 - Rev 24                                    page 2/45
+                                                                                  L78M
+
+                                                                          Pin configuration
+
+2                Pin configuration
+
+                                    Figure 2. Pin connections (top view)
+
+                                                                          AMG080320171801MT
+
+DS0425 - Rev 24                                                           page 3/45
+                                                      L78M
+
+                                              Pin configuration
+
+                 Figure 3. Schematic diagram
+
+DS0425 - Rev 24                               AMG080320171802MT
+                                                                      page 4/45
+                                                                                                                         L78M
+
+                                                                                                                 Maximum ratings
+
+3                Maximum ratings
+
+                                            Table 1. Absolute maximum ratings
+
+   Symbol                                                    Parameter                                 Value               Unit
+       VI                                                  Output current
+       IO        DC input voltage                                          for VO = 5 to 18 V                35
+      PD                                                                   for VO = 20, 24 V                                          V
+
+     TSTG                                                                                                    40
+
+     TOP                                                                                               Internally limited       mA
+
+                                            Power dissipation                                          Internally limited       mW
+
+                 Storage temperature range                                                             - 65 to 150              °C
+
+                                                                           for L78MxxAC                0 to 125
+                                                                           for L78MxxAB
+                 Operating junction temperature range                       for L78MxxC                -40 to 125               °C
+
+                                                                                                       0 to 150
+
+Note:            Absolute maximum ratings are those values beyond which damage to the device may occur. Functional
+                 operation under these condition is not implied.
+
+   Symbol                                       Parameter  Table 2. Thermal data             TO-220FP  DPAK      IPAK      Unit
+    RthJC        Thermal resistance junction-case                                    TO-220        5      8        8       °C/W
+    RthJA        Thermal resistance junction-ambient                                     5        60                       °C/W
+                                                                                         50             100      100
+
+                                                           Figure 4. Application circuit
+
+                                                                                                             AMG080320171803MT
+
+DS0425 - Rev 24                                                                                                            page 5/45
+                                                                L78M
+
+                                                            Test circuits
+
+4                Test circuits
+
+                                Figure 5. DC parameter
+
+                                                            AMG080320171804MT
+
+                                Figure 6. Load regulation
+
+                                                            AMG080320171805MT
+
+                                Figure 7. Ripple rejection
+
+DS0425 - Rev 24                                             AMG080320171806MT
+                                                                                   page 6/45
+                                                                                                               L78M
+
+                                                                                               Electrical characteristics
+
+5                Electrical characteristics
+
+                 Refer to the test circuits, TJ = 25 °C, VI = 10 V, IO = 350 mA, CI = 0.33 µF, CO = 0.1 µF unless otherwise specified.
+
+   Symbol                  Parameter  Table 3. Electrical characteristics of L78M05C     Min.  Typ.      Max.   Unit
+      VO   Output voltage                                               Test conditions  4.8     5        5.2     V
+      VO   Output voltage                                                                4.75    5       5.25     V
+                                                IO = 5 to 350 mA, VI = 7 to 20 V                         100
+   VO      Line regulation                      VI = 7 to 25 V, IO = 200 mA                               50     mV
+                                                VI = 8 to 25 V, IO = 200 mA                              100
+   VO      Load regulation                      IO = 5 to 500 mA, TJ = 25 °C                              50     mV
+                                                IO = 5 to 200 mA, TJ = 25 °C                               6
+   Id      Quiescent current                                                                              0.5    mA
+                                                IO = 5 to 350 mA                                          0.8
+   Id      Quiescent current change             IO = 200 mA, VI = 8 to 25 V                                      mA
+                                                IO = 5 mA, TJ = 0 to 125 °C
+   VO/T    Output voltage drift                 VI = 8 to 18 V, f = 120 Hz, IO = 300 mA            -0.5        mV/°C
+     SVR   Supply voltage rejection             B = 10 Hz to 100 kHz                     62                      dB
+      eN   Output noise voltage                                                                                  µV
+      Vd   Dropout voltage                      VI = 35 V                                           40            V
+      Isc  Short circuit current                                                                     2           mA
+                                                                                                   300
+
+DS0425 - Rev 24                                                                                                page 7/45
+                                                                                                                 L78M
+
+                                                                                                 Electrical characteristics
+
+                 Refer to the test circuits, VI = 10 V, IO = 350 mA, CI = 0.33 µF, CO = 0.1 µF, TJ = -40 to 125 °C (AB), TJ = 0 to 125
+                 °C (AC) unless otherwise specified.
+
+Symbol           Parameter          Table 4. Electrical characteristics of L78M05A         Min.  Typ.      Max.   Unit
+                                                                                           4.9     5        5.1     V
+VO      Output voltage                                               Test conditions       4.8     5        5.2     V
+                                       TJ = 25 °C                                                          100
+VO      Output voltage                 IO = 5 to 350 mA, VI = 7 to 20 V                     62   -0.5       50     mV
+                                       VI = 7 to 25 V, IO = 200 mA, TJ = 25 °C                    40       100
+VO Line regulation                     VI = 8 to 25 V, IO = 200 mA, TJ = 25 °C                     2        50     mV
+                                       IO = 5 to 500 mA, TJ = 25 °C                              300         6
+VO Load regulation                     IO = 5 to 200 mA, TJ = 25 °C                              700        0.5    mA
+                                       TJ = 25 °C                                                           0.8
+Id      Quiescent current              IO = 5 to 350 mA                                                            mA
+                                       IO = 200 mA, VI = 8 to 25 V
+Id      Quiescent current change       IO = 5 mA                                                                 mV/°C
+                                       VI = 8 to 18 V, f = 120 Hz, IO = 300 mA, TJ = 25°C                          dB
+VO/T Output voltage drift              B = 10 Hz to 100 kHz, TJ = 25 °C                                            µV
+                                       TJ = 25 °C                                                                   V
+SVR Supply voltage rejection           TJ = 25 °C, VI = 35 V                                                       mA
+                                       TJ = 25 °C                                                                  mA
+eN Output noise voltage
+
+Vd      Dropout voltage
+
+Isc     Short circuit current
+
+Iscp    Short circuit peak current
+
+                 Refer to the test circuits, TJ = 25 °C, VI = 11 V, IO = 350 mA, CI = 0.33 µF, CO = 0.1 µF unless otherwise specified.
+
+Symbol                  Parameter   Table 5. Electrical characteristics of L78M06C         Min.  Typ.      Max.   Unit
+   VO   Output voltage                                                Test conditions      5.75    6       6.25     V
+   VO   Output voltage                                                                     5.7     6        6.3     V
+                                              IO = 5 to 350 mA, VI = 8 to 21 V                             100
+VO      Line regulation                       VI = 8 to 25 V, IO = 200 mA                                   50     mV
+                                              VI = 9 to 25 V, IO = 200 mA                                  120
+VO      Load regulation                       IO = 5 to 500 mA, TJ = 25 °C                                  60     mV
+                                              IO = 5 to 200 mA, TJ = 25 °C
+Id      Quiescent current                                                                                    6     mA
+                                              IO = 5 to 350 mA                                              0.5
+Id      Quiescent current change              IO = 200 mA, VI = 9 to 25 V                                   0.8    mA
+                                              IO = 5 mA, TJ = 0 to 125 °C
+VO/T    Output voltage drift                  VI = 9 to 19 V, f = 120 Hz, IO = 300 mA                -0.5        mV/°C
+  SVR   Supply voltage rejection              B = 10 Hz to 100 kHz                         59                      dB
+   eN   Output noise voltage                                                                                       µV
+   Vd   Dropout voltage                       VI = 35 V                                               45            V
+   Isc  Short circuit current                                                                          2           mA
+                                                                                                     270
+
+DS0425 - Rev 24                                                                                                  page 8/45
+                                                                                                                  L78M
+
+                                                                                                  Electrical characteristics
+
+                 Refer to the test circuits, VI = 11 V, IO = 350 mA, CI = 0.33 µF, CO = 0.1 µF, TJ = -40 to 125 °C (AB), TJ = 0 to 125
+                 °C (AC) unless otherwise specified.
+
+Symbol           Parameter          Table 6. Electrical characteristics of L78M06A          Min. Typ. Max. Unit
+
+VO      Output voltage                                               Test conditions        5.88 6 6.12           V
+                                       TJ = 25 °C
+VO      Output voltage                 IO = 5 to 350 mA, VI = 8 to 21 V                     5.75 6          6.3   V
+                                       VI = 8 to 25 V, IO = 200 mA, TJ = 25 °C
+DVO Line regulation                    VI = 9 to 25 V, IO = 200 mA, TJ = 25 °C                              100
+                                       IO = 5 to 500 mA, TJ = 25 °C                                                     mV
+                                       IO = 5 to 200 mA, TJ = 25 °C
+                                       TJ = 25 °C                                                           30
+                                       IO = 5 to 350 mA
+VO Load regulation                     IO = 200 mA, VI = 9 to 25 V                                          120
+                                       IO = 5 mA                                                                        mV
+                                       VI = 9 to 19 V, f = 120 Hz, IO = 300 mA, TJ = 25 °C
+                                       B = 10 Hz to 100 kHz                                                 60
+                                       TJ = 25 °C
+Id      Quiescent current              TJ = 25 °C, VI = 35 V                                                6     mA
+                                       TJ = 25 °C
+Id      Quiescent current change                                                                            0.5
+                                                                                                                        mA
+
+                                                                                                            0.8
+
+VO/T    Output voltage drift                                                                      -0.5            mV/°C
+  SVR   Supply voltage rejection
+   eN   Output noise voltage                                                                59                    dB
+   Vd   Dropout voltage
+   Isc  Short circuit current                                                                     45              µV
+  Iscp  Short circuit peak current
+                                                                                                  2               V
+
+                                                                                                  270             mA
+
+                                                                                                  700             mA
+
+                 Refer to the test circuits, TJ = 25 °C, VI = 14 V, IO = 350 mA, CI = 0.33 µF, CO = 0.1 µF unless otherwise specified.
+
+Symbol                 Parameter    Table 7. Electrical characteristics of L78M08C          Min.  Typ.      Max.   Unit
+   VO   Output voltage                                                Test conditions       7.7     8        8.3     V
+   VO   Output voltage                                                                      7.6     8        8.4     V
+                                           IO = 5 to 350 mA, VI = 10.5 to 23 V                              100
+VO Line regulation                         VI = 10.5 to 25 V, IO = 200 mA                                    50     mV
+                                           VI = 11 to 25 V, IO = 200 mA                                     160
+VO Load regulation                         IO = 5 to 500 mA, TJ = 25 °C                                      80     mV
+                                           IO = 5 to 200 mA, TJ = 25 °C                                       6
+Id      Quiescent current                                                                                    0.5    mA
+                                           IO = 5 to 350 mA                                                  0.8
+Id      Quiescent current change           IO = 200 mA, VI = 10.5 to 25 V                                           mA
+                                           IO = 5 mA, TJ = 0 to 125 °C
+VO/T    Output voltage drift               VI = 11.5 to 21.5 V, f = 120 Hz, IO = 300 mA               -0.5        mV/°C
+  SVR   Supply voltage rejection           B = 10 Hz to 100 kHz                             56                      dB
+   eN   Output noise voltage                                                                                        µV
+   Vd   Dropout voltage                    VI = 35 V                                                  52             V
+   Isc  Short circuit current                                                                          2            mA
+                                                                                                      250
+
+DS0425 - Rev 24                                                                                                   page 9/45
+                                                                                                                L78M
+
+                                                                                                Electrical characteristics
+
+                 Refer to the test circuits, VI = 14 V, IO = 350 mA, CI = 0.33 µF, CO = 0.1 µF, TJ = -40 to 125 °C (AB), TJ = 0 to 125
+                 °C (AC) unless otherwise specified.
+
+Symbol           Parameter        Table 8. Electrical characteristics of L78M08A            Min. Typ. Max. Unit
+
+VO Output voltage                                                  Test conditions          7.84 8 8.16            V
+                                   TJ = 25 °C
+VO Output voltage                  IO = 5 to 350 mA, VI = 10.5 to 23 V                      7.7 8 8.3              V
+                                   VI = 10.5 to 25 V, IO = 200 mA, TJ = 25 °C
+VO Line regulation                 VI = 11 to 25 V, IO = 200 mA, TJ = 25 °C                                  100
+                                   IO = 5 to 500 mA, TJ = 25 °C                                                          mV
+                                   IO = 5 to 200 mA, TJ = 25 °C
+                                   TJ = 25 °C                                                                30
+                                   IO = 5 to 350 mA
+VO Load regulation                 IO = 200 mA, VI = 10.5 to 25 V                                            160
+                                   IO = 5 mA                                                                             mV
+                                   VI = 11.5 to 21.5 V, f = 120 Hz IO = 300 mA, TJ = 25 °C
+                                   B = 10 Hz to 100 kHz, TJ = 25 °C                                          80
+                                   TJ = 25 °C
+Id      Quiescent current          TJ = 25 °C, VI = 35 V                                                     6     mA
+                                   TJ = 25 °C
+Id Quiescent current change                                                                                  0.5
+                                                                                                                        mA
+
+                                                                                                             0.8
+
+VO/T Output voltage drift                                                                       -0.5               mV/°C
+
+SVR Supply voltage rejection                                                                56                     dB
+
+eN Output noise voltage                                                                         52                 µV
+
+Vd      Dropout voltage                                                                         2                  V
+
+Isc     Short circuit current                                                                   250                mA
+
+Iscp Short circuit peak current                                                                 700                mA
+
+                 Refer to the test circuits, TJ = 25 °C, VI = 15 V, IO = 350 mA, CI = 0.33 µF, CO = 0.1 µF unless otherwise specified.
+
+Symbol                 Parameter  Table 9. Electrical characteristics of L78M09C            Min. Typ.        Max.   Unit
+   VO   Output voltage                                              Test conditions         8.65 9           9.35     V
+   VO   Output voltage                                                                      8.55 9           9.45     V
+                                          IO = 5 to 350 mA, VI = 11.5 to 24 V                                100
+VO Line regulation                        VI = 11.5 to 25 V, IO = 200 mA                               -0.5   50     mV
+                                          VI = 12 to 25 V, IO = 200 mA                       56              180
+VO Load regulation                        IO = 5 to 500 mA, TJ = 25 °C                                        90     mV
+                                          IO = 5 to 200 mA, TJ = 25 °C                                  58
+Id      Quiescent current                                                                                2     6     mA
+                                          IO = 5 to 350 mA                                             250    0.5
+Id      Quiescent current change          IO = 200 mA, VI = 11.5 to 25 V                                      0.8    mA
+                                          IO = 5 mA, TJ = 0 to 125 °C
+VO/T    Output voltage drift              VI = 12.5 to 23 V, f = 120 Hz, IO = 300 mA                               mV/°C
+  SVR   Supply voltage rejection          B = 10 Hz to 100 kHz                                                       dB
+   eN   Output noise voltage                                                                                         µV
+   Vd   Dropout voltage                   VI = 35 V                                                                   V
+   Isc  Short circuit current                                                                                        mA
+
+DS0425 - Rev 24                                                                                                    page 10/45
+                                                                                                               L78M
+
+                                                                                               Electrical characteristics
+
+                 Refer to the test circuits, VI = 15 V, IO = 350 mA, CI = 0.33 µF, CO = 0.1 µF, TJ = -40 to 125 °C (AB), TJ = 0 to 125
+                 °C (AC) unless otherwise specified.
+
+Symbol           Parameter       Table 10. Electrical characteristics of L78M09A           Min. Typ. Max. Unit
+
+VO Output voltage                                                  Test conditions         8.82 9 9.18  V
+                                   TJ = 25 °C
+VO Output voltage                  IO = 5 to 350 mA, VI = 11.5 to 24 V                     8.64 9 9.36  V
+                                   VI = 11.5 to 25 V, IO = 200 mA, TJ = 25 °C
+VO Line regulation                 VI = 12 to 25 V, IO = 200 mA, TJ = 25 °C                          100
+                                   IO = 5 to 500 mA, TJ = 25 °C                                                  mV
+                                   IO = 5 to 200 mA, TJ = 25 °C
+                                   TJ = 25 °C                                                        30
+                                   IO = 5 to 350 mA
+VO Load regulation                 IO = 200 mA, VI = 11.5 to 25 V                                    180
+                                   IO = 5 mA                                                                     mV
+                                   VI = 12.5 to 23 V, f = 120 Hz, IO = 300 mA, TJ = 25 °C
+                                   B =10 Hz to 100 kHz, TJ = 25 °C                                   90
+                                   TJ = 25 °C
+Id      Quiescent current          VI = 35 V, TJ = 25 °C                                             6  mA
+                                   TJ = 25 °C
+Id Quiescent current change                                                                          0.5
+                                                                                                                mA
+
+                                                                                                     0.8
+
+VO/T Output voltage drift                                                                      -0.5     mV/°C
+
+SVR Supply voltage rejection                                                               56           dB
+
+eN Output noise voltage                                                                        52       µV
+
+Vd      Dropout voltage                                                                        2        V
+
+Isc     Short circuit current                                                                  250      mA
+
+Iscp Short circuit peak current                                                                700      mA
+
+                 Refer to the test circuits, VI = 16 V, IO = 350 mA, CI = 0.33 µF, CO = 0.1 µF, TJ = -40 to 125 °C (AB), TJ = 0 to 125
+                 °C (AC) unless otherwise specified.
+
+Symbol           Parameter       Table 11. Electrical characteristics of L78M10A           Min. Typ. Max. Unit
+
+VO Output voltage                                                  Test conditions         9.8 10 10.2  V
+                                   TJ = 25 °C
+VO Output voltage                  IO = 5 to 350 mA, VI = 12.5 to 25 V                     9.6 10 10.4  V
+                                   VI = 12.5 to 30 V, IO = 200 mA, TJ = 25 °C
+VO Line regulation                 VI = 13 to 30 V, IO = 200 mA, TJ = 25 °C                          100
+                                   IO = 5 to 500 mA, TJ = 25 °C                                                  mV
+                                   IO = 5 to 200 mA, TJ = 25 °C
+                                   TJ = 25 °C                                                        30
+                                   IO = 5 to 350 mA
+VO Load regulation                 IO = 200 mA, VI = 12.5 to 30 V                                    200
+                                   IO = 5 mA                                                                     mV
+                                   VI = 13.5 to 24 V, f = 120 Hz, IO = 300 mA, TJ = 25 °C
+                                   B =10 Hz to 100 kHz, TJ = 25 °C                                   100
+                                   TJ = 25 °C
+Id      Quiescent current                                                                            6  mA
+
+Id Quiescent current change                                                                          0.5
+                                                                                                                mA
+
+                                                                                                     0.8
+
+VO/T Output voltage drift                                                                      -0.5     mV/°C
+
+SVR Supply voltage rejection                                                               56           dB
+
+eN Output noise voltage                                                                        64       µV
+
+Vd      Dropout voltage                                                                        2        V
+
+DS0425 - Rev 24                                                                                         page 11/45
+                                                                                                                 L78M
+
+                                                                                                 Electrical characteristics
+
+Symbol           Parameter                                Test conditions                  Min. Typ. Max. Unit
+
+Isc     Short circuit current      VI = 35 V, TJ = 25 °C                                         245         mA
+                                   TJ = 25 °C
+Iscp Short circuit peak current                                                                  700         mA
+
+                 Refer to the test circuits, TJ = 25 °C, VI = 19 V, IO = 350 mA, CI = 0.33 µF, CO = 0.1 µF unless otherwise specified.
+
+Symbol                  Parameter  Table 12. Electrical characteristics of L78M12C         Min.  Typ.  Max.   Unit
+   VO   Output voltage                                                Test conditions      11.5   12   12.5     V
+   VO   Output voltage                                                                     11.4   12   12.6     V
+                                             IO = 5 to 350 mA, VI = 14.5 to 27 V                       100
+  VO    Line regulation                      VI = 14.5 to 30 V, IO = 200 mA                 55    -1    50     mV
+                                             VI = 16 to 30 V, IO = 200 mA                         75   240
+  VO    Load regulation                      IO = 5 to 500 mA, TJ = 25 °C                          2   120     mV
+                                             IO = 5 to 200 mA, TJ = 25 °C                        240
+    Id  Quiescent current                                                                                6     mA
+                                             IO = 5 to 350 mA                                           0.5
+   Id   Quiescent current change             IO = 200 mA, VI = 14.5 to 30 V                             0.8    mA
+                                             IO = 5 mA, TJ = 0 to 125 °C
+VO/T    Output voltage drift                 VI = 15 to 25 V, f = 120 Hz, IO = 300 mA                        mV/°C
+  SVR   Supply voltage rejection             B = 10 Hz to 100 kHz                                              dB
+   eN   Output noise voltage                                                                                   µV
+   Vd   Dropout voltage                      VI = 35 V                                                          V
+   Isc  Short circuit current                                                                                  mA
+
+                 Refer to the test circuits, VI = 19 V, IO = 350 mA, CI = 0.33 µF, CO = 0.1 µF, TJ = -40 to 125 °C (AB), TJ = 0 to 125
+                 °C (AC) unless otherwise specified.
+
+Symbol           Parameter         Table 13. Electrical characteristics of L78M12A         Min. Typ. Max. Unit
+
+VO      Output voltage                                              Test conditions        11.75 12 12.25    V
+                                     TJ = 25 °C
+VO      Output voltage               IO = 5 to 350 mA, VI = 14.5 to 27 V                   11.5 12 12.5      V
+                                     VI = 14.5 to 30 V, IO = 200 mA, TJ = 25 °C
+VO Line regulation                   VI = 16 to 30 V, IO = 200 mA, TJ = 25 °C                          100
+                                     IO = 5 to 500 mA, TJ = 25 °C                                                  mV
+                                     IO = 5 to 200 mA, TJ = 25 °C
+                                     TJ = 25 °C                                                        30
+                                     IO = 5 to 350 mA
+VO Load regulation                   IO = 200 mA, VI = 14.5 to 30 V                                    240
+                                     IO = 5 mA                                                                     mV
+                                     VI = 15 to 25 V, f = 120 Hz, IO = 300 mA, TJ = 25 °C
+                                                                                                       120
+
+Id      Quiescent current                                                                              6     mA
+
+Id Quiescent current change                                                                            0.5
+                                                                                                                   mA
+
+                                                                                                       0.8
+
+VO/T Output voltage drift                                                                        -1          mV/°C
+  SVR Supply voltage rejection
+                                                                                           55                dB
+
+DS0425 - Rev 24                                                                                              page 12/45
+                                                                                                          L78M
+
+                                                                                          Electrical characteristics
+
+Symbol           Parameter                                      Test conditions       Min. Typ. Max. Unit
+                                  B = 10 Hz to 100 kHz, TJ = 25 °C
+eN Output noise voltage           TJ = 25 °C                                              75            µV
+                                  VI = 35 V, TJ = 25 °C
+Vd      Dropout voltage           TJ = 25 °C                                                 2          V
+
+Isc     Short circuit current                                                             240           mA
+
+Iscp Short circuit peak current                                                           700           mA
+
+                 Refer to the test circuits, TJ = 25 °C, VI = 23 V, IO = 350 mA, CI = 0.33 µF, CO = 0.1 µF unless otherwise specified.
+
+Symbol                 Parameter  Table 14. Electrical characteristics of L78M15C     Min. Typ. Max. Unit
+   VO   Output voltage                                             Test conditions
+   VO   Output voltage                                                                14.4 15 15.6      V
+                                        IO = 5 to 350 mA, VI = 17.5 to 30 V
+                                        VI = 17.5 to 30 V, IO = 200 mA                14.25 15 15.75    V
+                                        VI = 20 to 30 V, IO = 200 mA
+VO Line regulation                      IO = 5 to 500 mA, TJ = 25 °C                            100
+                                        IO = 5 to 200 mA, TJ = 25 °C                                         mV
+
+                                        IO = 5 to 350 mA                                        50
+                                        IO = 200 mA, VI = 17.5 to 30 V
+VO Load regulation                      IO = 5 mA, TJ = 0 to 125 °C                             300
+                                        VI = 18.5 to 28.5 V, f = 120 Hz, IO = 300 mA                         mV
+                                        B = 10 Hz to 100 kHz
+                                                                                                150
+                                        VI = 35 V
+Id      Quiescent current                                                                       6       mA
+
+Id      Quiescent current change                                                                0.5
+                                                                                                             mA
+
+                                                                                                0.8
+
+VO/T    Output voltage drift                                                              -1            mV/°C
+  SVR   Supply voltage rejection
+   eN   Output noise voltage                                                          54                dB
+   Vd   Dropout voltage
+   Isc  Short circuit current                                                             90            µV
+
+                                                                                          2             V
+
+                                                                                          240           mA
+
+                 Refer to the test circuits, VI = 23 V, IO = 350 mA, CI = 0.33 µF, CO = 0.1 µF, TJ = -40 to 125 °C (AB), TJ = 0 to 125
+                 °C (AC) unless otherwise specified.
+
+Symbol           Parameter        Table 15. Electrical characteristics of L78M15A         Min. Typ. Max. Unit
+
+VO Output voltage                                                   Test conditions       14.7 15 15.3  V
+                                   TJ = 25 °C
+VO Output voltage                  IO = 5 to 350 mA, VI = 17.5 to 30 V                    14.4 15 15.6  V
+                                   VI = 17.5 to 30 V, IO = 200 mA, TJ = 25 °C
+VO Line regulation                 VI = 20 to 30 V, IO = 200 mA, TJ = 25 °C                     100
+                                   IO = 5 to 500 mA, TJ = 25 °C                                             mV
+                                   IO = 5 to 200 mA, TJ = 25 °C
+                                   TJ = 25 °C                                                   30
+                                   IO = 5 to 350 mA
+VO Load regulation                 IO = 200 mA, VI = 17.5 to 30 V                               300
+                                                                                                            mV
+
+                                                                                                150
+
+Id      Quiescent current                                                                          6    mA
+
+Id Quiescent current change                                                                     0.5
+                                                                                                           mA
+
+                                                                                                0.8
+
+DS0425 - Rev 24                                                                                         page 13/45
+                                                                                                                       L78M
+
+                                                                                                       Electrical characteristics
+
+Symbol           Parameter                                         Test conditions           Min. Typ. Max. Unit
+                                   IO = 5 mA
+VO/T Output voltage drift          VI = 18.5 to 28.5 V, f = 120 Hz, IO = 300 mA, TJ = 25 °C            -1             mV/°C
+                                   B =10 Hz to 100 kHz, TJ = 25 °C
+SVR Supply voltage rejection       TJ = 25 °C                                                      54                 dB
+                                   VI = 35 V, TJ = 25 °C
+eN Output noise voltage            TJ = 25 °C                                                          90             µV
+
+Vd      Dropout voltage                                                                                      2        V
+
+Isc     Short circuit current                                                                          240            mA
+
+Iscp Short circuit peak current                                                                        700            mA
+
+                 Refer to the test circuits, TJ = 25 °C, VI = 33 V, IO = 350 mA, CI = 0.33 µF, CO = 0.1 µF unless otherwise specified.
+
+Symbol                  Parameter  Table 16. Electrical characteristics of L78M24C           Min.      Typ.     Max.   Unit
+   VO   Output voltage                                                Test conditions         23        24       25      V
+   VO   Output voltage                                                                       22.8       24      25.2     V
+                                             IO = 5 to 350 mA, VI = 27 to 38 V                                  100
+  VO    Line regulation                      VI = 27 to 38 V, IO = 200 mA                     50       -1.2      50     mV
+                                             VI = 28 to 38 V, IO = 200 mA                              170      480
+  VO    Load regulation                      IO = 5 to 500 mA, TJ = 25 °C                                       240     mV
+                                             IO = 5 to 200 mA, TJ = 25 °C                                2        6
+    Id  Quiescent current                                                                              240       0.5    mA
+                                             IO = 5 to 350 mA                                                    0.8
+   Id   Quiescent current change             IO = 200 mA, VI = 27 to 38 V                                               mA
+                                             IO = 5 mA, TJ = 0 to 125 °C
+VO/T    Output voltage drift                 VI = 28 to 38 V, f = 120 Hz, IO = 300 mA                                 mV/°C
+  SVR   Supply voltage rejection             B = 10 Hz to 100 kHz                                                       dB
+   eN   Output noise voltage                                                                                            µV
+   Vd   Dropout voltage                      VI = 35 V                                                                   V
+   Isc  Short circuit current                                                                                           mA
+
+                 Refer to the test circuits, VI = 33 V, IO = 350 mA, CI = 0.33 µF, CO = 0.1 µF, TJ = -40 to 125 °C (AB), TJ = 0 to 125
+                 °C (AC) unless otherwise specified.
+
+Symbol           Parameter         Table 17. Electrical characteristics of L78M24A           Min. Typ. Max. Unit
+
+VO      Output voltage                                               Test conditions         23.5 24 24.5             V
+                                      TJ = 25 °C
+VO      Output voltage                IO = 5 to 350 mA, VI = 27 to 38 V                      23 24 25                 V
+                                      VI = 27 to 38 V, IO = 200 mA, TJ = 25 °C
+VO Line regulation                    VI = 28 to 38 V, IO = 200 mA, TJ = 25 °C                                  100
+                                      IO = 5 to 500 mA, TJ = 25 °C                                                          mV
+                                      IO = 5 to 200 mA, TJ = 25 °C
+                                      TJ = 25 °C                                                                30
+
+VO Load regulation                                                                                              480
+                                                                                                                            mV
+
+                                                                                                                240
+
+Id      Quiescent current                                                                                       6     mA
+
+DS0425 - Rev 24                                                                                                       page 14/45
+                                                                                                            L78M
+
+                                                                                            Electrical characteristics
+
+Symbol           Parameter                                       Test conditions        Min. Typ. Max. Unit
+                                  IO = 5 to 350 mA
+Id      Quiescent current change  IO = 200 mA, VI = 27 to 38 V                                    0.5
+                                  IO = 5 mA                                                                   mA
+                                  VI = 28 to 38 V, f = 120 Hz, IO = 300 mA, TJ = 25 °C
+                                  B =10 Hz to 100 kHz, TJ = 25 °C                                 0.8
+                                  TJ = 25 °C
+VO/T Output voltage drift         VI = 35 V, TJ = 25 °C                                     -1.2  mV/°C
+                                  TJ = 25 °C
+SVR Supply voltage rejection                                                            50        dB
+
+eN Output noise voltage                                                                     170   µV
+
+Vd      Dropout voltage                                                                     2     V
+
+Isc     Short circuit current                                                               240   mA
+
+Iscp Short circuit peak current                                                             700   mA
+
+DS0425 - Rev 24                                                                                   page 15/45
+6                Typical performance                                                                   L78M
+
+   Figure 8. Dropout voltage vs junction temp.                                                            Typical performance
+
+                                                             Figure 9. Dropout characteristics
+
+                 AMG080320171819MT                           AMG080320171820MT
+
+Figure 10. Peak output current vs input-output differential  Figure 11. Output voltage vs junction temperature
+                                    voltage
+
+                 AMG080320171821MT                           AMG080320171822MT
+
+DS0425 - Rev 24                                              page 16/45
+                                                                                          L78M
+
+                                                                               Typical performance
+
+Figure 12. Supply voltage rejection vs frequency                               Figure 13. Quiescent current vs junction temperature
+
+                                                            AMG080320171823MT                                                              AMG080320171824MT
+
+Figure 14. Load transient response                                             Figure 15. Line transient response
+
+                           AMG080320171825MT                                   AMG080320171826MT
+
+                 Figure 16. Quiescent current vs input voltage
+
+DS0425 - Rev 24                                                                AMG080320171827MT
+                                                                                                       page 17/45
+                                                                                    L78M
+
+                                                                    Applications information
+
+7                Applications information
+
+7.1              Design considerations
+
+                 The L78M series of fixed voltage regulators are designed with thermal overload protection that shuts down the
+                 circuit when subjected to an excessive power overload condition, internal short-circuit protection that limits the
+                 maximum current the circuit will pass, and output transistor safe-area compensation that reduces the output short-
+                 circuit as the voltage across the pass transistor is increased. In many low current applications, compensation
+                 capacitors are not required. However, it is recommended that the regulator input be bypassed with a capacitor if
+                 the regulator is connected to the power supply filter with long wire lengths, or if the output load capacitance is
+                 large. An input bypass capacitor should be selected to provide good high-frequency characteristics to insure
+                 stable operation under all load conditions. A 0.33 µF or larger tantalum, mylar, or other capacitor having low
+                 internal impedance at high frequencies should be chosen. The bypass capacitor should be mounted with the
+                 shortest possible leads directly across the regulators input terminals. Normally good construction techniques
+                 should be used to minimize ground loops and lead resistance drops since the regulator has no external sense
+                 lead.
+
+                                 Figure 17. Fixed output regulator
+
+Note:                                                                                                                                                                                                  AMG080320171807MT
+
+                 Although no output capacitor is need for stability, Co improve transient response if present. CI is required if
+                 regulator is located an appreciable distance from power supply filter.
+
+                                                         Figure 18. Constant current regulator
+
+                 IO = VXX/R1+Id
+
+                                                                    AMG080320171808MT
+
+DS0425 - Rev 24                                                     page 18/45
+                                                                                                        L78M
+
+                                                                                           Design considerations
+
+                 Figure 19. Circuit for increasing output voltage
+
+                 IR1  5 Id                                                                 AMG080320171809MT
+                 VO= VXX(1+R2/R1)+IdR2
+
+                                       Figure 20. Adjustable output regulator (7 to 30 V)
+
+                                                     Figure 21. 0.5 to 10 V regulator      AMG080320171811MT
+                                                                                           AMG080320171812MT
+                 VO=VXXR4/R1
+
+DS0425 - Rev 24                                                                            page 19/45
+                                                                                                     L78M
+
+                                                                                        Design considerations
+
+                 Figure 22. High current voltage regulator
+
+                 R1 = _____V_B_E_Q_1_____
+                          IREQ-(IQ1/bQ1)
+
+                 IO = IREG + Q1 (IREG _V_B_E_Q_1_)
+                                                R1
+
+                          Figure 23. High output current with short circuit protection
+
+                 RSC=VBEQ2/ISC                                                          AMG080320171828MT
+
+                                     Figure 24. Tracking voltage regulator
+
+DS0425 - Rev 24                                                                         AMG080320171814MT
+                                                                                                             page 20/45
+                                                                                                 L78M
+
+                                                                                    Design considerations
+
+                 Figure 25. High input voltage circuit
+
+                 VIN = VI - (VZ + VBE)                                              AMG080320171815MT
+
+                    Figure 26. Reducing power dissipation with dropping resistor
+
+                 R = _V_I_(m__in_)-_V_X_X_-V__D_R_O_P_(m_a_x_)_                     AMG080320171816MT
+                             IO(max)+Id(max)
+
+                       Figure 27. Power AM modulator (unity voltage gain, IO  0.5)
+
+                                                                                    AMG080320171817MT
+
+Note:            The circuit performs well up to 100 kHz.
+
+DS0425 - Rev 24                                                                     page 21/45
+                                                                                                              L78M
+
+                                                                                                                                        Design considerations
+
+                 Figure 28. Adjustable output voltage with temperature compensation
+
+                 VO = VXX (1+R2/R1) + VBE
+
+Note:                                                                                                                                                                                                 AMG080320171818MT
+
+                 Q2 is connected as a diode in order to compensate the variation of the Q1 VBE with the temperature. C allows a
+                 slow rise time of the VO.
+
+DS0425 - Rev 24                            page 22/45
+                                                                               L78M
+
+                                                                   Package information
+
+8                Package information
+
+                 In order to meet environmental requirements, ST offers these devices in different grades of ECOPACK packages,
+                 depending on their level of environmental compliance. ECOPACK specifications, grade definitions and product
+                 status are available at: www.st.com. ECOPACK is an ST trademark.
+
+8.1              TO-220 (single gauge) package information
+
+                 Figure 29. TO-220 (single gauge) package outline
+
+DS0425 - Rev 24                                                    8174627_5
+                                                                        page 23/45
+                                                                      L78M
+
+                                     TO-220 (single gauge) package information
+
+                       Table 18. TO-220 (single gauge) mechanical data
+
+                 Dim.  Min.    mm                                       Max.
+                       4.40   Typ.                                      4.60
+                   A   0.61                                             0.88
+                   b   1.14   16.40                                     1.70
+                  b1   0.48   28.90                                     0.70
+                   c   15.25                                            15.75
+                   D   10.00                                            10.40
+                   E   2.40                                             2.70
+                   e   4.95                                             5.15
+                  e1   0.51                                             0.60
+                   F   6.20                                             6.60
+                  H1   2.40                                             2.72
+                  J1   13.00                                            14.00
+                   L   3.50                                             3.93
+                  L1
+                 L20   3.75                                             3.85
+                 L30   2.65                                             2.95
+                 P
+                   Q
+
+DS0425 - Rev 24                                                                page 24/45
+                                                                                         L78M
+
+                                                          TO-220 (dual gauge) package information
+
+8.2              TO-220 (dual gauge) package information
+
+                 Figure 30. TO-220 (dual gauge) package outline
+
+DS0425 - Rev 24                                                  0015988_21_Type A
+                                                                                      page 25/45
+                                                                    L78M
+
+                                     TO-220 (dual gauge) package information
+
+                       Table 19. TO-220 (dual gauge) mechanical data
+
+                 Dim.  Min.    mm                                     Max.
+                       4.40   Typ.                                    4.60
+                   A   0.61                                           0.88
+                   b   1.14   1.27                                    1.70
+                  b1   0.48                                           0.70
+                   c   15.25  16.40                                   15.75
+                   D          28.90
+                  D1     10                                           10.40
+                   E   2.40                                           2.70
+                   e   4.95                                           5.15
+                  e1   1.23                                           1.32
+                   F   6.20                                           6.60
+                  H1   2.40                                           2.72
+                  J1     13                                             14
+                   L   3.50                                           3.93
+                  L1
+                 L20   3.75                                           3.85
+                 L30   2.65                                           2.95
+                 P
+                   Q
+
+DS0425 - Rev 24                                                              page 26/45
+                                                                                  L78M
+
+                                                      TO-220FP type A package information
+
+8.3              TO-220FP type A package information
+
+                 Figure 31. TO-220FP package outline
+
+DS0425 - Rev 24                                       7012510_type_A
+
+                                                                  page 27/45
+                                                               L78M
+
+                                   TO-220FP type A package information
+
+                       Table 20. TO-220FP package mechanical data
+
+                 Dim.  Min.   mm                                   Max.
+                       4.4   Typ.                                   4.6
+                   A   2.5                                          2.7
+                   B   2.5    16                                   2.75
+                   D   0.45                                         0.7
+                   E   0.75                                          1
+                   F   1.15                                        1.70
+                  F1   1.15                                        1.70
+                  F2   4.95                                         5.2
+                   G   2.4                                          2.7
+                  G1    10                                         10.4
+                   H
+                  L2   28.6                                        30.6
+                  L3   9.8                                         10.6
+                  L4   2.9                                          3.6
+                  L5   15.9                                        16.4
+                  L6     9                                          9.3
+                  L7     3                                          3.2
+                  Dia
+
+DS0425 - Rev 24                                                          page 28/45
+                                                                                     L78M
+
+                                                           DPAK (TO-252) package information
+
+8.4              DPAK (TO-252) package information
+
+                       Table 21. DPAK (TO-252) mechanical data (type A)
+
+                 Dim.  Min.                          mm                  Max.
+                       2.20                         Typ.                 2.40
+                   A   0.90                                              1.10
+                  A1   0.03                         5.10                 0.23
+                  A2   0.64                         4.70                 0.90
+                   b   5.20                         2.286                5.40
+                  b4   0.45                         4.572                0.60
+                   c   0.48                                              0.60
+                  c2   6.00                         2.80                 6.20
+                   D   4.95                         0.80                 5.25
+                  D1   6.40                         0.20                 6.60
+                   E   4.60                                              4.80
+                  E1   2.159                                             2.143
+                   e   4.445                                             4.699
+                  e1   9.35                                              10.10
+                   H   1.00                                              1.50
+                   L   2.60                                              3.00
+                  L1   0.65                                              0.95
+                  L2   0.60                                              1.00
+                  L4
+                   R     0°                                                8°
+                  V2
+
+DS0425 - Rev 24                                                                 page 29/45
+                                                                                          L78M
+
+                                                                                      DPAK (TO-252) package information
+
+                 Figure 32. DPAK (TO-252) package outline A
+
+DS0425 - Rev 24  page 30/45
+                                                                                                 L78M
+
+                                                                       DPAK (TO-252) package information
+
+                       Table 22. DPAK(TO-252) mechanical data (type E)
+
+                 Dim.  Min.     mm                                      Max.
+                       2.18  Typ.                                       2.39
+                   A                                                    0.13
+                  A2   0.65                                             0.884
+                   b   4.95                                             5.46
+                  b4   0.46                                             0.61
+                   c   0.46                                             0.60
+                  c2   5.97                                             6.22
+                   D   5.21
+                  D1   6.35                                             6.73
+                   E   4.32
+                  E1                                                    10.34
+                   e                                            2.286   1.78
+                  e1                                            4.572
+                   H   9.94                                             1.27
+                   L   1.50                                             1.02
+                  L1                                             2.74
+                  L2   0.89
+                  L4
+
+DS0425 - Rev 24                                                                page 31/45
+                                                                                          L78M
+
+                                                                                      DPAK (TO-252) package information
+
+                 Figure 33. DPAK (TO-252) package outline E
+
+DS0425 - Rev 24  page 32/45
+                                                                  L78M
+
+                                        DPAK (TO-252) package information
+
+                       Table 23. DPAK (TO-252) mechanical data type I
+
+                 Dim.  Min.      mm                                    Max.
+                       2.20  Typ.                                      2.38
+                   A   0.90  2.30                                      1.10
+                  A1   0.00  1.01                                      0.10
+                  A2   0.77                                            0.89
+                   b   0.76     -                                      0.86
+                  b1   0.77     -                                      1.10
+                  b2   5.23  0.81                                      5.43
+                  b3   0.47     -                                      0.60
+                   c   0.46  5.33                                      0.56
+                  c1   0.47     -                                      0.60
+                  c2   6.00  0.51                                      6.20
+                   D   5.25     -                                      5.60
+                  D1   6.50  6.10                                      6.70
+                   E   4.70  5.40                                      5.00
+                  E1         6.60
+                   e   9.80  4.85                                      10.40
+                   H   1.40  2.286 BSC                                 1.70
+                   L         10.10
+                  L1   0.90  1.50                                      1.25
+                  L2         2.90 REF
+                  L3   0.60     -                                      1.00
+                  L4   0.90  0.51 BSC                                  1.50
+                  L5         0.80
+                  L6    0°      -                                        8°
+                        3°   1.80 BSC                                    7°
+                  1     1°      -                                        5°
+                  2            5°
+                               3°
+
+DS0425 - Rev 24                                                               page 33/45
+                                                                                            L78M
+
+                                                                                        DPAK (TO-252) package information
+
+                    Figure 34. DPAK (TO-252) package outline I
+
+                    Table 24. DPAK footprint data
+
+                    Values
+
+                    mm.                            inch.
+
+                 A  6.70                           0.264
+
+                 B  6.70                           0.64
+
+                 C  1.80                           0.070
+
+                 D  3.00                           0.118
+
+                 E  1.60                           0.063
+
+                 F  2.30                           0.091
+
+                 G  2.30                           0.091
+
+DS0425 - Rev 24                                           page 34/45
+                                                       L78M
+
+                             DPAK (TO-252) package information
+
+                 Figure 35. DPAK footprint recommended data
+
+                 B  C  D  E
+
+                                                                                               F
+                 A
+
+                                                                                               G
+
+DS0425 - Rev 24                                                                                   page 35/45
+                                                                                  L78M
+
+                                                                 DPAK packing information
+
+8.5              DPAK packing information
+
+                                           Figure 36. DPAK tape
+
+DS0425 - Rev 24                                                  page 36/45
+                                         Figure 37. DPAK reel                                                                                  L78M
+
+                       REEL DIMENS IONS                                                                                        DPAK packing information
+                                                                                                                           T
+                                                            40mm min.
+                                                            Acce s s hole                                                         N
+                                                            At s lot loca tion
+
+                                                                         B
+                                         D
+
+                                                                                                             C
+                 A
+
+                       Full ra dius                         Ta pe s lot                                                    G me a s ure d a t hub
+                                                            in core for                                                                AM08851v2
+                                                            ta pe s ta rt 25 mm min.
+                                                            width
+
+                             Table 25. DPAK tape and reel mechanical data
+
+                 Dim.  Tape              mm                 Dim.                                                           Reel  mm
+                                                      Max.                                                                                    Max.
+                  A0   Min.                             7     A                                                            Min.               330
+                  B0    6.8                           10.6    B
+                  B1   10.4                           12.1    C                                                            1.5                13.2
+                   D                                   1.6    D                                                            12.8
+                  D1    1.5                                   G                                                            20.2               18.4
+                   E    1.5                           1.85    N                                                            16.4
+                   F   1.65                            7.6    T                                                             50                22.4
+                  K0    7.4                           2.75
+                  P0   2.55                            4.1                                                      Base qty.                    2500
+                  P1    3.9                            8.1                                                      Bulk qty.                    2500
+                  P2    7.9                            2.1
+                   R    1.9
+                   T    40                            0.35
+                  W    0.25                           16.3
+                       15.7
+
+DS0425 - Rev 24                                                                                                                                    page 37/45
+                                                                                             L78M
+
+                                                                            IPAK package information
+
+8.6              IPAK package information
+
+                                           Figure 38. IPAK package outline
+
+DS0425 - Rev 24                                                             0068771_K
+                                                                                          page 38/45
+                       Table 26. IPAK mechanical data                                    L78M
+
+                 Dim.  Min.   mm                                        IPAK package information
+                       2.20  Typ.
+                   A   0.90                                                         Max.
+                  A1   0.64                                                          2.40
+                   b                                                                 1.10
+                  b2   5.20                                                          0.90
+                  b4                                              0.30               0.95
+                  B5                                                                 5.40
+                   c   0.45
+                  c2   0.48                                                          0.60
+                   D   6.00                                                          0.60
+                   E   6.40                                                          6.20
+                   e                                                                 6.60
+                  e1                                              2.28
+                   H   4.40                                                          4.60
+                   L
+                  L1                                             16.10               9.40
+                  L2   9.00                                                          1.20
+                  V1   0.80                                                          1.00
+
+                                                                  0.80
+                                                                   10°
+
+DS0425 - Rev 24                                                         page 39/45
+                                                                                                       L78M
+
+                                                                                           Ordering information
+
+9                Ordering information
+
+                                                      Table 27. Order code
+
+                 TO-220 (single gauge)                         Order codes         DPAK          IPAK   Output voltages
+                        L78M05ABV       TO-220 (dual gauge) TO-220FP        L78M05ABDT-TR  L78M05CDT-1
+                         L78M05CV                                           L78M05ACDT-TR                        5V
+                                           L78M05ABV-DG                      L78M05CDT-TR
+                         L78M08CV                                           L78M06ABDT-TR                        5V
+                         L78M09CV       L78M05CV-DG   L78M05CP               L78M06CDT-TR                        6V
+                                                                            L78M08ABDT-TR                        6V
+                         L78M12CV       L78M08CV-DG                          L78M08CDT-TR                        8V
+                        L78M15ABV       L78M09CV-DG                         L78M09ABDT-TR                        8V
+                         L78M15CV                                            L78M09CDT-TR                        9V
+                                        L78M12CV-DG                         L78M10ABDT-TR                        9V
+                         L78M24CV       L78M15ABV-DG                        L78M12ABDT-TR                       10 V
+                                        L78M15CV-DG                         L78M12ACDT-TR                       12 V
+                                                                             L78M12CDT-TR                       12 V
+                                        L78M24CV-DG                         L78M15ABDT-TR                       12 V
+                                                                             L78M15CDT-TR                       15 V
+                                                                            L78M24ABDT-TR                       15 V
+                                                                            L78M24ACDT-TR                       24 V
+                                                                             L78M24CDT-TR                       24 V
+                                                                                                                24 V
+
+DS0425 - Rev 24                                                                                         page 40/45
+                            L78M
+
+Revision history
+
+     Date         Revision  Table 28. Document revision history
+21-Jun-2004            6
+30-Aug-2006            7                                                            Changes
+29-Nov-2006            8
+06-Jun-2007            9     Document updating.
+10-Dec-2007           10     Order codes updated.
+19-Feb-2008           11     DPAK mechanical data updated and add footprint data.
+15-Jul-2008           12     Order codes updated.
+07-Apr-2009           13     Added Table 25.
+                             Modified: Table 25 on page 44.
+14-Jun-2010           14     Modified: Table 25 on page 44 and Table 26 on page 45.
+                             Modified: Figure 9 on page 22 and Figure 15 on page 23.
+11-Nov-2010           15     Added: Table 18 on page 26, Figure 29 on page 27, Figure 30 on page 28, Figure 31 and
+                             Figure 32 on page 29.
+08-Feb-2012           16     Modified: RthJC value for TO-220 Table 2 on page 5.
+                             Added: order codes L78M05CV-DG, L78M12CV-DG and L78M15CV-DG Table 25 on
+09-Mar-2012           17     page 44.
+15-May-2012           18     Added: order codes L78M08CV-DG and L78M09CV-DG Table 25 on page 44.
+19-Apr-2013           19     Added: order codes L78M24CV-DG Table 25 on page 44.
+                             Removed: Available on request footnote 2 Table 25 on page 44.
+04-Jun-2014       20         Part numbers L78MxxAB, L78MxxAC and L78MxxC changed to
+                             L78M.
+21-Mar-2017       21         Updated the title and the features in cover page.
+                             Canceled Table 1.Device summary.
+12-Jun-2019       22         Updated Section 3: Maximum ratings, Section 5: Electrical characteristics, Section 6:
+                             Typical performance and Section 8: Package mechanical data.
+26-Nov-2019       23         Added Section 7: Applications information and Section 9: Packaging mechanical data.
+                             Minor text changes.
+07-Sep-2020       24         Updated Section 8: "Package information" (DPAK package information changed from type
+                             F to type I).
+                             Minor text changes.
+                             Updated Section 8.4 DPAK (TO-252) package information.
+                             Added Table 21. DPAK (TO-252) mechanical data (type A), Table 22. DPAK(TO-252)
+                             mechanical data (type E) and Table 23. DPAK (TO-252) mechanical data type I
+                             Updated Figure 34. DPAK (TO-252) package outline I.
+                             Updated Table 21. DPAK (TO-252) mechanical data (type A).
+
+DS0425 - Rev 24             page 41/45
+                                                                                                                         L78M
+
+                                                                                                                                                                                    Contents
+
+Contents
+
+1 Diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .2
+2 Pin configuration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+3 Maximum ratings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5
+4 Test circuits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .6
+5 Electrical characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+6 Typical performance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .16
+7 Applications information. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .18
+
+       7.1 Design considerations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+8 Package information. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .23
+
+       8.1 TO-220 (single gauge) package information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+       8.2 TO-220 (dual gauge) package information. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+       8.3 TO-220FP package information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+       8.4 DPAK (TO-252) package information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+       8.5 DPAK packing information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+       8.6 IPAK package information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+9 Ordering information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .40
+Revision history . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .41
+Contents . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .42
+List of tables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .43
+List of figures. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .44
+
+DS0425 - Rev 24  page 42/45
+                     L78M
+
+                 List of tables
+
+List of tables
+
+Table 1.   Absolute maximum ratings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+Table 2.   Thermal data. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+Table 3.   Electrical characteristics of L78M05C . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+Table 4.   Electrical characteristics of L78M05A . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+Table 5.   Electrical characteristics of L78M06C . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+Table 6.   Electrical characteristics of L78M06A . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+Table 7.   Electrical characteristics of L78M08C . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+Table 8.   Electrical characteristics of L78M08A . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+Table 9.   Electrical characteristics of L78M09C . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+Table 10.  Electrical characteristics of L78M09A . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Table 11.  Electrical characteristics of L78M10A . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Table 12.  Electrical characteristics of L78M12C . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+Table 13.  Electrical characteristics of L78M12A . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+Table 14.  Electrical characteristics of L78M15C . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+Table 15.  Electrical characteristics of L78M15A . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+Table 16.  Electrical characteristics of L78M24C . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+Table 17.  Electrical characteristics of L78M24A . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+Table 18.  TO-220 (single gauge) mechanical data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+Table 19.  TO-220 (dual gauge) mechanical data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+Table 20.  TO-220FP package mechanical data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+Table 21.  DPAK (TO-252) mechanical data (type A) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+Table 22.  DPAK(TO-252) mechanical data (type E) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+Table 23.  DPAK (TO-252) mechanical data type I. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+Table 24.  DPAK footprint data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+Table 25.  DPAK tape and reel mechanical data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+Table 26.  IPAK mechanical data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+Table 27.  Order code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+Table 28.  Document revision history . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+
+DS0425 - Rev 24  page 43/45
+                      L78M
+
+                 List of figures
+
+List of figures
+
+Figure 1.        Block diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+Figure 2.        Pin connections (top view) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+Figure 3.        Schematic diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Figure 4.        Application circuit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+Figure 5.        DC parameter. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Figure 6.        Load regulation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Figure 7.        Ripple rejection. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Figure 8.        Dropout voltage vs junction temp. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+Figure 9.        Dropout characteristics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+Figure 10.       Peak output current vs input-output differential voltage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+Figure 11.       Output voltage vs junction temperature . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+Figure 12.       Supply voltage rejection vs frequency . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Figure 13.       Quiescent current vs junction temperature . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Figure 14.       Load transient response . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Figure 15.       Line transient response . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Figure 16.       Quiescent current vs input voltage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Figure 17.       Fixed output regulator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+Figure 18.       Constant current regulator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+Figure 19.       Circuit for increasing output voltage. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+Figure 20.       Adjustable output regulator (7 to 30 V) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+Figure 21.       0.5 to 10 V regulator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+Figure 22.       High current voltage regulator. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+Figure 23.       High output current with short circuit protection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+Figure 24.       Tracking voltage regulator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+Figure 25.       High input voltage circuit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+Figure 26.       Reducing power dissipation with dropping resistor. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+Figure 27.       Power AM modulator (unity voltage gain, IO  0.5). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+                 Adjustable output voltage with temperature compensation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+Figure 28.       TO-220 (single gauge) package outline . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+Figure 29.       TO-220 (dual gauge) package outline . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+Figure 30.       TO-220FP package outline. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+Figure 31.       DPAK (TO-252) package outline A . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+Figure 32.       DPAK (TO-252) package outline E . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+Figure 33.       DPAK (TO-252) package outline I . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+Figure 34.       DPAK footprint recommended data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+Figure 35.       DPAK tape . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+Figure 36.       DPAK reel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+Figure 37.       IPAK package outline . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+Figure 38.
+
+DS0425 - Rev 24  page 44/45
+                                                                                                                        L78M
+
+                                                                     IMPORTANT NOTICE ­ PLEASE READ CAREFULLY
+STMicroelectronics NV and its subsidiaries ("ST") reserve the right to make changes, corrections, enhancements, modifications, and improvements to ST
+products and/or to this document at any time without notice. Purchasers should obtain the latest relevant information on ST products before placing orders. ST
+products are sold pursuant to ST's terms and conditions of sale in place at the time of order acknowledgement.
+Purchasers are solely responsible for the choice, selection, and use of ST products and ST assumes no liability for application assistance or the design of
+Purchasers' products.
+No license, express or implied, to any intellectual property right is granted by ST herein.
+Resale of ST products with provisions different from the information set forth herein shall void any warranty granted by ST for such product.
+ST and the ST logo are trademarks of ST. For additional information about ST trademarks, please refer to www.st.com/trademarks. All other product or service
+names are the property of their respective owners.
+Information in this document supersedes and replaces information previously supplied in any prior versions of this document.
+
+                                                                          © 2020 STMicroelectronics ­ All rights reserved
+
+DS0425 - Rev 24  page 45/45
+

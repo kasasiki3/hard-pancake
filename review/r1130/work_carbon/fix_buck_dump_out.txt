@@ -1,0 +1,16 @@
+=== 1. 5V降圧 (LMR16006X 700kHz, tr/tf~5ns, 実配線ループL) 修正版 ===
+  25V_nom_0A2      : VIN=18.86..33.37V | SW_min= -1.63V (<-0.3V:844.3ns, <-2V: 0.0ns) | IL1=-0.11..0.40A | Vout_pp=8741.6mV | P_IC=-50.2mW, P_D3= 50.1mW
+  25V_lowC_0A6     : VIN= 9.93..49.68V | SW_min=-15.08V (<-0.3V:497.2ns, <-2V: 0.9ns) | IL1=-0.06..1.44A | Vout_pp=16481.0mV | P_IC=-4708.8mW, P_D3=120.6mW
+  25V_2xL_0A6      : VIN= 7.51..52.26V | SW_min=-13.96V (<-0.3V:871.9ns, <-2V:280.8ns) | IL1=-0.07..1.35A | Vout_pp=16254.8mV | P_IC=-5125.7mW, P_D3=117.8mW
+  48V_clamp_0A2    : VIN=36.69..61.65V | SW_min= -5.30V (<-0.3V:211.0ns, <-2V:10.2ns) | IL1=-0.13..0.53A | Vout_pp=13252.9mV | P_IC=-885.4mW, P_D3= 54.1mW
+  48V_lowC2xL_0A6  : VIN=19.10..87.65V | SW_min=-18.34V (<-0.3V:1110.1ns, <-2V:144.2ns) | IL1=-0.04..1.47A | Vout_pp=22980.8mV | P_IC=-6022.8mW, P_D3=163.4mW
+  10V_min_0A6      : VIN= 1.96..24.24V | SW_min= -9.17V (<-0.3V:660.6ns, <-2V:412.8ns) | IL1=-0.00..1.18A | Vout_pp=11008.9mV | P_IC=-1882.1mW, P_D3= 48.2mW
+
+=== 2. 全OFF遮断・ヒューズ溶断ロードダンプ過渡 (UIC + 実スイッチ遮断) ===
+  5010_50A_battON     : Vbus_pk=64.72V | Itvs_pk=29.18A | Ptvs_pk=1888.4W | Etvs=  0.00mJ (dur=  0.0us)
+  5010_50A_fuseBlown  : Vbus_pk=68.14V | Itvs_pk=30.50A | Ptvs_pk=2078.3W | Etvs=  0.00mJ (dur=  0.0us)
+  735_50A_100u_battON : Vbus_pk=65.21V | Itvs_pk=29.64A | Ptvs_pk=1932.7W | Etvs=  0.00mJ (dur=  0.0us)
+  735_50A_100u_fBlow  : Vbus_pk=68.66V | Itvs_pk=30.99A | Ptvs_pk=2127.6W | Etvs= 25.03mJ (dur=1084.7us)
+  735_50A_300u_fBlow  : Vbus_pk=68.80V | Itvs_pk=31.12A | Ptvs_pk=2141.2W | Etvs=244.16mJ (dur=1441.3us)
+  735_75A_300u_fBlow  : Vbus_pk=86.94V | Itvs_pk=48.08A | Ptvs_pk=4179.9W | Etvs=637.61mJ (dur=1461.4us)
+  Regen_28V_50A_open  : Vbus_pk=69.46V | Itvs_pk=31.74A | Ptvs_pk=2204.8W | Etvs=180.02mJ (dur=1455.9us)

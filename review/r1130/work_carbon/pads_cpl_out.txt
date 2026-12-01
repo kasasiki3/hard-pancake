@@ -1,0 +1,68 @@
+=== 1. Q7.5 パッド形状 & 近接ビア厳密検査 (F.Cu / F.Mask / F.Paste) ===
+  Q7.5 F.Cu    bounds: [9.124, 62.851, 14.676, 67.383], area=20.12 mm^2
+  Q7.5 F.Mask  bounds: [9.124, 62.851, 14.676, 67.383], area=20.12 mm^2
+  Q7.5 F.Paste bounds: [9.124, 62.851, 14.676, 67.383], area=20.12 mm^2
+  Via ( 10.90, 62.68) net=Net-(J1-Pin_2)  w=0.6 dr=0.3 F_Mask=False: Cu..drill=0.406mm, Cu..ring=0.257mm(ov=0.000mm2), Mask..drill=0.406mm(ov_ring=0.000mm2), Paste..drill=0.406mm
+  Via (  9.00, 62.40) net=Net-(J1-Pin_2)  w=0.6 dr=0.3 F_Mask=False: Cu..drill=0.617mm, Cu..ring=0.467mm(ov=0.000mm2), Mask..drill=0.617mm(ov_ring=0.000mm2), Paste..drill=0.617mm
+  Via (  8.97, 67.00) net=Net-(J1-Pin_2)  w=0.6 dr=0.3 F_Mask=False: Cu..drill=0.010mm, Cu..ring=0.000mm(ov=0.021mm2), Mask..drill=0.010mm(ov_ring=0.021mm2), Paste..drill=0.010mm
+  Via ( 12.70, 62.68) net=Net-(J1-Pin_2)  w=0.6 dr=0.3 F_Mask=False: Cu..drill=0.496mm, Cu..ring=0.346mm(ov=0.000mm2), Mask..drill=0.496mm(ov_ring=0.000mm2), Paste..drill=0.496mm
+  Via (  8.97, 65.00) net=Net-(J1-Pin_2)  w=0.6 dr=0.3 F_Mask=False: Cu..drill=0.499mm, Cu..ring=0.349mm(ov=0.000mm2), Mask..drill=0.499mm(ov_ring=0.000mm2), Paste..drill=0.499mm
+  Via ( 11.80, 62.68) net=Net-(J1-Pin_2)  w=0.6 dr=0.3 F_Mask=False: Cu..drill=0.496mm, Cu..ring=0.346mm(ov=0.000mm2), Mask..drill=0.496mm(ov_ring=0.000mm2), Paste..drill=0.496mm
+  Via ( 13.60, 62.68) net=Net-(J1-Pin_2)  w=0.6 dr=0.3 F_Mask=False: Cu..drill=0.021mm, Cu..ring=0.000mm(ov=0.041mm2), Mask..drill=0.021mm(ov_ring=0.041mm2), Paste..drill=0.021mm
+  Via ( 10.00, 62.68) net=Net-(J1-Pin_2)  w=0.6 dr=0.3 F_Mask=False: Cu..drill=0.021mm, Cu..ring=0.000mm(ov=0.044mm2), Mask..drill=0.021mm(ov_ring=0.044mm2), Paste..drill=0.021mm
+  Via (  8.97, 66.00) net=Net-(J1-Pin_2)  w=0.6 dr=0.3 F_Mask=False: Cu..drill=0.013mm, Cu..ring=0.000mm(ov=0.019mm2), Mask..drill=0.013mm(ov_ring=0.019mm2), Paste..drill=0.013mm
+  Via (  8.97, 64.00) net=Net-(J1-Pin_2)  w=0.6 dr=0.3 F_Mask=False: Cu..drill=0.499mm, Cu..ring=0.349mm(ov=0.000mm2), Mask..drill=0.499mm(ov_ring=0.000mm2), Paste..drill=0.499mm
+
+=== 2. 全SMDパッドのF.Mask開口とビアドリル距離 < 0.15mm 全件スキャン ===
+  Found 4 vias with F.Mask_pad..via_drill < 0.15mm:
+    mask..drill=0.009mm | Q7.5(Net-(J1-Pin_2)) <-> via(8.97,67.00) w=0.6 dr=0.3 net=Net-(J1-Pin_2)
+    mask..drill=0.012mm | Q7.5(Net-(J1-Pin_2)) <-> via(8.97,66.00) w=0.6 dr=0.3 net=Net-(J1-Pin_2)
+    mask..drill=0.020mm | Q7.5(Net-(J1-Pin_2)) <-> via(10.00,62.68) w=0.6 dr=0.3 net=Net-(J1-Pin_2)
+    mask..drill=0.020mm | Q7.5(Net-(J1-Pin_2)) <-> via(13.60,62.68) w=0.6 dr=0.3 net=Net-(J1-Pin_2)
+
+=== 3. CPL / BOM と KiCad パッド1座標の照合 ===
+  CPL count=128, BOM total refs=128
+  C1   (100uF 63V       C46528099): KiCad=( 31.50, 41.70) rot=  90.0 P1_rel=(+0.00,+4.20) | CPL=( 31.50, -41.70) rot= 90.0
+  C2   (100uF 63V       C46528099): KiCad=( 48.90, 42.00) rot=  90.0 P1_rel=(+0.00,+4.20) | CPL=( 48.90, -42.00) rot= 90.0
+  C3   (100uF 63V       C46528099): KiCad=( 66.30, 42.00) rot=  90.0 P1_rel=(+0.00,+4.20) | CPL=( 66.30, -42.00) rot= 90.0
+  D1   (SMBJ30A         C19077584): KiCad=( 22.70, 38.80) rot=  90.0 P1_rel=(+0.00,+2.15) | CPL=( 22.70, -38.80) rot= 90.0
+  D10  (BZT52C12        C19077410): KiCad=( 16.20, 66.90) rot=  90.0 P1_rel=(+0.00,+1.65) | CPL=( 16.20, -66.90) rot= 90.0
+  D2   (BAT54C          C37704   ): KiCad=( 49.40,  3.80) rot=   0.0 P1_rel=(-0.94,-0.95) | CPL=( 49.40,  -3.80) rot=180.0
+  D3   (SS16            C18199176): KiCad=( 44.30, 16.05) rot= 180.0 P1_rel=(+2.00,+0.00) | CPL=( 44.30, -16.05) rot=180.0
+  D4   (LED             C2286    ): KiCad=( 81.00,  9.40) rot= 180.0 P1_rel=(+0.79,+0.00) | CPL=( 81.00,  -9.40) rot=  0.0
+  D5   (LED             C2286    ): KiCad=( 77.20,  9.40) rot= 180.0 P1_rel=(+0.79,+0.00) | CPL=( 77.20,  -9.40) rot=  0.0
+  D6   (ESDCAN24-2BLY   C246766  ): KiCad=( 25.90, 18.60) rot= 180.0 P1_rel=(+0.94,+0.95) | CPL=( 25.90, -18.60) rot=  0.0
+  D7   (RB160M-30       C7502715 ): KiCad=( 35.60, 32.70) rot=   0.0 P1_rel=(-1.65,+0.00) | CPL=( 35.60, -32.70) rot=  0.0
+  D8   (RB160M-30       C7502715 ): KiCad=( 40.70, 30.40) rot= 180.0 P1_rel=(+1.65,+0.00) | CPL=( 40.70, -30.40) rot=180.0
+  D9   (RB160M-30       C7502715 ): KiCad=( 48.00, 32.40) rot=   0.0 P1_rel=(-1.65,+0.00) | CPL=( 48.00, -32.40) rot=  0.0
+  Q1   (NTMFS5C628NLT1G C145537  ): KiCad=( 17.65, 57.70) rot=  90.0 P1_rel=(-1.90,+2.75) | CPL=( 17.65, -57.70) rot=  0.0
+  Q2   (NTMFS5C628NLT1G C145537  ): KiCad=( 23.95, 57.70) rot= -90.0 P1_rel=(+1.91,-2.75) | CPL=( 23.95, -57.70) rot=180.0
+  Q3   (NTMFS5C628NLT1G C145537  ): KiCad=( 43.35, 57.70) rot=  90.0 P1_rel=(-1.91,+2.75) | CPL=( 43.35, -57.70) rot=  0.0
+  Q4   (NTMFS5C628NLT1G C145537  ): KiCad=( 37.05, 57.70) rot= -90.0 P1_rel=(+1.91,-2.75) | CPL=( 37.05, -57.70) rot=180.0
+  Q5   (NTMFS5C628NLT1G C145537  ): KiCad=( 54.45, 57.70) rot=  90.0 P1_rel=(-1.91,+2.75) | CPL=( 54.45, -57.70) rot=  0.0
+  Q6   (NTMFS5C628NLT1G C145537  ): KiCad=( 60.75, 57.70) rot= -90.0 P1_rel=(+1.91,-2.75) | CPL=( 60.75, -57.70) rot=180.0
+  Q7   (NTMFS5C628NLT1G C145537  ): KiCad=( 11.90, 66.10) rot=  90.0 P1_rel=(-1.91,+2.75) | CPL=( 11.90, -66.10) rot=  0.0
+  U1   (RT9013-33GB     C47773   ): KiCad=( 55.80,  3.80) rot=   0.0 P1_rel=(-1.14,-0.95) | CPL=( 55.80,  -3.80) rot=270.0
+  U10  (L78M05ABDT-TR   C58069   ): KiCad=( 16.90,  4.40) rot= 180.0 P1_rel=(+5.04,+2.28) | CPL=( 18.46,  -4.40) rot=180.0
+  U2   (DRV8323RHRGZR   C543035  ): KiCad=( 44.05, 24.05) rot=   0.0 P1_rel=(-3.44,-2.75) | CPL=( 44.05, -24.05) rot=  0.0
+  U3   (STM32G474CBT6   C730123  ): KiCad=( 61.05, 19.05) rot= 180.0 P1_rel=(+4.16,+2.75) | CPL=( 61.05, -19.05) rot= 90.0
+  U4   (SRV05-4         C85364   ): KiCad=( 80.70, 45.60) rot= -90.0 P1_rel=(+0.95,-1.14) | CPL=( 80.70, -45.60) rot= 90.0
+  U5   (SRV05-4         C85364   ): KiCad=( 80.70, 21.60) rot=  90.0 P1_rel=(-0.95,+1.14) | CPL=( 80.70, -21.60) rot=270.0
+  U6   (ISO1044BDR      C2878225 ): KiCad=( 31.40, 14.00) rot= 180.0 P1_rel=(+2.48,+1.90) | CPL=( 31.40, -14.00) rot= 90.0
+  U7   (SN74LVC1G17     C7394021 ): KiCad=( 73.40, 23.50) rot= 180.0 P1_rel=(+1.14,+0.95) | CPL=( 73.40, -23.50) rot=  0.0
+  U8   (SN74LVC1G17     C7394021 ): KiCad=( 73.40, 27.10) rot= 180.0 P1_rel=(+1.14,+0.95) | CPL=( 73.40, -27.10) rot=  0.0
+  U9   (SN74LVC1G17     C7394021 ): KiCad=( 73.40, 19.90) rot= 180.0 P1_rel=(+1.14,+0.95) | CPL=( 73.40, -19.90) rot=  0.0
+  Y1   (16MHz           C13738   ): KiCad=( 68.70, 19.50) rot=  90.0 P1_rel=(+0.85,+1.10) | CPL=( 68.70, -19.50) rot= 90.0
+
+=== 4. D7-D9 (GLx clamp), C12-C17 (DRV passives), R40/D10 の実配線・距離 ===
+  D7: U2.10(40.6125, 25.8) -> K(33.95, 32.7) (dist=9.59mm), A(37.25, 32.7) -> nearest GND via (37.20,31.50) dist=1.20mm
+  D8: U2.15(42.3, 27.4875) -> K(42.35, 30.4) (dist=2.91mm), A(39.05, 30.4) -> nearest GND via (38.00,30.30) dist=1.05mm
+  D9: U2.20(44.8, 27.4875) -> K(46.35, 32.4) (dist=5.15mm), A(49.65, 32.4) -> nearest GND via (48.60,32.30) dist=1.05mm
+
+=== 5. シャント抵抗 RLM25 2層有限差分ケルビン誤差解析 ===
+  [EBW銅電極 (Rs=0.029mOhm/sq)]
+    25C : 対称基準=0.6097mOhm | A/B相(下入-下出)=0.6090mOhm (-0.11%) | C相(下入-右出)=0.5722mOhm (-6.15%)
+    100C: 対称基準=0.6419mOhm | A/B相=0.6402mOhm (対25C +5.11%) | C相=0.5942mOhm (対25C +3.84%)
+  [全面合金板+めっき (Rs=0.50mOhm/sq)]
+    25C : 対称基準=0.7744mOhm | A/B相(下入-下出)=0.7408mOhm (-4.34%) | C相(下入-右出)=0.7005mOhm (-9.54%)
+    100C: 対称基準=0.8228mOhm | A/B相=0.7834mOhm (対25C +5.76%) | C相=0.7341mOhm (対25C +4.79%)

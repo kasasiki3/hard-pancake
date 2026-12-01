@@ -1,0 +1,38 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\hb_A_2x_70A_28V.cir
+Start Time: Mon Nov 30 10:32:04 2026
+Options:reltol=1e-3 abstol=1e-6 vntol=1e-4 cshunt=1e-15
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+abstol = 1e-06
+volttol = 0.0001
+WARNING: Node gha is floating.
+
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+Total elapsed time: 0.395 seconds.
+Total iterations: 51751
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\hb_A_2x_70A_28V.cir
+
+vdsl_pk: MAX(V(dli,sli))=60.7123680115 FROM 1e-06 TO 1.2e-05
+vdsh_pk: MAX(V(dhi,shi))=37.1627364159 FROM 1e-06 TO 1.2e-05
+sw_min: MIN(V(sw))=-6.57126379013 FROM 1e-06 TO 1.2e-05
+sw_max: MAX(V(sw))=37.3978462219 FROM 1e-06 TO 1.2e-05
+sp_min: MIN(V(sp))=-4.96751785278 FROM 1e-06 TO 1.2e-05
+sp_max: MAX(V(sp))=2.43399691582 FROM 1e-06 TO 1.2e-05
+glpin_min: MIN(V(gl00,pg))=-0.775743424892 FROM 1e-06 TO 1.2e-05
+glfet_bump: MAX(V(gli,sli))=0.538643628359 FROM 2.8e-06 TO 6.5e-06
+ghfet_bump: MAX(V(ghi,shi))=0.000245023741679 FROM 8.8e-06 TO 1.15e-05
+idl_shoot: MAX(I(Lld))=37.0125579834 FROM 2.9e-06 TO 4.5e-06
+idh_pk: MAX(I(Lhd))=108.016807556 FROM 2.9e-06 TO 4.5e-06
+vb_pk: MAX(V(vb))=31.2876777649 FROM 1e-06 TO 1.2e-05
+vb_min: MIN(V(vb))=24.8579444885 FROM 1e-06 TO 1.2e-05

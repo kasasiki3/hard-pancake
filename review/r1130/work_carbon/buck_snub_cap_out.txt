@@ -1,0 +1,24 @@
+=== 1. 5V降圧 実配線インダクタンス(Lloop=2.2nH) & 現実的遷移時間(tr/tf=5ns) 検証 ===
+  buckR_25V_1u3_0A2   : VIN= 9.51..47.72V | SW_min= -2.78V | IL1_pk=1.66A | Vout_pp=28441.9mV | P_IC_sw=-378.1mW | P_D3= 43.6mW
+  buckR_25V_0u5_0A6   : VIN= 7.07..51.72V | SW_min= -4.24V | IL1_pk=2.50A | Vout_pp=38617.1mV | P_IC_sw=-1440.4mW | P_D3=184.9mW
+  buckR_48V_0u25_0A6  : VIN=15.66..91.01V | SW_min= -6.77V | IL1_pk=3.68A | Vout_pp=81786.3mV | P_IC_sw=-573.2mW | P_D3=277.1mW
+  buckR_10V_1u8_0A6   : VIN= 1.85..25.78V | SW_min= -3.09V | IL1_pk=1.37A | Vout_pp=15078.0mV | P_IC_sw=-838.9mW | P_D3=112.6mW
+
+=== 2. スナバ抵抗 R31~R36 (2.2ohm 1206) の実効消費電力検証 ===
+  snubP_25V_6A_75k    : E_HS= 0.00uJ, E_LS= 0.00uJ | @20kHz: P_HS=  0.0mW, P_LS=  0.0mW | @40kHz: P_HS=  0.0mW, P_LS=  0.0mW
+  snubP_25V_20A_75k   : E_HS= 0.00uJ, E_LS= 0.00uJ | @20kHz: P_HS=  0.0mW, P_LS=  0.0mW | @40kHz: P_HS=  0.0mW, P_LS=  0.0mW
+  snubP_25V_50A_75k   : E_HS= 0.00uJ, E_LS= 0.00uJ | @20kHz: P_HS=  0.0mW, P_LS=  0.0mW | @40kHz: P_HS=  0.0mW, P_LS=  0.0mW
+  snubP_28V_50A_75k   : E_HS= 0.47uJ, E_LS= 0.59uJ | @20kHz: P_HS=  9.3mW, P_LS= 11.8mW | @40kHz: P_HS= 18.6mW, P_LS= 23.7mW
+  snubP_25V_50A_18k   : E_HS= 0.24uJ, E_LS= 0.29uJ | @20kHz: P_HS=  4.7mW, P_LS=  5.8mW | @40kHz: P_HS=  9.4mW, P_LS= 11.6mW
+
+=== 3. ハイブリッド電解 C1/C2/C3 リップル電流分担 (VBUS細首 3.18mOhm・配線L込み) ===
+  cap_DC_6A_20k_D05   : C1=1.09A, C2=1.12A, C3=1.13A (1個上限=0.98A) | MLCC計=0.55A | Vrip_pp= 1172mV
+  cap_DC_6A_10k_D05   : C1=1.23A, C2=1.28A, C3=1.29A (1個上限=0.56A) | MLCC計=0.43A | Vrip_pp=  794mV
+  cap_DC_15A_20k_D05  : C1=2.73A, C2=2.80A, C3=2.82A (1個上限=0.98A) | MLCC計=1.37A | Vrip_pp= 2586mV
+  cap_DC_15A_10k_D05  : C1=3.08A, C2=3.20A, C3=3.22A (1個上限=0.56A) | MLCC計=1.08A | Vrip_pp= 2203mV
+  cap_DC_50A_20k_D05  : C1=9.10A, C2=9.35A, C3=9.40A (1個上限=0.98A) | MLCC計=4.57A | Vrip_pp= 7252mV
+  cap_FOC_6Arms_20k   : C1=1.23A, C2=1.18A, C3=1.19A (1個上限=0.98A) | MLCC計=0.90A | Vrip_pp= 1309mV
+  cap_FOC_10Arms_20k  : C1=2.04A, C2=1.97A, C3=1.97A (1個上限=0.98A) | MLCC計=1.50A | Vrip_pp= 2126mV
+  cap_FOC_15Arms_20k  : C1=3.07A, C2=2.95A, C3=2.96A (1個上限=0.98A) | MLCC計=2.25A | Vrip_pp= 3166mV
+  cap_FOC_15Arms_40k  : C1=3.06A, C2=2.85A, C3=2.87A (1個上限=0.98A) | MLCC計=3.12A | Vrip_pp= 2598mV
+  cap_FOC_35Arms_20k  : C1=7.23A, C2=6.96A, C3=6.98A (1個上限=0.98A) | MLCC計=5.29A | Vrip_pp= 5641mV

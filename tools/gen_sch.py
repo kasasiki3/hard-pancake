@@ -252,14 +252,12 @@ MCU_RIGHT = {0: _io("8", "PA0"), 1: _io("9", "PA1"), 2: _io("15", "PA7"), 3: _io
              34: ("23", "VSS", "power_in"), 35: ("35", "VSS", "power_in"), 36: ("47", "VSS", "power_in"),
              37: ("19", "VSSA", "power_in"),
              40: _io("2", "PC13"), 41: _io("3", "PC14"), 42: _io("4", "PC15"), 43: _io("39", "PA15")}
-U6_LEFT = {0: ("1", "RXD", "output"), 1: ("4", "TXD", "input"),
-           5: ("6", "VDDP", "power_in"), 8: ("7", "VDDL", "power_in"),
-           11: ("5", "GNDP1", "power_in"), 12: ("8", "GND1", "power_in"),
-           14: ("2", "NC", "no_connect"), 15: ("3", "NC", "no_connect")}
-U6_RIGHT = {0: ("15", "CANH", "bidirectional"), 1: ("14", "CANL", "bidirectional"),
-            3: ("11", "VISOOUT", "power_out"), 4: ("10", "VISOIN", "power_in"),
-            11: ("12", "GNDP2", "power_in"), 12: ("9", "GND2", "power_in"),
-            14: ("16", "NC", "no_connect"), 15: ("13", "NC", "no_connect")}
+# 2026-11-29 CA-IS2062A（LGA-16、JLCのエコノミーPCBAで載らない・LCSCで単体販売なし）→ TI ISO1044BDR（SOIC-8、CAN FD 5Mbps、C2878225）。
+# 絶縁電源は内蔵しないので、CAN側の5VはRJ45の4-5番の12V（バスから来る）をL78M05で落として作る
+U6_LEFT = {0: ("3", "RXD", "output"), 1: ("2", "TXD", "input"),
+           8: ("1", "VCC1", "power_in"), 12: ("4", "GND1", "power_in")}
+U6_RIGHT = {0: ("6", "CANH", "bidirectional"), 1: ("5", "CANL", "bidirectional"),
+            4: ("8", "VCC2", "power_in"), 12: ("7", "GND2", "power_in")}
 
 
 def ic_row(left, right, y, i):
@@ -274,7 +272,7 @@ CUSTOM = {
     "RT9013-33": make_ic("RT9013-33", "U", [
         ("1", "VIN", "power_in"), ("3", "EN", "input"), ("2", "GND", "power_in")], [
         ("5", "VOUT", "power_out"), ("4", "NC", "no_connect")]),
-    "CA-IS2062A": make_ic("CA-IS2062A", "U", _rows(U6_LEFT), _rows(U6_RIGHT), 25.4),
+    "ISO1044": make_ic("ISO1044", "U", _rows(U6_LEFT), _rows(U6_RIGHT), 25.4),
     "STM32G474CBT6": make_ic("STM32G474CBT6", "U", _rows(MCU_LEFT), _rows(MCU_RIGHT), 20.32),
     "GND_ISO": make_gnd_iso,
 }
@@ -301,24 +299,26 @@ LCSC = {
     ("10uF 25V", "C_0805_2012"): "C15850", ("100nF", "C_0402_1005"): "C307331",
     ("100nF 50V", "C_0402_1005"): "C307331", ("10nF", "C_0402_1005"): "C15195",
     ("1nF", "C_0402_1005"): "C1523", ("4.7nF", "C_0402_1005"): "C1538",
-    ("15pF", "C_0402_1005"): "C1548", ("120", "R_0402_1005"): "C25079",
+    ("10pF", "C_0402_1005"): "C32949", ("120", "R_0402_1005"): "C25079",
     ("100", "R_0402_1005"): "C25076", ("1k", "R_0402_1005"): "C11702",
     ("5.6k", "R_0402_1005"): "C25908", ("10k", "R_0402_1005"): "C25744",
     ("18k", "R_0402_1005"): "C25762", ("75k", "R_0402_1005"): "C25798", ("100k", "R_0402_1005"): "C25741",
     ("LED", "LED_0603_1608"): "C2286", ("TS-1187A-B-A-B", None): "C318884",
     # 値だけで決まるもの（2026-11-26 JLCの在庫で確認）
-    ("100uF 63V", None): "C46528099", ("SMBJ30A", None): "C113998", ("BAT54C", None): "C37704",
+    ("100uF 63V", None): "C46528099", ("SMBJ30A", None): "C19077584", ("BAT54C", None): "C37704",
     ("XT60PW-M", None): "C98732", ("RT9013-33GB", None): "C47773", ("ESDCAN24-2BLY", None): "C246766",
     ("エンコーダ1", None): "C225449", ("エンコーダ2", None): "C225449", ("SWD", None): "C157993",
     ("RJ45", None): "C385834", ("STM32G474CBT6", None): "C730123", ("SRV05-4", None): "C85364",
-    ("CA-IS2062A", None): "C22438481", ("8MHz", None): "C5308003", ("2.2uF 100V", None): "C55151",
-    ("SS16", None): "C2481", ("22uH", None): "C83454", ("NTMFS5C628NLT1G", None): "C145537",
+    ("ISO1044BDR", None): "C2878225", ("L78M05ABDT-TR", None): "C58069", ("16MHz", None): "C13738", ("2.2uF 100V", None): "C5449052",
+    ("SS16", None): "C18199176", ("22uH", None): "C83454", ("NTMFS5C628NLT1G", None): "C145537",
     ("0.5m", None): "C710260", ("10k NTC", None): "C13564", ("DRV8323RHRGZR", None): "C543035",
     ("1uF 50V", "C_1206_3216"): "C1848", ("SN74LVC1G17", None): "C7394021",    # 2026-11-29 TI純正(DBVT C2862344 $0.42)→UMWのDBVR($0.039、在庫2万)。ピン配置は同じ（1 NC・2 A・3 GND・4 Y・5 VCC）、入力は電源によらず5.5Vまで
     ("2.2", "R_1206_3216"): "C2907376", ("2.2nF 100V", "C_0603_1608"): "C113804",
     ("1uF 100V", "C_0805_2012"): "C5370002",
     # 手はんだのピンヘッダ（2026-11-29）
     ("RB160M-30", None): "C7502715",
+    # 2026-11-29 取付費を減らす置き換え: SMBJ30A・SS16を同じ型番のPreferred（hongjiacheng）へ、水晶を8MHz(Extended)→16MHz(YXC、Basic、CL 9pF)へ、
+    # 負荷容量を15pF→10pF（Basic）、相の2.2µF 100V 1210をSamsung→CCTC（どちらもExtended、1個$0.08安い）
     # 逆接保護のゲートのツェナー（2026-11-29。JLCのBasicにツェナーは無く、Preferred＝取付費なし）
     ("BZT52C12", None): "C19077410",
     ("終端ON", "PinHeader_1x02_P2.54mm_Vertical"): "C124375", ("CAN1/CAN2", "PinHeader_1x03_P2.54mm_Vertical"): "C49257",
@@ -543,11 +543,11 @@ for i, (v, fp) in enumerate([("100nF", None), ("100nF", None), ("100nF", None),
     C(M, v, "+3V3", "GND", (226.06 + 12.7 * i, 30.48), fp=fp or "C0402")
 
 block("クロック")
-comp(M, "Y", "Device:Crystal_GND24", "8MHz", {"1": "OSC_IN", "3": "OSC_OUT", "2": "GND",
+comp(M, "Y", "Device:Crystal_GND24", "16MHz", {"1": "OSC_IN", "3": "OSC_OUT", "2": "GND",
                                               "4": "GND"}, (160.02, my(62)), 270, "XTAL3225",
-     "TX32258M4FBDD2T", txt="right")
-C(M, "15pF", "OSC_IN", "GND", (142.24, my(60) + 5.08), txt="left")
-C(M, "15pF", "OSC_OUT", "GND", (167.64, my(64) + 5.08))
+     "X322516MLB4SI", txt="right")
+C(M, "10pF", "OSC_IN", "GND", (142.24, my(60) + 5.08), txt="left")
+C(M, "10pF", "OSC_OUT", "GND", (167.64, my(64) + 5.08))
 
 block("BOOT0・LED")
 R(M, "1k", "LED2", "LED2_A", (165.1, "LED2"), 270)
@@ -597,17 +597,17 @@ comp(M, "SW", "Switch:SW_Push", "RESET", {"1": "NRST", "2": "GND"}, (114.3, my(4
 block("絶縁CAN: トランシーバ・保護・スプリット終端・RJ45×2の数珠つなぎ (U6の右側はGND_ISOの島)")
 U6_X = 261.62
 U6_Y = my(22) - ic_row(U6_LEFT, U6_RIGHT, 0, 0)
-comp(M, "U", "pancake:CA-IS2062A", "CA-IS2062A",
-     {"1": "CAN_RX", "4": "CAN_TX", "5": "GND", "6": "+5V", "7": "+3V3", "8": "GND",
-      "15": "CANH", "14": "CANL", "12": "GND_ISO", "11": "VISO", "10": "VISO",
-      "9": "GND_ISO"}, (U6_X, U6_Y), fp="pancake:CA-IS2062A_LGA-16_4.65x5.2mm_P0.65mm")
-# 同じ面で電源ピンから2mm以内に置く
-C(M, "10uF 25V", "+5V", "GND", (233.68, my(44)), fp="C0805")
-C(M, "100nF", "+5V", "GND", (246.38, my(44)))
+comp(M, "U", "pancake:ISO1044", "ISO1044BDR",
+     {"3": "CAN_RX", "2": "CAN_TX", "1": "+3V3", "4": "GND",
+      "6": "CANH", "5": "CANL", "8": "VISO", "7": "GND_ISO"}, (U6_X, U6_Y), fp="SOIC8")
+# 2026-11-29 C38（+5Vの10µF、CA-IS2062AのVDDP用）はISO1044で+5Vを使わなくなったので欠番。C39は+5V→VCC1(+3V3)の100nF
+_counts["C"] += 1
+C(M, "100nF", "+3V3", "GND", (246.38, my(44)))
 C(M, "1uF 50V", "+3V3", "GND", (259.08, my(44)), fp="C0603")
+# CAN側: C41・C42はL78M05の出力（VCC2）、C43はL78M05の入力（バスの12V、50V品）
 C(M, "10uF 25V", "VISO", "GND_ISO", (289.56, my(25) + 6.35), fp="C0805")
 C(M, "100nF", "VISO", "GND_ISO", (299.72, my(25) + 6.35))
-C(M, "1uF 50V", "VISO", "GND_ISO", (309.88, my(25) + 6.35), fp="C0603")
+C(M, "1uF 50V", "CAN_12V", "GND_ISO", (309.88, my(25) + 6.35), fp="C0603")
 flag(M, "GND_ISO", (287.02, my(40)))
 
 block("絶縁CAN: トランシーバ・保護・スプリット終端・RJ45×2の数珠つなぎ (U6の右側はGND_ISOの島)")
@@ -756,6 +756,15 @@ comp(P, "Q", "Transistor_FET:NTMFS016N06CT1G", "NTMFS5C628NLT1G",
 R(P, "100k", "VBUS", "RP_GATE", (40.64, 104.14))
 comp(P, "D", "Device:D_Zener", "BZT52C12", {"1": "RP_GATE", "2": "GND"}, (48.26, 119.38), 270,
      "Diode_SMD:D_SOD-123", "BZT52C12", txt="left")
+
+# ---- 2026-11-29 CAN側の5V: バスの12V（RJ45の4-5番）→ L78M05ABDT-TR（ST、DPAK、JLCのBasic C58069、入力35Vまで）→ ISO1044のVCC2。
+# 損失は送信中（ドミナント、VCC2最大70mA）で(12-5)×0.07=0.49W、待機（9mA以下）で0.06W＋自己消費6mA×12V。DPAKのタブ（GND_ISO）を島のベタで放熱する
+# （SOT-89の78L05は許容損失350mWで足りない）。12Vはバス側（マザボ）が流す前提。部品番号がずれないよう最後に足す（U10）
+block("絶縁CAN: トランシーバ・保護・スプリット終端・RJ45×2の数珠つなぎ (U6の右側はGND_ISOの島)")
+comp(M, "U", "Regulator_Linear:L7805", "L78M05ABDT-TR", {"1": "CAN_12V", "2": "GND_ISO", "3": "VISO"},
+     (312.42, 144.78), 0, "Package_TO_SOT_SMD:TO-252-2", "L78M05ABDT-TR")
+# バスの12Vはケーブルから来る（基板の中に電源の出力ピンが無い）ので、ERCのためにPWR_FLAGを付ける
+comp(M, "#FLG", "power:PWR_FLAG", "PWR_FLAG", {"1": "CAN_12V"}, (297.18, 139.7), in_bom=False, txt="left")
 
 SHEETS = [("power", "電源"), ("bridge", "パワー段"), ("ctrl", "制御 (MCU・CAN・エンコーダ)")]
 PAPER = {"power": ("A3", 420, 297), "bridge": ("A3", 420, 297), "ctrl": ("A3", 420, 297)}

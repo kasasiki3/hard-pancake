@@ -1,0 +1,74 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_argon\sim_can_hotplug.cir
+Start Time: Mon Nov 30 10:40:00 2026
+
+.step vsup=12 lcab=5e-07
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step vsup=16 lcab=5e-07
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step vsup=24 lcab=5e-07
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step vsup=12 lcab=1e-06
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step vsup=16 lcab=1e-06
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step vsup=24 lcab=1e-06
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step vsup=12 lcab=2e-06
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step vsup=16 lcab=2e-06
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step vsup=24 lcab=2e-06
+.OP point found by inspection.
+.OP point found by inspection.
+Total elapsed time: 0.683 seconds.
+Total iterations: 10086
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_argon\sim_can_hotplug.cir
+
+
+Measurement: v_peak
+  step	MAX(V(N_in))	FROM	TO
+     1	21.8714847565	0	0.0001
+     2	29.1803226471	0	0.0001
+     3	43.7967681885	0	0.0001
+     4	22.4248142242	0	0.0001
+     5	29.925994873	0	0.0001
+     6	44.9258232117	0	0.0001
+     7	22.8216533661	0	0.0001
+     8	30.4664840698	0	0.0001
+     9	45.7506752014	0	0.0001
+
+Measurement: i_peak
+  step	MAX(I(L1))	FROM	TO
+     1	10.9512500763	0	0.0001
+     2	14.6033792496	0	0.0001
+     3	21.9061946869	0	0.0001
+     4	7.95170640945	0	0.0001
+     5	10.6042194366	0	0.0001
+     6	15.9074001312	0	0.0001
+     7	5.7317276001	0	0.0001
+     8	7.64449262619	0	0.0001
+     9	11.4672174454	0	0.0001

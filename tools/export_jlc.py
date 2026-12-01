@@ -8,6 +8,7 @@
   kicad-jlcpcb-tools の既定表に倣った推定なので、発注画面の部品配置プレビューで極性・向きを必ず目で確かめる
 """
 import csv
+import math
 import os
 import re
 import subprocess
@@ -37,10 +38,18 @@ ROT = {"C46528099": 0, "C113998": 0, "C37704": 180, "C2481": 0, "C2286": 180, "C
        "C19077410": 0,
        # エンコーダ2のバッファ UMW SN74LVC1G17DBVR（2026-11-29 TIのDBVT C2862344から変更。補正180°、誤差0.04mm。EasyEDAはピンの列が縦）
        "C7394021": 180,
+       # 絶縁CAN（2026-11-29）: ISO1044BDR（EasyEDAはピンが下、KiCadはピンが左＝LQFPと同じ関係、補正270°・誤差0.12mm）、
+       # L78M05ABDT-TR（DPAK、ピン1・3が左でKiCadと同じ向き、補正0°。タブのパッド番号がEasyEDAは4・KiCadは2で照合の誤差は大きく出る）
+       "C2878225": 270, "C58069": 0,
+       # 2026-11-29 取付費を減らす置き換え。EasyEDAのパッドの並び・番号（SMBJ30A・SS16は1番＝K が左、水晶は1・3番が対角）が前の品と同じなので補正も同じ0°
+       "C19077584": 0, "C18199176": 0, "C13738": 0,
        # シャント RLM25FEGMR50M（2026-11-28 専用ランド。jlc_rotation.py で補正0°・JLCのパッドの重心と本体の中心のずれ0）
        "C710260": 0,
        # GLxのショットキー RB160M-30（2026-11-29 jlc_rotation.py で補正0°・誤差0.02mm。EasyEDAはSOD-123FLの形）
        "C7502715": 0}
+# JLC（EasyEDA）の部品の原点が、KiCadのフットプリントの原点からずれている部品の補正（KiCadの0°のときの座標、mm、y下向き）。
+# L78M05（DPAK）はKiCadのTO-252-2の原点がピンから5.04mm、EasyEDAは3.48mm右なので、JLCの原点はKiCadの(-1.56, 0)
+OFS = {"C58069": (-1.56, 0.0)}
 # 手はんだする部品（JLCのBOM・CPLから外し、pancake_bom_hand.csv に出す）。コネクタだけ（2026-11-26 本人方針。表面実装部品は全てJLCで実装）。BOM.md と対応させる
 HAND = {"C98732": "XT60", "C385834": "RJ45", "C157993": "JST PH", "C225449": "JST XA",
         # 2026-11-29 CANのジャンパ（JP1〜JP4）を2.54mmピンヘッダに。ジャンパピン（C100114）×4は基板の部品ではないので別に買う
@@ -116,11 +125,17 @@ def main():
                 continue
             rot = float(r["Rot"])
             lc = ref_lcsc.get(ref, "")
+            px, py = float(r["PosX"]), float(r["PosY"])
+            if lc in OFS:    # 基板上の回転（反時計回り、y下向きの座標）でずらす。pos.csv のYは上向き
+                a = math.radians(rot)
+                dx, dy = OFS[lc]
+                bx, by = dx * math.cos(a) + dy * math.sin(a), -dx * math.sin(a) + dy * math.cos(a)
+                px, py = px + bx, py - by
             if lc in ROT:
                 rot += ROT[lc]
             elif not re.match(r"^[RC]\d", ref):
                 unknown.add(ref)
-            rows.append([ref, "%.4fmm" % float(r["PosX"]), "%.4fmm" % float(r["PosY"]),
+            rows.append([ref, "%.4fmm" % px, "%.4fmm" % py,
                          "Top" if r["Side"] == "top" else "Bottom", "%g" % (rot % 360)])
     os.remove(pos)
     with open(os.path.join(OUT, "pancake_cpl_jlc.csv"), "w", newline="", encoding="utf-8-sig") as f:

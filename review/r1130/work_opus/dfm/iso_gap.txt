@@ -1,0 +1,24 @@
+F.Cu
+   1.600 mm  track +5V (32.10,15.30)  <->  track Net-(JP1-A)
+   1.611 mm  track +5V (32.15,13.95)  <->  track Net-(JP1-A)
+   1.624 mm  track +5V (33.55,18.05)  <->  track Net-(JP1-A)
+   1.723 mm  track +5V (32.20,13.85)  <->  track Net-(JP1-A)
+   1.740 mm  track +5V (32.35,13.65)  <->  track Net-(JP1-A)
+In1.Cu
+   3.400 mm  zone GND (54.49,38.85)  <->  zone GND_ISO
+   4.150 mm  via GND (33.90,11.10)  <->  zone GND_ISO
+   4.600 mm  via GND (20.90,36.90)  <->  zone GND_ISO
+   4.600 mm  via GND (20.90,35.95)  <->  zone GND_ISO
+   4.600 mm  via GND (20.90,37.85)  <->  zone GND_ISO
+In2.Cu
+   3.800 mm  zone VBUS (14.28,47.47)  <->  zone GND_ISO
+   4.100 mm  zone VBUS (36.21,38.00)  <->  zone GND_ISO
+   4.150 mm  via GND (33.90,11.10)  <->  zone GND_ISO
+   4.300 mm  zone +3V3 (69.87,29.47)  <->  zone GND_ISO
+   4.600 mm  via GND (20.90,36.90)  <->  zone GND_ISO
+B.Cu
+   3.400 mm  zone GND (57.90,37.91)  <->  zone GND_ISO
+   4.150 mm  via GND (33.90,11.10)  <->  zone GND_ISO
+   4.600 mm  via GND (20.90,36.90)  <->  zone GND_ISO
+   4.600 mm  via GND (20.90,35.95)  <->  zone GND_ISO
+   4.600 mm  via GND (20.90,37.85)  <->  zone GND_ISO

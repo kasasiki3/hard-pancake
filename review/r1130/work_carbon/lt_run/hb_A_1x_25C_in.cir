@@ -1,0 +1,77 @@
+* r1130 half-bridge switching with actual T-split GL clamp & 2.2R+2.2nF snubber
+.param VB=25.2 IL=50 IS=60m IK=120m VTO=1.6 KP=121 RDS_F=1.0
+.param LCAP=0.4n LD=0.9n LSW=0.25n LSH=0.8n LRET=0.5n LPG=2.5n
+.param LGH=35n LGL1=7.2n LGL2=25n LCL=1.2n L45=0.7n C22U=1.2u
+Vb bat 0 {VB}
+Rb bat b1 10m
+Lb b1 vb 1u Rpar=100
+Lbk vb k1 8n Rpar=100
+Rbk k1 k2 30m
+Cbk k2 0 100u
+Lk2 vb k3 10n Rpar=100
+Rk2 k3 k4 15m
+Ck2 k4 0 200u
+* Phase ceramic: 2.2uF 100V (CCTC C5449052, DC bias varied) + 0.1uF 100V
+Lc1 vb c1 {LCAP} Rpar=100
+Rc1 c1 c2 4m
+Cc1 c2 gl0 {C22U}
+Lc2 vb c3 0.5n Rpar=100
+Rc3 c3 c4 15m
+Cc2 c4 gl0 0.09u
+Lret gl0 0 {LRET} Rpar=100
+* High-frequency loop cap C45 + C60 (2x 1uF 100V 0805 -> ~1.2uF at 25V) from dh to sp
+L45 dh n45 {L45} Rpar=100
+R45 n45 n45b 5m
+C4560 n45b sp 1.2u
+* Main bridge
+Ld vb dh {LD} Rpar=100
+Lhd dh dhi 0.3n Rpar=100
+M1 dhi ghi shi shi FET
+Lhs shi sw 0.3n Rpar=100
+Lsw sw dl {LSW} Rpar=100
+Lld dl dli 0.3n Rpar=100
+M2 dli gli sli sli FET
+Lls sli sp 0.3n Rpar=100
+Rsh sp sn 0.5m
+Lsh sn 0 {LSH} Rpar=100
+* RC snubbers (2.2 ohm 1206 + 2.2nF 100V 0603, Lsnub ~ 1.2nH)
+Lsn1 dh sn1a 1.2n Rpar=100
+Rsn1 sn1a sn1b 2.2
+Csn1 sn1b sw 2.0n
+Lsn2 sw sn2a 1.2n Rpar=100
+Rsn2 sn2a sn2b 2.2
+Csn2 sn2b sp 2.0n
+* High-side gate
+Lgh gh0 gha {LGH} Rpar=100
+Rgh gha ghi 1.2
+Bgh sw gh0 I=limit(4*(V(ch)*10.5-V(gh0,sw)), -(IK+V(cl)*2), IS)
+* Low-side gate with actual U2 -> D7/8/9 -> Q_LS split and RB160M-30 to PGND/GND
+Lpg pg 0 {LPG} Rpar=100
+Bgl pg gl00 I=limit(4*(V(cl)*10.5-V(gl00,pg)), -(IK+V(ch)*2), IS)
+Lgl1 gl00 gld {LGL1} Rpar=100
+Lcl pg dcla {LCL} Rpar=50
+Dcl dcla gld RB160M30
+Lgl2 gld gla {LGL2} Rpar=100
+Rgl gla gli 1.2
+Vch ch 0 PULSE(0 1 3u 5n 5n 4u 100u)
+Vcl cl 0 PULSE(1 0 1.5u 5n 5n 7.5u 100u)
+Iload 0 sw {IL}
+Cp sw 0 100p
+.model FET VDMOS(Rg=0 Vto={VTO} Kp={KP} Rd={1.4m*RDS_F} Rs={0.4m*RDS_F} Rb=1.5m Cgdmax=0.35n Cgdmin=0.028n A=0.6 Cgs=3.55n Cjo=4.5n M=0.42 VJ=0.8 Is=1p TT=15n BV=66 Ibv=1m Rds=10Meg)
+.model RB160M30 D(Is=8u Rs=0.065 N=1.08 Cjo=65p M=0.4 Vj=0.5 Bv=35)
+.options reltol=1e-3 abstol=1e-6 vntol=1e-4 cshunt=1e-15
+.tran 0 12u 0 0.5n
+.meas TRAN vdsl_pk MAX V(dli,sli) FROM 1u TO 12u
+.meas TRAN vdsh_pk MAX V(dhi,shi) FROM 1u TO 12u
+.meas TRAN sw_min MIN V(sw) FROM 1u TO 12u
+.meas TRAN sw_max MAX V(sw) FROM 1u TO 12u
+.meas TRAN sp_min MIN V(sp) FROM 1u TO 12u
+.meas TRAN sp_max MAX V(sp) FROM 1u TO 12u
+.meas TRAN glpin_min MIN V(gl00,pg) FROM 1u TO 12u
+.meas TRAN glfet_bump MAX V(gli,sli) FROM 2.8u TO 6.5u
+.meas TRAN ghfet_bump MAX V(ghi,shi) FROM 8.8u TO 11.5u
+.meas TRAN idl_shoot MAX I(Lld) FROM 2.9u TO 4.5u
+.meas TRAN idh_pk MAX I(Lhd) FROM 2.9u TO 4.5u
+.meas TRAN vb_pk MAX V(vb) FROM 1u TO 12u
+.meas TRAN vb_min MIN V(vb) FROM 1u TO 12u
+.end

@@ -1,0 +1,27 @@
+* Short-circuit from High-Side FET (Q1) to GND (or via LS Q2) with 4us VDS_OCP deglitch
+.param VB=25.2 LSHRT=0.50u RSHRT=10m ISNK_OFF=20m RDS_F=1.0
+Vb bat 0 {VB}
+Rb bat b1 12m
+Lb b1 vb 0.8u Rpar=100
+Cbk vb 0 300u Rser=10m
+Ccer vb dh 8u Rser=3m
+Ld vb dh 1.2n Rpar=50
+M1 dh gh sw sw FET
+Lsn1 dh sn1a 1.2n Rpar=100
+Rsn1 sn1a sn1b 2.2
+Csn1 sn1b sw 2.0n
+* Short path from motor pad (sw) to GND
+Lsc sw sc1 {LSHRT} Rpar=200
+Rsc sc1 0 {RSHRT}
+* Gate drive: ON at t=1u, VDS exceeds 0.26V almost immediately -> turns OFF at t = 1u + 4.2u = 5.2u with soft sink ISNK_OFF
+Bgh sw gh I=if(time < 5.2u, limit(4*(10.5-V(gh,sw)), -120m, 60m), limit(-4*V(gh,sw), -ISNK_OFF, 0))
+* Avalanche clamp at BV=64V (NTMFS5C628NL rated 60V min, typ ~65V)
+Bav dh sw I=if(V(dh,sw)>64, (V(dh,sw)-64)/0.02, 0)
+.model FET VDMOS(Rg=1.2 Vto=1.4 Kp=121 Rd={1.4m*RDS_F} Rs={0.4m*RDS_F} Rb=1.5m Cgdmax=0.35n Cgdmin=0.028n A=0.6 Cgs=3.55n Cjo=4.5n M=0.42 VJ=0.8 Is=2p TT=15n BV=65 Ibv=10m)
+.options reltol=1e-3 abstol=1e-6 vntol=1e-4
+.tran 0 15u 0 2n
+.meas TRAN isc_pk MAX I(Lsc)
+.meas TRAN vds_pk MAX V(dh,sw)
+.meas TRAN ef_mj INTEG (V(dh,sw)*(I(Lsc))*1000) FROM 1u TO 15u
+.meas TRAN eav_mj INTEG (V(dh,sw)*I(Bav)*1000) FROM 5u TO 15u
+.end

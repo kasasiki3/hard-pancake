@@ -1,0 +1,24 @@
+モデル: Gemini 4 Carbon (High)
+
+査読r1130（パワー段・電源・保護・熱）の検証を開始します。まず仕様・決定事項（[readme.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/readme.md)）と過去の査読履歴・修正報告、およびプロジェクト構成を確認します。
+仕様・過去査読履歴（r1128まで）およびDRC/ERCレポートを確認しました。続いて、今回の版（r1130）のネットリスト（[netlist.txt](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1130/netlist.txt)）、部品配置（[pos.csv](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1130/pos.csv)）、製造データ・スクリプト類を読み込み、作業用ディレクトリ `review/r1130/work_carbon/` と成果物ファイル [findings_carbon.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1130/findings_carbon.md) を準備します。
+回路図・ネットリスト・各層画像を確認しました。続いて既存の熱・電流検出解析スクリプト（[thermal_50A.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/sim/thermal_50A.py)、[foc_sense.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/sim/foc_sense.py)）およびMOSFET・シャント抵抗のデータシートを読み込みます。
+MOSFET（NTMFS5C628NL）とシャント抵抗（RLM25FEGMR50M）のデータシートおよび既存の熱・電流検出スクリプトを確認しました。既存の `check_fix.py` や `foc_sense.py` は逆接保護Q7追加前の `J1.2=GND` 前提になっており、`thermal_50A.py` にもQ7やVBUS銅箔・スナバの発熱が含まれていないことを確認しました。
+
+続いて、残りの電源系データシート（電解コンデンサ、DRV8323R、L78M05等）と基準コミットからの変更差分を確認し、網羅的な検証スクリプトを作成します。
+電源系データシートと変更差分の確認を完了しました。次は基板原本（[pancake.kicad_pcb](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/kicad/pancake.kicad_pcb)）を `pcbnew` で直接解析するスクリプトを `review/r1130/work_carbon/` に作成し、Q7（BATT-島）を含む全パワー配線の直流抵抗・ビア電流分布・クリアランス・製造規則を数値化します。
+PCB幾何検査（`inspect_pcb.py`）が完了し、逆接保護Q7のドレインパッド（Q7.5）と周辺ビア4本のドリル端距離が0.006〜0.017mm（ビアランドがパッドに重なりソルダーマスク開口が直結する状態）になっていること等を検出しました。
+
+続いて、作成した直流抵抗・ビア電流・電位差解析スクリプト（`dc_grid_r1130.py`）を実行し、あわせて [gen_pcb.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/tools/gen_pcb.py) でQ7周辺の設計意図を確認します。
+直流抵抗・電位差解析（`dc_grid_r1130.py`）が完了しました。続いて、Q7.5を含む全SMDパッドのマスク・ペースト開口とビアドリルの干渉検査、CPL回転・座標照合、およびシャント抵抗の2層有限差分ケルビン誤差解析（`check_pads_cpl_shunt.py`）を実行します。
+パッド・マスク干渉検査とCPL照合（`check_pads_cpl_shunt.py`）が完了しました。基板全体の全564ビア中、新設されたQ7のドレインパッド（Q7.5）近傍の4本のみソルダーマスク開口・ステンシル開口端からビアドリル端まで0.009〜0.021mm（ビアランド重なり0.019〜0.044mm²）となっていること、またVBUS細首によりC相高側Q5とVDRAIN（NT7）間に0.978mV/A（50A・高温時に約+64mV）の電位差が生じることを確認しました。
+
+これらの中間結果を [findings_carbon.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1130/findings_carbon.md) に追記した上で、LTspice過渡シミュレーション（スイッチング・GLクランプ下の高温Vthシュートスルー検証・短絡・逆接・突入・回生）に進みます。
+LTspice過渡シミュレーション第1弾（ハーフブリッジ実配線GLクランプ・高温Vth検証、逆接続ホットプラグ・高温リーク検証、相–GND短絡アバランシェ検証）が完了しました。続いて正接続ホットプラグのネットリスト設定を調整し、SPx負スパイク継続時間（ns）・スナバ比較・降圧5V・回生遮断を含む第2弾のLTspice検証を実行します。
+LTspice過渡シミュレーション第2弾が完了し、XT60正接続ホットプラグ時の突入電流（ピーク約202〜489A）と低ESRハイブリッド電解とのLC共振によるVBUS跳ね上がり（最大37〜40V、TVSクランプ動作）、およびスナバ変更（2.2Ω+2.2nF）後のSPx負スパイク振幅と継続時間（ns）を定量化しました。
+
+続いてステップ5として、実基板ラスタ上でRLM25シャント本体を連成させた3相ケルビン検出誤差解析、電源系（5V降圧クローズドループ・LDO）・保護回路（ADC/COMP/DAC）の誤差積み上げ、およびSTM32G4データシートでのCOMP3/DAC1共用仕様の裏取りを行います。
+LTspice（5V降圧実配線・スナバ抵抗損失・入力電解リップル分担）および全基板3D有限差分の過渡・定常熱解析（Q1〜Q7・全パワー銅箔連成）をバックグラウンドで実行中です。完了通知を受け取り次第、数値を確認して [findings_carbon.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1130/findings_carbon.md) にまとめます。
+LTspiceの修正版（クローズドループ5V降圧・スナバ抵抗積分・入力コンデンサリップル分担）を実行中です。完了後、続けて3D熱解析を実行します。
+4層0.4mm格子の全基板3D過渡・定常熱解析（168,408ノード、全8シナリオ一括）が順調に進行中です。完了通知を受け取り次第、最終整理に入ります。
+=== CODEX DONE (exit 3) model=gemini-4-carbon-high out=review/r1130/log_carbon.log ===

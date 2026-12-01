@@ -1,0 +1,19 @@
+R1 70.00,50.80 F.Cu
+R2 68.40,12.20 F.Cu
+C6 68.40,14.30 F.Cu
+R4 67.00,12.20 F.Cu
+R5 63.50,10.40 F.Cu
+R6 62.30,10.40 F.Cu
+C7 67.00,14.30 F.Cu
+C8 63.50,12.60 F.Cu
+C9 62.30,12.60 F.Cu
+U3 61.05,19.05 F.Cu
+U2 44.05,24.05 F.Cu
+/制御 (MCU・CAN・エンコーダ)/VBUS_SENSE                計44.5mm: F 38.6mm(最近 7.95mm、1mm以内 0.0mm)  B 5.9mm(最近 21.18mm、1mm以内 0.0mm)
+/パワー段/ISENSE_A                                計6.3mm: F 6.3mm(最近 18.35mm、1mm以内 0.0mm)
+/パワー段/ISENSE_B                                計3.3mm: F 3.3mm(最近 15.34mm、1mm以内 0.0mm)
+/パワー段/ISENSE_C                                計4.0mm: F 4.0mm(最近 14.12mm、1mm以内 0.0mm)
+/パワー段/NTC_SENSE                               計95.9mm: F 53.3mm(最近 0.35mm、1mm以内 1.2mm)  B 42.6mm(最近 0.50mm、1mm以内 9.9mm)
+/パワー段/NTC_A                                   計135.0mm: F 97.4mm(最近 0.36mm、1mm以内 29.6mm)  B 37.6mm(最近 0.50mm、1mm以内 9.6mm)
+/パワー段/NTC_B                                   計122.5mm: F 73.7mm(最近 0.35mm、1mm以内 4.0mm)  B 48.8mm(最近 0.35mm、1mm以内 9.9mm)
+Net-(U2-VDRAIN)                               計24.0mm: F 15.4mm(最近 0.28mm、1mm以内 0.6mm)  B 8.6mm(最近 1.08mm、1mm以内 0.0mm)

@@ -1,0 +1,14 @@
+* CAN Bus Power Hot-Plug Transient
+.param Lcab=1u Rcab=0.1 Cmlcc=0.5u
+Vbus N_src 0 PULSE(0 {Vsup} 1u 50n 50n 1m 2m)
+L1 N_src N_cab {Lcab}
+R1 N_cab N_in {Rcab}
+C43 N_in 0 {Cmlcc} Rser=0.02
+* L78M05 input equivalent (quiescent + load current ~50mA above 7V)
+B_u10 N_in 0 I=if(V(N_in)>7, 0.05, max(0, V(N_in)*0.001))
+.step param Vsup LIST 12 16 24
+.step param Lcab LIST 0.5u 1u 2u
+.tran 0 100u 0 20n
+.meas TRAN V_peak MAX V(N_in)
+.meas TRAN I_peak MAX I(L1)
+.end

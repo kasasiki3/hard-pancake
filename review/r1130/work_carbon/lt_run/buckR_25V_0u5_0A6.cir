@@ -1,0 +1,36 @@
+* Buck realistic switching tr/tf=5ns & PCB L (closed-loop)
+.param VIN0=25.2
+Vbus vbus 0 25.2
+* C13(4.7uF->2.5uF eff) at 10mm from C14: Lbus=4.5nH, Rbus=5m
+Lbus vbus n_c14 4.5n Rser=5m
+C13 vbus 0 2.5u Rser=8m Lser=1.2n
+* C14 (1210 2.2uF 100V CCTC) -> U2.47 (3.25mm over In1 GND plane => L=1.5nH + ESL=0.8nH)
+C14 n_c14 0 0.5u Rser=8m Lser=0.8n
+Lvin n_c14 vin_pin 1.5n Rser=3m
+* PWM closed-loop ramp + error amplifier + 5ns gate RC
+Vramp ramp 0 PULSE(0 1 0 1.32u 13n 1n 1.3333u)
+Bcmd cmd_raw 0 V=if(limit(0.05, 0.92, (5.02 - V(vout))*8.0 + 0.216) > V(ramp), 5, 0)
+Rg_rc cmd_raw g_drv 50
+Cg_rc g_drv 0 100p
+S1 vin_pin sw g_drv 0 SWMOD
+.model SWMOD SW(Ron=0.9 Roff=1Meg Vt=2.5 Vh=-1.2)
+Cpar sw 0 45p
+* Catch diode D3 SS16 (SMA, distance 3.25mm from C14 GND)
+Ld3 gnd_d3 d3_a 1.8n Rser=3m
+Vgnd3 0 gnd_d3 0
+D3 d3_a sw D_SS16
+.model D_SS16 D(Is=2u N=1.08 Rs=0.075 Cjo=110p Vj=0.45 M=0.48 TT=2n)
+* L1 22uH SWPA6045S + C18 22uF (eff 11uF at 5V)
+L1 sw vout 22u Rser=0.175 Cpar=8p
+C18 vout 0 11u Rser=6m Lser=1.0n
+Iload vout 0 0.6
+.ic V(vout)=5.02 I(L1)=0.6
+.tran 0 120u 95u 0.5n
+.meas TRAN vin_max MAX V(vin_pin)
+.meas TRAN vin_min MIN V(vin_pin)
+.meas TRAN sw_min MIN V(sw)
+.meas TRAN il1_max MAX I(L1)
+.meas TRAN vout_pp PP V(vout)
+.meas TRAN p_sw AVG V(vin_pin,sw)*I(S1)
+.meas TRAN p_d3 AVG (-V(sw))*I(D3)
+.end

@@ -1,0 +1,25 @@
+* Inductive load dump when bridge goes Hi-Z at t=5us
+Vbat batp 0 25.2
+Sbat batp b1 c_bat 0 SWBAT
+Vcbat c_bat 0 1
+.model SWBAT SW(Ron=15m Roff=10Meg Vt=0.5)
+Lwire b1 vbus 1.0u Rser=10m Rpar=200
+Cbk vbus 0 300u Rser=10m Lser=3n IC=25.2
+Ccer vbus 0 12u Rser=2m Lser=1n IC=25.2
+* SMBJ30A: Vbr=33.3V..36.9V, Vc=48.4V @ Ipp=12.4A => Rdyn = (48.4 - 35.1)/12.4 = 1.07 ohm
+Btvs vbus 0 I=if(V(vbus)>33.5, (V(vbus)-33.5)/1.07, 0)
+* Motor: current flows from n_mot -> sh; for 0..5us, S_hold clamps sh to 0V; at t=5us S_hold opens -> sh rises to vbus+1.6V!
+Vm_bemf n_mot 0 0.0
+Lmot n_mot sh 40u Rser=0.16 IC=50.0
+S_hold sh 0 c_hold 0 SWHOLD
+Vchold c_hold 0 PULSE(1 0 5u 50n 50n 5m 10m)
+.model SWHOLD SW(Ron=2m Roff=10Meg Vt=0.5)
+Dfw sh vbus D_2BODY
+.model D_2BODY D(Is=2p N=2.1 Rs=4m)
+.tran 0 1.5m 0 0.5u uic
+.meas TRAN vbus_pk MAX V(vbus) FROM 4u TO 1.5m
+.meas TRAN itvs_pk MAX I(Btvs) FROM 4u TO 1.5m
+.meas TRAN ptvs_pk MAX (V(vbus)*I(Btvs)) FROM 4u TO 1.5m
+.meas TRAN etvs_mj INTEG (V(vbus)*I(Btvs)*1000) FROM 4u TO 1.5m
+.meas TRAN t_tvs_us INTEG (if(I(Btvs)>0.05, 1e6, 0)) FROM 4u TO 1.5m
+.end

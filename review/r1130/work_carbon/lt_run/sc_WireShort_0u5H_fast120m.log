@@ -1,0 +1,35 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\sc_WireShort_0u5H_fast120m.cir
+Start Time: Mon Nov 30 10:32:14 2026
+Options:reltol=1e-3 abstol=1e-6 vntol=1e-4
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+abstol = 1e-06
+volttol = 0.0001
+ERROR: Node gh is floating and connected to current source Bgh
+
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Starting source stepping with srcstepmethod=1
+Source stepping failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Starting Gmin stepping level 2
+Gmin stepping level 2 failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=1, level 2
+Starting source stepping with srcstepmethod=0, level 2
+Source stepping level 2 failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Pseudo Transient succeeded in finding the operating point at 250.498 ms
+Total elapsed time: 0.388 seconds.
+Total iterations: 73267
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\sc_WireShort_0u5H_fast120m.cir
+
+isc_pk: MAX(I(Lsc))=906.557739258 FROM 0 TO 1.50000002172e-05
+vds_pk: MAX(V(dh,sw))=66.4421663284 FROM 0 TO 1.50000002172e-05
+ef_mj: INTEG(V(dh,sw)*(I(Lsc))*1000)=263.230179998 FROM 1e-06 TO 1.5e-05
+eav_mj: INTEG(V(dh,sw)*I(Bav)*1000)=52.8182110216 FROM 5e-06 TO 1.5e-05

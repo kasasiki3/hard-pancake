@@ -1,0 +1,23 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\rev_Rev_125C_max.cir
+Start Time: Mon Nov 30 10:32:11 2026
+Options:reltol=1e-4 abstol=1e-8 vntol=1e-6
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+abstol = 1e-08
+reltol = 0.0001
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.116 seconds.
+Total iterations: 31718
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\rev_Rev_125C_max.cir
+
+vgs7_pk: MAX(V(g7))=0.455952882767 FROM 5e-07 TO 0.0001
+iq7_pk: MAX(-I(Lwire))=0.948250770569 FROM 5e-07 TO 0.0001
+vbus_min_tr: MIN(V(vbus))=-0.257280677557 FROM 5e-07 TO 0.0005
+vbus_ss: V(vbus)=-0.252776354551 at 0.014
+idrv_sub_ua: MAX(I(Ddrv)*1e6)=0.0110353766091 FROM 0.001 TO 0.015

@@ -1,0 +1,22 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\deep_dmp_5010_50A_battON.cir
+Start Time: Tue Dec  1 00:55:30 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Cbk: Increased Cpar to 3e-10
+Ccer: Increased Cpar to 1.2e-11
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.113 seconds.
+Total iterations: 39950
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\deep_dmp_5010_50A_battON.cir
+
+vbus_pk: MAX(V(vbus))=66.5365524292 FROM 0 TO 0.0015
+itvs_pk: MAX(I(Btvs))=28.7274398804 FROM 0 TO 0.0015
+ptvs_pk: MAX(V(vbus)*I(Btvs))=1911.42480976 FROM 0 TO 0.0015
+etvs_mj: INTEG(V(vbus)*I(Btvs)*1000)=0.00166141746852 FROM 0 TO 0.0015
+t_tvs_us: INTEG(if(I(Btvs)>0.05, 1e6, 0))=0.00381874400369 FROM 0 TO 0.0015

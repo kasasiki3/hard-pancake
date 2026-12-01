@@ -1,0 +1,20 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\deep_cp_25V_40k_typ.cir
+Start Time: Tue Dec  1 00:55:36 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+C15: Increased Cpar to 4.5e-13
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.178 seconds.
+Total iterations: 103057
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\deep_cp_25V_40k_typ.cir
+
+vvcp_min: MIN(V(vcp,vm))=10.4317741394 FROM 0.00035 TO 0.0005
+vvcp_avg: AVG(V(vcp,vm))=10.6427019308 FROM 0.00035 TO 0.0005
+vvcp_pp: PP(V(vcp,vm))=0.372470855713 FROM 0.00035 TO 0.0005
+ivcp_avg: AVG(I(Iga)+I(Igb)+I(Igc))=0.00714485870125 FROM 0.00035 TO 0.0005

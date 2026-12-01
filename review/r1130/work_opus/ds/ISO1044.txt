@@ -1,0 +1,2028 @@
+www.ti.com                                                                                                                                     ISO1044
+                                                                                                     SLLSFB0A ­ MARCH 2020 ­ REVISEDIJSUOLY12004240
+
+                                                                                                                              SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+            ISO1044 Isolated CAN FD Transceiver in Small Package
+
+1 Features                                          3 Description
+
+· Meets the ISO 11898-2:2016 physical layer         The ISO1044B device is a galvanically-isolated
+    standard                                        controller area network (CAN) transceiver that meets
+                                                    the specifications of the ISO11898-2 (2016) standard.
+· Supports classic CAN up to 1 Mbps and FD          The ISO1044B device offers ±58-V DC bus fault
+    (flexible data rate) up to 5 Mbps               protection and ±12-V common-mode voltage range.
+                                                    The device supports up to 5-Mbps data rate in CAN
+· Protection features                               FD mode allowing much faster transfer of payload
+    ­ DC Bus Fault Protection Voltage: ±58 V        compared to classic CAN. This device uses a silicon
+    ­ IEC ESD tolerance on bus pins: ±8 kV          dioxide (SiO2) insulation barrier with a withstand
+    ­ HBM ESD tolerance on bus pins: ±10 kV         voltage of 3000 VRMS and a working voltage of 450
+    ­ Driver dominant time out (TXD DTO)            VRMS. Electromagnetic compatibility has been
+    ­ Undervoltage protection on VCC1 and VCC2      significantly enhanced to enable system-level ESD,
+                                                    EFT, surge, and emissions compliance. Used in
+· Common-mode voltage range: ±12 V                  conjunction with isolated power supplies, the device
+· Ideal passive, high impedance bus terminals when  protects against high voltage, and prevents noise
+                                                    currents from the bus from entering the local ground.
+    unpowered                                       The ISO1044B device supports a wide ambient
+· High CMTI: 85 kV/µs minimum                       temperature range of ­40°C to +125°C. The device is
+· VCC1 voltage range: 1.71 V to 5.5 V               available in the small SOIC-8 (D) package which
+                                                    significantly reduces the solution size compared to a
+    ­ Supports 1.8-V, 2.5-V, 3.3-V and 5.0-V logic  traditional approach using optocouplers to isolate the
+        interface to the CAN controller             CAN transceiver.
+
+· VCC2 voltage range: 4.5 V to 5.5 V                                                                                     Device Information
+· Robust electromagnetic compatibility (EMC)
+                                                    PART NUMBER(1)                                                       PACKAGE                   BODY SIZE (NOM)
+    ­ System-Level ESD, EFT, and surge Immunity                                                                                                4.90 mm × 3.91 mm
+    ­ Low Emissions                                 ISO1044B                                                             SOIC (8)
+· Ambient temperature range: ­40°C to +125°C
+· 8-SOIC package                                    (1) For all available packages, see the orderable addendum at
+· Safety-related certifications:                            the end of the data sheet.
+    ­ All certifications planned
+    ­ VDE reinforced insulation per DIN VDE V       VCC1                                                                 1                             8  VCC2
+                                                                                                                            VCC1               VCC2
+        0884-11:2017-01                                    VDD
+    ­ UL 1577 component recognition program                     TXD                                                      2                      CANH 6    CAN B us
+    ­ IEC 60950-1, IEC 62368-1, IEC 61010-1 and                                                                             TXD   ISO104 4 CANL 5
+                                                          MCU
+        GB 4943.1-2011 certifications                          RXD                                                       3
+                                                                                                                            RXD
+2 Applications                                          DGND
+                                                                                                                         4         GND2 7
+· AC and servo drives                                    Digital                                                            GND1
+· Solar inverters                                       Gro und
+· PLC and DCS communication modules                                                                                          Gal van ic          ISO
+· Elevators and escalators                                                                                               Isol atio n B arrier  Gro und
+· Industrial power supplies
+· Battery charging and management                                                                                        Copyright © 201 7, Texas Instrumen ts Incorpor ate d
+
+                                                                                                                         Application Diagram
+
+An IMPORTANT NOTICE at the end of this data sheet addresses availability, warranty, changes, use in safety-critical applications,                                              1
+Copyrighint t©el2le0c2t0uTael xparsoIpnesrtrtuymmeanttsteIrnscoarnpdoraottehder important disclaimers. PRODUCTION DATA.            Submit Document Feedback
+
+            Product Folder Links: ISO1044
+ISO1044                                                                                         www.ti.com
+
+SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+                                           Table of Contents
+
+1 Features............................................................................1     8.1 Overview................................................................... 18
+2 Applications..................................................................... 1       8.2 Functional Block Diagram......................................... 18
+3 Description.......................................................................1       8.3 Feature Description...................................................18
+4 Revision History.............................................................. 2          8.4 Device Functional Modes..........................................22
+5 Pin Configuration and Functions...................................3                    9 Application and Implementation.................................. 23
+                                                                                            9.1 Application Information............................................. 23
+   Pin Functions--8 Pins.......................................................3            9.2 Typical Application.................................................... 23
+6 Specifications.................................................................. 4     10 Power Supply Recommendations..............................25
+                                                                                         11 Layout........................................................................... 26
+   6.1 Absolute Maximum Ratings........................................ 4                   11.1 Layout Guidelines................................................... 26
+   6.2 ESD Ratings............................................................... 4         11.2 Layout Example...................................................... 26
+   6.3 Recommended Operating Conditions.........................4                        12 Device and Documentation Support..........................28
+   6.4 Thermal Information....................................................5             12.1 Documentation Support.......................................... 28
+   6.5 Power Ratings.............................................................5          12.2 Receiving Notification of Documentation Updates..28
+   6.6 Insulation Specifications............................................. 6             12.3 Support Resources................................................. 28
+   6.7 Safety-Related Certifications...................................... 7                12.4 Trademarks............................................................. 28
+   6.8 Safety Limiting Values.................................................7             12.5 Electrostatic Discharge Caution..............................28
+   6.9 Electrical Characteristics - DC Specification...............8                        12.6 Glossary..................................................................28
+   6.10 Switching Characteristics........................................ 11             13 Mechanical, Packaging, and Orderable
+   6.11 Insulation Characteristics Curves............................12                     Information.................................................................... 28
+   6.12 Typical Characteristics............................................ 12
+7 Parametric Measurement Information......................... 15
+8 Detailed Description......................................................18
+
+4 Revision History
+
+NOTE: Page numbers for previous revisions may differ from page numbers in the current version.
+
+2  Submit Document Feedback                                                              Copyright © 2020 Texas Instruments Incorporated
+
+                                           Product Folder Links: ISO1044
+www.ti.com                                                                                                                  ISO1044
+
+5 Pin Configuration and Functions                                                  SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+                       VCC1                      1             8                   VCC2
+
+                       TXD                       2  ISOLATION  7                   GND2
+
+                       RXD                       3             6                   CANH
+
+                       GND1                      4             5                   CANL
+
+                                      Not to scale
+
+                       Figure 5-1. D Package 8-Pin SOIC Top View
+
+Pin Functions--8 Pins
+
+  PIN  NAME   I/O                                              DESCRIPTION
+1       VCC1
+2       TXD   -- Digital-side supply voltage, Side 1
+3       RXD
+4      GND1   I CAN transmit data input (LOW for dominant and HIGH for recessive bus states)
+5      CANL
+6      CANH   O CAN receive data output (LOW for dominant and HIGH for recessive bus states)
+7      GND2
+8       VCC2  -- Digital-side ground connection, Side 1
+
+              I/O Low-level CAN bus line
+
+              I/O High-level CAN bus line
+
+              -- Transceiver-side ground connection, Side 2
+
+              -- Transceiver-side supply voltage, Side 2
+
+Copyright © 2020 Texas Instruments Incorporated                                          Submit Document Feedback                    3
+
+                                                    Product Folder Links: ISO1044
+ISO1044                                                                                                                      www.ti.com
+
+SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+6 Specifications
+
+6.1 Absolute Maximum Ratings
+Over operating free-air temperature range (unless otherwise noted)(1) (2)
+
+                                                                                 MIN                      MAX          UNIT
+                                                                                                                         V
+   VCC1        Supply voltage, side 1                                            -0.5                           6        V
+   VCC2        Supply voltage, side 2
+               Logic input and output voltage range (TXD and                     -0.5                           6        V
+   VIO         RXD)
+               Output current on RXD pin                                         -0.5                     VCC1+0.5(3)   mA
+   IO          Voltage on bus pins (CANH, CANL)                                                                          V
+   VBUS        Differential voltage on bus pins (CANH-CANL)                      -15                      15             V
+   VBUS_DIFF   Junction temperature                                                                                     
+   TJ          Storage temperature                                               -58                      58            
+   TSTG
+                                                                                 -45                      45
+
+                                                                                 -40                      150
+
+                                                                                 -65                      150
+
+(1) Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress ratings
+        only, which do not imply functional operation of the device at these or any other conditions beyond those indicated under
+        Recommended Operating Conditions. Exposure to absolute-maximum-rated conditions for extended periods may affect device
+        reliability.
+
+(2) All voltage values except differential I/O bus voltages are with respect to the local ground terminal (GND1 or GND2) and are peak
+        voltage values.
+
+(3) Maximum voltage must not exceed 6 V
+
+6.2 ESD Ratings
+
+               Electrostatic discharge            All pins(1)                                             VALUE              UNIT
+               Human body model (HBM), per ANSI/  CANH and CANL to GND2(1)                                ±4000                V
+               ESDA/JEDEC JS-001                                                                          ±10000
+   V(ESD)                                                                                                                      V
+   V(IEC_ESD)  Electrostatic discharge            All pins(2)                                              ±750
+               Charged device model (CDM), per                                                                                 V
+               JEDEC specification JESD22-C101                                                            ±8000                V
+                                                                                                          ±12000
+                                                                         Powered, CANH, CANL to bus side
+               IEC 61000-4-2 System Level Electrostatic ground (GND2)
+               discharge (tested directly on device pins
+               with no external components on PCB) (3) Unpowered, CANH, CANL to bus side
+
+                                                                         ground (GND2)
+
+(1) JEDEC document JEP155 states that 500-V HBM allows safe manufacturing with a standard ESD control process.
+(2) JEDEC document JEP157 states that 250-V CDM allows safe manufacturing with a standard ESD control process.
+(3) External components on bus pins may lead to different results
+
+6.3 Recommended Operating Conditions
+
+                                                                                                          MIN          MAX   UNIT
+                                                                                                                               V
+   VCC1        Supply Voltage, Side 1, 1.8 V operation                                                    1.71         1.89    V
+   VCC2        Supply Voltage, Side 1, 2.5 V, 3.3 V and 5.5 V operation                                                        V
+   IOH(RXD)    Supply Voltage, Side 2                                                                     2.25         5.5    mA
+               High-Level Output current, VCC1 = 5 V                                                                          mA
+   IOL(RXD)    High-Level Output current, VCC1 = 3.3 V                                                    4.5          5.5    mA
+   TA          High-Level Output current, VCC1 = 2.5 V, 1.8 V                                                                 mA
+               Low-level output current, VCC1 = 5 V                                                       -4                  mA
+               Low-level output current, VCC1 = 3.3 V                                                                         mA
+               Low-level output current, VCC1 = 2.5 V, 1.8 V                                              -2                  °C
+               Operating ambient temperature
+                                                                                                          -1
+
+                                                                                                                       4
+
+                                                                                                                       2
+
+                                                                                                                       1
+
+                                                                                                          -40          125
+
+4  Submit Document Feedback                                                                               Copyright © 2020 Texas Instruments Incorporated
+
+                                                  Product Folder Links: ISO1044
+www.ti.com                                                                                                                        ISO1044
+
+                                                                                         SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+6.4 Thermal Information
+
+            THERMAL METRIC(1)                                                            ISO1044B       UNIT
+                                                                                         D (SOIC)
+RJA         Junction-to-ambient thermal resistance                                         8 PINS       °C/W
+RJC(top)    Junction-to-case (top) thermal resistance                                                   °C/W
+RJB         Junction-to-board thermal resistance                                            119.5       °C/W
+JT          Junction-to-top characterization parameter                                       44.8       °C/W
+JB          Junction-to-board characterization parameter                                     56.1       °C/W
+RJC(bot)    Junction-to-case (bottom) thermal resistance                                     28.7       °C/W
+                                                                                             55.3
+
+                                                                                               -
+
+(1) For more information about traditional and new thermal metrics, see the Semiconductor and IC Package Thermal Metrics application
+        report.
+
+6.5 Power Ratings                                               TEST CONDITIONS          MIN       TYP  MAX UNIT
+
+                          PARAMETER               VCC1 = VCC2 = 5.5 V, TJ = 150°C, RL =
+                                                  60  , TXD with 5V, 5Mbps 50% duty
+PD        Maximum power dissipation (both sides)  square wave                                           146 mW
+
+PD1       Maximum power dissipation (side-1)      VCC1 = VCC2 = 5.5 V, TJ = 150°C, RL =                 15 mW
+                                                  60  , TXD with 5V, 5Mbps 50% duty
+PD2       Maximum power dissipation (side-2)      square wave                                           131 mW
+
+                                                  VCC1 = VCC2 = 5.5 V, TJ = 150°C, RL =
+                                                  60  , TXD with 5V, 5Mbps 50% duty
+                                                  square wave
+
+Copyright © 2020 Texas Instruments Incorporated                                          Submit Document Feedback                          5
+
+                                                  Product Folder Links: ISO1044
+ISO1044                                                                                                                      www.ti.com
+
+SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+6.6 Insulation Specifications
+
+                PARAMETER                                              TEST CONDITIONS                             SPECIFIC  UNIT
+                                                                                                                    ATIONS
+
+                                                                                                                       D-8
+
+   IEC 60664-1
+
+   CLR          External clearance(1)                      Side 1 to side 2 distance through air                   >4         mm
+                                                                                                                              mm
+   CPG          External Creepage(1)                       Side 1 to side 2 distance across package surface > 4               µm
+                                                                                                                               V
+   DTI          Distance through the insulation            Minimum internal gap (internal clearance)               >17
+                                                                                                                              VPK
+   CTI          Comparative tracking index                 IEC 60112; UL 746A                                      >600      VRMS
+                                                                                                                             VDC
+                Material Group                             According to IEC 60664-1                                I          VPK
+                                                                                                                              VPK
+                Overvoltage category                       Rated mains voltage  150 VRMS                           I-IV
+                                                                                                                              pC
+                                                           Rated mains voltage  300 VRMS                           I-III
+                                                                                                                              pF
+   DIN VDE V 0884-11:2017-01(2)                                                                                                
+
+   VIORM        Maximum repetitive peak isolation voltage  AC voltage (bipolar)                                    637
+
+   VIOWM        Maximum isolation working voltage          AC voltage (sine wave); time-dependent dielectric       450
+                                                           breakdown (TDDB) test;
+
+                                                           DC voltage                                              637
+
+   VIOTM        Maximum transient isolation voltage        VTEST = VIOTM , t = 60 s (qualification); VTEST =       4242
+   VIOSM        Maximum surge isolation voltage(3)         1.2 × VIOTM, t = 1 s (100% production)                  5000
+
+                                                           Test method per IEC 62368-1, 1.2/50 µs
+                                                           waveform, VTEST = 1.6 × VIOSM = 8 kVPK
+                                                           (qualification)
+
+                                                           Method a: After I/O safety test subgroup 2/3, Vini
+                                                           = VIOTM, tini = 60 s; Vpd(m) = 1.2 × VIORM , tm = 10  5
+                                                           s
+
+   qpd          Apparent charge(4)                         Method a: After environmental tests subgroup 1,         5
+                                                           Vini = VIOTM, tini = 60 s;
+   CIO          Barrier capacitance, input to output(5)    Vpd(m) = 1.6 × VIORM , tm = 10 s                        5
+
+   RIO          Insulation resistance, input to output(5)  Method b1: At routine test (100% production) and        ~1
+                                                           preconditioning (type test), Vini = VIOTM, tini = 1 s;  > 1012
+                                                           Vpd(m) = 1.875 × VIORM , tm = 1 s                       > 1011
+                                                                                                                   > 109
+                                                           VIO = 0.4 × sin (2 ft), f = 1 MHz                       2
+
+                                                           VIO = 500 V, TA = 25°C
+
+                                                           VIO = 500 V, 100°C  TA  150°C
+
+                                                           VIO = 500 V at TS = 150°C
+
+                Pollution degree                                                                                   40/125/
+                Climatic category                                                                                  21
+
+   UL 1577      Withstand isolation voltage                VTEST = VISO , t = 60 s (qualification); VTEST = 1.2    3000      VRMS
+   VISO                                                    × VISO , t = 1 s (100% production)
+
+(1) Creepage and clearance requirements should be applied according to the specific equipment isolation standards of an application.
+        Care should be taken to maintain the creepage and clearance distance of a board design to ensure that the mounting pads of the
+        isolator on the printed-circuit board do not reduce this distance. Creepage and clearance on a printed-circuit board become equal in
+        certain cases. Techniques such as inserting grooves, ribs, or both on a printed circuit board are used to help increase these
+        specifications.
+
+(2) ISO1044B is suitable for safe electrical insulation within the safety ratings. Compliance with the safety ratings shall be ensured by
+        means of suitable protective circuits.
+
+(3) Testing is carried out in air or oil to determine the intrinsic surge immunity of the isolation barrier.
+
+(4) Apparent charge is electrical discharge caused by a partial discharge (pd).
+
+(5) All pins on each side of the barrier tied together creating a two-pin device.
+
+6       Submit Document Feedback                                                          Copyright © 2020 Texas Instruments Incorporated
+
+                                                           Product Folder Links: ISO1044
+www.ti.com                                                                                                                              ISO1044
+
+                                                                                               SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+6.7 Safety-Related Certifications
+
+            VDE                                    CSA                                   UL                              CQC
+
+Plan to certify according to DIN V Plan to certify according to IEC  Plan to certify according to UL  Plan to certify according to
+                                                                     1577 Component Recognition       GB4943.1-2011
+VDE V 0884-11:2017- 01               60950-1, IEC 62368-1            Program
+
+Maximum transient isolation
+
+voltage,                             400 VRMS basic insulation       Single protection,               Basic Insulation, Altitude  5000
+4242 VPK;                            working voltage per CSA         3000 VRMS                        m, Tropical Climate, 400 VRMS
+Maximum repetitive peak              60950-1-07+A1+A2 and IEC                                         maximum working voltage
+
+isolation voltage,                   60950-1 2nd Ed., for pollution
+
+637 VPK;                             degree 2, material group I
+
+Maximum surge isolation voltage,
+
+5000 VPK
+
+Certificate planned                  Certificate planned             Certificate planned              Certificate planned
+
+6.8 Safety Limiting Values
+Safety limiting(1) intends to minimize potential damage to the isolation barrier upon failure of input or output
+circuitry.
+
+                          PARAMETER                                     TEST CONDITIONS               MIN  TYP  MAX UNIT
+SOIC-8 PACKAGE
+                                                          RJA = 119.5 °C/W, VI = 5.5 V, TJ =
+IS        Safety input, output, or supply current         150°C, TA = 25°C, see Figure 6-1                       190 mA
+                                                          RJA = 119.5 °C/W, VI = 3.6 V, TJ =                     290 mA
+PS        Safety input, output, or total power            150°C, TA = 25°C, see Figure 6-1                       380 mA
+                                                          RJA = 119.5 °C/W, VI = 2.75 V, TJ =                    553 mA
+                                                          150°C, TA = 25°C, see Figure 6-1                      1044 mW
+                                                          RJA = 119.5 °C/W, VI = 1.89 V, TJ =                    150 °C
+                                                          150°C, TA = 25°C, see Figure 6-1
+                                                          RJA = 119.5 °C/W, TJ = 150°C, TA =
+                                                          25°C, see Figure 6-2
+
+TS        Maximum safety temperature
+
+(1) The maximum safety temperature, TS, has the same value as the maximum junction temperature, TJ, specified for the device. The IS
+        and PS parameters represent the safety current and safety power respectively. The maximum limits of IS and PS should not be
+        exceeded. These limits vary with the ambient temperature, TA.
+        The junction-to-air thermal resistance, RJA, in the table is that of a device installed on a high-K test board for leaded surface-mount
+        packages. Use these equations to calculate the value for each parameter:
+        TJ = TA + RJA × P, where P is the power dissipated in the device.
+        TJ(max) = TS = TA + RJA × PS, where TJ(max) is the maximum allowed junction temperature.
+        PS = IS × VI, where VI is the maximum input voltage.
+
+Copyright © 2020 Texas Instruments Incorporated                                                       Submit Document Feedback                   7
+
+                                                          Product Folder Links: ISO1044
+ISO1044                                                                                                              www.ti.com
+
+SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+6.9 Electrical Characteristics - DC Specification
+Typical specifications are at VCC1 = 3.3 V, VCC2 = 5 V, Min/Max are over recommended operating conditions
+(unless otherwise noted)
+
+                 PARAMETER                                        TEST CONDITIONS                   MIN       TYP    MAX UNIT
+
+   SUPPLY CHARACTERISTICS
+
+                                                        VCC1 =1.71 V to 1.89 V, TXD = 0 V, bus                2.3    3.5 mA
+                                                        dominant
+
+                                                        VCC1 = 2.25 V to 5.5 V, TXD = 0 V, bus                2.4    3.5 mA
+                                                        dominant
+
+                                                        VCC1 = 1.71 V to 1.89 V, TXD = VCC1, bus              1.2    2.1 mA
+                                                        recessive
+   ICC1         Supply current Side 1                   VCC1 = 2.25 V to 5.5 V, TXD = VCC1, bus
+                                                        recessive
+                                                                                                              1.3    2.1 mA
+
+                                                        VCC1=4.5 to 5.5V, TXD= 1Mbps 50% duty                 1.8    2.7 mA
+                                                        square wave
+
+                                                        VCC1=4.5 to 5.5V, TXD= 5Mbps 50% duty                 1.8    2.7 mA
+                                                        square wave
+
+                                                        TXD = 0 V, bus dominant, RL = 60                      52     70 mA
+                                                        TXD = VCC1, bus recessive, RL = 60 
+                                                        VCC2=4.5 to 5.5V, TXD= 1Mbps 50% duty                 5.9    9 mA
+                                                        square wave, RL= 60 ohm
+   ICC2         Supply current Side 2                   VCC2=4.5 to 5.5V, TXD= 5Mbps 50% duty                 29.5   38 mA
+   UVVCC1+                                              square wave, RL= 60 ohm
+                Rising under voltage detection, Side                                                          29.5   39 mA
+                1
+                                                                                                                     1.7 V
+
+   UVVCC1-      Falling under voltage detection, Side                                               1.0                        V
+                1
+
+   VHYS(UVCC1)  Hysterisis voltage on VCC1                                                          80.0      125              mV
+                undervoltage lock-out
+
+   UVVCC2+      Rising under voltage detection, side 2                                                        4.2    4.45 V
+
+   UVVCC2-      Falling under voltage detection, side                                               3.8       4.0    4.25 V
+                2
+
+   VHYS(UVCC2)  Hysterisis voltage on                                                                         200              mV
+                VCC2 undervoltage lock-out
+
+   TXD TERMINAL
+
+   VIH          High level input voltage                                                            0.7×VCC1                   V
+
+   VIL          Low level input voltage                                                                              0.3×VCC1  V
+
+   IIH          High level input leakage current        TXD = VCC1                                                   1 µA
+
+   IIL          Low level input leakage current         TXD = 0V                                    -20                        µA
+
+   CI           Input capacitance                       VIN = 0.4 x sin(2 x  x 1E+6 x t) + 1.65 V,            2                pF
+                                                        VCC1 = 3.3 V
+
+   RXD TERMINAL
+
+                                                        See Figure 7-4, IO = -4 mA for 4.5 V        -0.4      -0.2             V
+                                                        VCC1  5.5 V
+
+                                                        See Figure 7-4, IO = -2 mA for 3.0 V        -0.2      -0.06            V
+                                                        VCC1  3.6 V
+   VOH - VCC1 High level output voltage
+                                                        See Figure 7-4, IO = -1 mA for 2.25 V 
+                                                        VCC1  2.75 V                                -0.1      -0.04            V
+
+                                                        See Figure 7-4, IO = -1 mA for 1.71 V       -0.1      -0.04            V
+                                                        VCC1  1.89 V
+
+8        Submit Document Feedback                                                                   Copyright © 2020 Texas Instruments Incorporated
+
+                                                        Product Folder Links: ISO1044
+www.ti.com                                                                                                                             ISO1044
+
+                                                                                              SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+             PARAMETER                               TEST CONDITIONS                             MIN    TYP    MAX UNIT
+                                                                                                          0.2     0.4 V
+VOL          Low level output voltage                See Figure 7-4, IO = 4 mA for 4.5 V        2.75              0.2 V
+                                                     VCC1  5.5 V                                  0.5   0.07      0.1 V
+                                                     See Figure 7-4, IO = 2 mA for 3.0 V          2.0  0.035      0.1 V
+                                                     VCC1  3.6 V                                  1.4
+                                                     See Figure 7-4, IO = 1 mA for 2.25 V         1.5   0.04      4.5 V
+                                                     VCC1  2.75 V                                 1.5           2.25 V
+                                                     See Figure 7-4, IO = 1 mA for 1.71 V               0.5 x
+                                                     VCC1  1.89 V                             -120.0    VCC2      3.0 V
+                                                                                               -50.0              3.3 V
+DRIVER ELECTRICAL CHARACTERISTICS                                                                        100      3.0 V
+                                                                                              -400.0              5.0 V
+             Bus output voltage(Dominant), CANH      See Figure 7-1 and Figure 7-2 , TXD = 0  -115.0            12.0 mV
+                                                     V, 50   RL  65 , and CL = open                             50.0 mV
+VO(DOM)                                                                                          -5.0          400.0 mV
+VO(REC)      Bus output voltage(Dominant), CANL      See Figure 7-1 and Figure 7-2 ,TXD = 0    500.0
+VOD(DOM)                                             V, 50   RL  65 , and CL = open                                         mA
+                                                                                                  0.9          115.0 mA
+VOD(REC)     Bus output voltage(recessive), CANH See Figure 7-1 and Figure 7-2 ,TXD =              -4
+VSYM_DC                                                                                                           5.0 mA
+IOS(SS_DOM)  and CANL                                VCC1 and RL = open                           -12
+                                                                                                               900.0 mV
+             Differential output voltage(dominant)   See Figure 7-1 and Figure 7-2 ,TXD = 0        40                       mV
+                                                     V, 45   RL  70 , and CL = open                20
+                                                                                                   -1               9V
+             Differential output voltage(dominant)   See Figure 7-1 and Figure 7-2 ,TXD = 0                       0.5 V
+                                                     V, 50   RL  65 , and CL = open                                12 V
+
+             Differential output voltage(dominant)   See Figure 7-1 and Figure 7-2 ,TXD = 0                         5 µA
+                                                     V, RL = 2240 , and CL = open                                  20 pF
+                                                                                                                   10 pF
+             Differential output voltage(recessive)  See Figure 7-1 and Figure 7-2 ,TXD =                          90 k
+                                                     VCC1, RL = 60 , and CL = open                                 45 k
+
+             Differential output voltage(recessive)  See Figure 7-1 and Figure 7-2 ,TXD =                           1%
+                                                     VCC1, RL = open, and CL = open
+
+             Output symmetry (VCC2 - VO(CANH) - See Figure 7-1 and Figure 7-2 ,RL = 60
+             VO(CANL))                                and CL = open
+
+             Short circuit current steady state      See Figure 7-8 , -15 V < CANH < 40 V,
+             output current, dominant                CANL = open, and TXD = 0V
+
+                                                     See Figure 7-8 , -15 V < CANL < 40 V,
+                                                     CANH = open, and TXD = 0V
+
+IOS(SS_REC)  Short circuit current steady state      See Figure 7-8 , -27 V < VBUS < 32 V,
+             output current, recessive               VBUS = CANH = CANL, and TXD = VCC1
+
+RECEIVER ELECTRICAL CHARACTERISTICS
+
+VIT          Differential input threshold voltage    See Figure 7-4 and Table 7-1 , -12 V 
+VHYS                                                 VCM  12 V
+VDIFF(DOM)   Hysteresis voltage for differential
+VDIFF(REC)   input threshold                         See Figure 7-4 and Table 7-1 , -12 V 
+VCM          Dominant state differential input       VCM  12 V
+IOFF(LKG)    voltage range
+             Recessive state differential input      See Figure 7-4 and Table 7-1 , -12 V 
+             voltage range                           VCM  12 V
+             Input common mode range
+                                                     See Figure 7-4 and Table 7-1 , -12 V 
+             power-off bus input leakage current     VCM  12 V
+
+                                                     See Figure 7-4 and Table 7-1
+
+                                                     CANH = CANL = 5V, VCC to GND via 0
+                                                     and 47k resistor
+
+CI           Input capacitance to ground (CANH       TXD = VCC1
+             or CANL)
+
+CID          Differential input capacitance          TXD = VCC1
+RID          Differential input resistance           TXD = VCC1 ; -12 V  VCM  +12 V ; RID
+RIN                                                  = RCAN_H + RCAN_L
+RIN(M)       Input resistance (CANH or CANL)         TXD = VCC1 ; -12 V  VCM  +12 V ;
+             Input resistance matching: (1 -         RCAN_H or RCAN_L =  V /  I
+             RIN(CANH)/RIN(CANL)) x 100%
+                                                     VCANH = VCANL = 5 V
+
+Copyright © 2020 Texas Instruments Incorporated                                               Submit Document Feedback                          9
+
+                                                     Product Folder Links: ISO1044
+ISO1044                                                                             www.ti.com
+
+SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+           PARAMETER                       TEST CONDITIONS                MIN  TYP  MAX UNIT
+
+THERMAL SHUTDOWN
+
+TTSD       Thermal shutdown temperature                                        190  
+TTSD_HYST  Thermal shutdown hysteresis
+                                                                               8    
+
+10 Submit Document Feedback                                               Copyright © 2020 Texas Instruments Incorporated
+
+                                           Product Folder Links: ISO1044
+www.ti.com                                                                                                                                 ISO1044
+
+                                                                                                  SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+6.10 Switching Characteristics
+Typical specifications are at VCC1 = 3.3 V, VCC2 = 5 V, Min/Max are over recommended operating conditions
+(unless otherwise noted)
+
+               PARAMETER                              TEST CONDITIONS                               MIN   TYP   MAX UNIT
+
+DEVICE SWITCHING CHARACTERISTICS                                                                      85
+                                                                                                     0.9
+                                                      See Figure 7-6 , RL = 60 , CL = 100 pF,        1.2  150   203 ns
+                                                      CL(RXD) = 15 pF; input rise/fall time (10%
+tPROP(LOOP1)   Total loop delay, driver input TXD to  to 90%) on TXD =1 ns; 1.71 V                435.0
+               receiver RXD, recessive to dominant    VCC1  1.89 V                                155.0
+
+                                                      See Figure 7-6 , RL = 60 , CL = 100 pF,             150   199 ns
+                                                      CL(RXD) = 15 pF; input rise/fall time (10%
+                                                      to 90%) on TXD =1 ns; 2.25 V  VCC1 
+                                                      5.5 V
+
+                                                      See Figure 7-6 , RL = 60 , CL = 100 pF,             175   219 ns
+                                                      CL(RXD) = 15 pF; input rise/fall time (10%
+tPROP(LOOP2)   Total loop delay, driver input TXD to  to 90%) on TXD =1 ns; 1.71 V  VCC1 
+               receiver RXD, dominant to recessive    1.89 V
+                                                      See Figure 7-6 , RL = 60 , CL = 100 pF,
+                                                      CL(RXD) = 15 pF; input rise/fall time (10%          175   212 ns
+                                                      to 90%) on TXD =1 ns; 2.25 V  VCC1 
+                                                      5.5 V
+
+tUV_RE_ENABLE  Re-enable time after Undervoltage      Time for device to return to normal                       300.0 µs
+               event                                  operation from VCC1 or VCC2 under                                    kV/µs
+                                                      voltage event
+
+CMTI           Common mode transient immunity         TXD=VCC1 or GND1, VCM =
+                                                      1200VPK , See Figure 7-9
+
+DRIVER SWITCHING CHARACTERISTICS
+
+tpHR           Propagation delay time, Low-to-High                                                        85    105
+               TXD edge to driver recessive
+
+tpLD           Propagation delay time, High-to-Low    See Figure 7-3 , RL = 60  and CL = 100              70    105
+tsk(p)         TXD edge to driver dominant            pF; input rise/fall time (10% to 90%) on
+tR             pulse skew (|tpHR - tpLD|)             TXD =1 ns                                                      ns
+tF             Differential output signal rise time
+               Differential output signal fall time   See Figure 7-3 and Figure 9-3 ,                     12.5
+VSYM                                                  RTERM =60 , CL =open, CSPLIT= 4.7nF,
+               Driver symmetry (VO(CANH) +            TXD= Dominant or receissive or toggling             27
+               VO(CANL))/VCC                          at 250 kHz, 1 MHz
+                                                                                                          42
+
+                                                                                                                1.1 V/V
+
+tTXD_DTO       Dominant time out                      See Figure 7-7 , RL = 60  and CL = open                   3.8 ms
+
+RECEIVER SWITCHING CHARACTERISTICS
+
+               Propagation delay time, bus
+
+tpRH           dominant-to-recessive input edge to                                                        90    130 ns
+
+               RXD high output
+
+               Propogation delay time, bus
+               recessive-to-dominant input edge to See Figure 7-5 , CL(RXD) = 15 pF,
+tpDL                                                                                                      71    110 ns
+
+               RXD low output
+
+tR             Output signal rise time(RXD)                                                               1          ns
+
+tF             Output signal fall time(RXD)                                                               1          ns
+
+FD TIMING PARAMETERS
+
+               Bit time on CAN bus output pins with   See Figure 7-6 , RL = 60 , CL = 100 pF,                   530.0 ns
+               tBIT(TXD) = 500 ns                     CL(RXD) = 15 pF; input rise/fall time (10%                210.0 ns
+                                                      to 90%) on TXD =1 ns
+tBIT(BUS)
+                                                      See Figure 7-6 , RL = 60 , CL = 100 pF,
+               Bit time on CAN bus output pins with   CL(RXD) = 15 pF; input rise/fall time (10%
+               tBIT(TXD) = 200 ns                     to 90%) on TXD =1 ns
+
+Copyright © 2020 Texas Instruments Incorporated                                                   Submit Document Feedback 11
+
+                                                      Product Folder Links: ISO1044
+ISO1044                                                                                                                                                                                                                         www.ti.com
+
+SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+                                                                PARAMETER                                        TEST CONDITIONS                                                      MIN             TYP                 MAX UNIT
+                                                                                                   See Figure 7-6 , RL = 60 , CL = 100 pF,                                            400
+                                                           Bit time on RXD output pin with         CL(RXD) = 15 pF; input rise/fall time (10%                                       120.0                          550.0 ns
+                                                           tBIT(TXD) = 500 ns                      to 90%) on TXD =1 ns                                                             -65.0
+tBIT(RXD)                                                                                          See Figure 7-6 , RL = 60 , CL = 100 pF,
+                                                           Bit time on RXD output pin with         CL(RXD) = 15 pF; input rise/fall time (10%                                       -45.0
+                                                           tBIT(TXD) = 200 ns                      to 90%) on TXD =1 ns                                                                                            220.0 ns
+                                                                                                   See Figure 7-6 , RL = 60 , CL = 100 pF,
+                                                           Receiver timing symmetry with           CL(RXD) = 15 pF; input rise/fall time (10%                                                                             40.0 ns
+                                                           tBIT(TXD) = 500 ns                      to 90%) on TXD =1 ns; tREC = tBIT(RXD)
+tREC                                                                                               - tBIT(BUS)
+                                                           Receiver timing symmetry with           See Figure 7-6 , RL = 60 , CL = 100 pF,
+                                                           tBIT(TXD) = 200 ns                      CL(RXD) = 15 pF; input rise/fall time (10%                                                                             15.0 ns
+                                                                                                   to 90%) on TXD =1 ns; tREC = tBIT(RXD)
+                                                                                                   - tBIT(BUS)
+
+6.11 Insulation Characteristics Curves
+
+                              600                                                                                                             1200
+
+                                                                                              VCC = 5.5 V
+
+                              500                                                             VCC = 3.6 V                                     1000
+
+Safety Limiting Current (mA)                                                                  VCC = 2.75 V        Safety Limiting Power (mW)
+
+                                                                                              VCC = 1.89 V
+
+                              400                                                                                                             800
+
+                              300                                                                                                             600
+
+                              200                                                                                                             400
+
+                              100                                                                                                             200
+
+                              0                                                                                                               0
+
+                                   0                            50                  100       150          200                                      0                           50  100                       150               200
+
+                                                                    Ambient Temperature (qC)                                                                                        Ambient Temperature (qC)                    D002
+
+                                                                                                            D001  Figure 6-2. Thermal Derating Curve for Limiting
+
+Figure 6-1. Thermal Derating Curve for Limiting                                                                                                        Power per VDE for 8-D Package
+
+                                      Current per VDE for 8-D Package
+
+6.12 Typical Characteristics
+
+                                                           2.3                                                                                                              40
+
+                                                           2.2  ICC1 (VCC1 = 1.8V)                                                                                          38                        ICC2 (VCC2 = 4.5V)
+                                                                                                                                                                                                      ICC2 (VCC2 = 5V)
+                                                                ICC1 (VCC1 = 2.5V)
+                                                           2.1                                                                                                              36                        ICC2 (VCC2 = 5.5V)
+                                                                ICC1 (VCC1 = 3.3V)
+                                      Supply Current (mA)                                                                                              Supply Current (mA)
+                                                           2    ICC1 (VCC1 = 5V)                                                                                            34
+
+                                                           1.9                                                                                                              32
+
+                                                                                                                                                                            30
+
+                                                           1.8                                                                                                              28
+
+                                                           1.7                                                                                                              26
+
+                                                           1.6                                                                                                              24
+
+                                                           1.5                                                                                                              22
+
+                                                           1.4                                                                                                              20
+
+                                                                0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5                                                                                 0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+
+                                                                    Data Rate (Mbps)               D001                                                                             Data Rate (Mbps)                      D002
+
+VCC2 = 5V, Temp = 25°C, RL = 60  , CL(RXD) = 15pF                                                                 VCC1 = 5V, Temp = 25°C, RL = 60 , CL(RXD) = 15pF
+
+Figure 6-3. Side 1 Supply Current vs Datarate                                                                     Figure 6-4. Side 2 Supply Current vs Datarate
+
+12 Submit Document Feedback                                                                                                                                                         Copyright © 2020 Texas Instruments Incorporated
+
+                                                                                                   Product Folder Links: ISO1044
+www.ti.com                                                                                                                                                                              ISO1044
+
+                                                                                                                                               SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+                                      3                                                                                                   40
+
+                                            Recessive  2 Mbps                                                                             36
+
+                                      2.75  250 kbps   5 Mbps
+
+                                            500 kbps                                                                                      32
+
+            Supply Current ICC1 (mA)  2.5   1 Mbps                                           Supply Current ICC2 (mA)
+
+                                                                                                                                          28
+
+                                      2.25                                                                                                24
+
+                                      2                                                                                                   20
+
+                                                                                                                                          16            Recessive         1 Mbps
+
+                                      1.75                                                                                                              250 kbps          2 Mbps
+
+                                                                                                                                          12            500 kbps          5 Mbps
+
+                                      1.5
+
+                                                                                                                                          8
+
+                                      1.25                                                                                                4
+
+                                      1                                                                                                   0
+
+                                           -40 -20 0 20 40 60 80 100 120 140                                                              -40 -20 0 20 40 60 80 100 120 140
+
+                                                       Temperature (qC)                D003                                                             Temperature (°C)                D004
+
+VCC1 = VCC2 = 5V, RL = 60 , CL(RXD) = 15pF                                                   VCC1 = VCC2 = 5V, RL = 60 , CL(RXD) = 15pF
+
+Figure 6-5. Side 1 Supply Current vs Ambient                                                 Figure 6-6. Side 2 Supply Current vs Ambient
+                       Temperature                                                                                  Temperature
+
+                                      170                                                                                                 2.4
+
+                                      165                                                    Differential voltage (Dominant)
+
+                                      160                                                                                                 2.3
+
+            Loop Delay (ns)           155                                tPROP(LOOP1)                                                     2.2
+                                      150                                tPROP(LOOP2)
+                                      145
+
+                                      140                                                                                                 2.1
+
+                                      135
+
+                                      130                                                                                                 2
+
+                                      -40 -20 0 20 40 60 80 100 120 140                                                                   -40 -20 0 20 40 60 80 100 120 140
+
+                                                       Temperature (°C)                D005                                                             Temperature (°C)                D006
+
+VCC1 = VCC2 = 5V, Bus Load = 60  || 100 pF, CL(RXD)                                          VCC1 = VCC2 = 5V, RL = 60 
+= 15pF
+                                                                                             Figure 6-8. Dominant state differential output
+Figure 6-7. Loop Delay vs Ambient Temperature                                                        voltage vs Ambient Temperature
+
+                                      3                                                      Receiver Differential threshold voltage (V)    1
+                                                                                                                                          0.9
+                                      2.8                                                                                                 0.8
+                                                                                                                                          0.7
+                                      2.6                                                                                                 0.6
+                                                                                                                                          0.5
+                                      2.4                                                                                                 0.4
+                                                                                                                                          0.3
+            VOD(DOM)                  2.2                                                                                                 0.2
+                                                                                                                                          0.1
+                                      2
+                                                                                                                                            0
+                                      1.8                                                                                                    -40 -20 0                    VIT(falling)
+                                                                                                                                                                          VIT(rising)
+                                      1.6                                                                                                                                 VHYS
+
+                                      1.4
+
+                                      1.2
+
+                                      1
+
+                                      4.5 4.6 4.7 4.8 4.9 5 5.1 5.2 5.3 5.4 5.5                                                                         20 40 60 80 100 120 140
+
+                                                       VCC2 (V)          D007                                                                           Temperature (°C)                D008
+
+VCC1 = 5V, Temp = 25°C, RL = 60                                                              VCC1 = VCC2 = 5V, TXD = Floating
+
+Figure 6-9. Dominant state differential output                                               Figure 6-10. Receiver differential threshold voltage
+         voltage vs Side2 supply voltage                                                                       vs Ambient Temperature
+
+Copyright © 2020 Texas Instruments Incorporated                                                                                                         Submit Document Feedback 13
+
+                                                                                       Product Folder Links: ISO1044
+ISO1044                                                                                                                               www.ti.com
+
+SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020                  Figure 6-12. Glitch Free Power Up on VCC1 ­ CAN
+                                                                            Bus Remains Recessive
+                                       2.5
+
+               2.45
+
+tTXD_DTO (ms)  2.4
+
+               2.35
+
+               2.3         0 20 40 60 80 100 120 140
+                  -40 -20
+
+                           Ambient Temperature (qC)  D009
+
+VCC1 = VCC2 = 5V, RL = 60
+
+Figure 6-11. Dominant timeout vs Ambient
+                     Temperature
+
+Figure 6-13. Glitch Free Power Up on VCC2 ­ CAN            Figure 6-14. Typical TXD, RXD, CANH and CANL
+                 Bus Remains Recessive                                       Waveforms at 2 Mbps
+
+                     Figure 6-15. Typical TXD, RXD, CANH and CANL Waveforms at 500 kbps
+
+14 Submit Document Feedback                                                         Copyright © 2020 Texas Instruments Incorporated
+
+                                                     Product Folder Links: ISO1044
+www.ti.com                                                                                                                                    ISO1044
+
+7 Parametric Measurement Information                                                                 SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+                                                                     IO(CANH)
+
+                                                      CANH
+
+                        0 or                     II   CANL                      VOD RL               VO(CANH) + VO(CANL )
+                        Vcc 1                    TXD                                                            2
+
+                                    GND1              GND2           IO(CANL )                 VOC
+                              VI
+
+                                                                     VO(CANL ) VO(CANH)
+
+                        GND1                          GND2
+
+                        Figure 7-1. Driver Voltage, Current and Test Definitions
+
+                                                                Dominant
+
+                                                                                         » 3.5 V     VO (CANH)
+
+                               Recessive                                                 » 2.5 V
+
+                                                                                         » 1.5 V     VO (CANL)
+
+                        Figure 7-2. Bus Logic State Voltage Definitions
+
+              CANH                                               VI                      Vcc /2                                                Vcc
+                                                      CL                                                                   Vcc /2
+   TXD              RL  VO
+                                                                 VO                                                                             0V
+     VI
+              CANL                                                              t PLH                t PHL
+(SEE NOTE A)                                                                                         90%
+                                                                                         0.9V                                        VO(D)
+                                                                                                     10%
+                                                                                                                               0.5V
+
+                                                                                         tr                                tf        VO(R)
+
+A. The input pulse is supplied by a generator having the following characteristics: PRR  125 kHz, 50% duty cycle, tr  6 ns, tf  6 ns, ZO =
+     50 .
+
+                        Figure 7-3. Driver Test Circuit and Voltage Waveforms
+
+                        VI(CANH) VI(CANL)                               CANH                                  IO
+                        + VIC
+                        =2                                           VID                          RXD
+
+                                                      VI(CANH)          CANL                                     VO
+
+                                                                         VI(CANL)
+
+                                                                                GND2           GND1
+
+                        Figure 7-4. Receiver Voltage and Current Definitions
+
+Copyright © 2020 Texas Instruments Incorporated                                                                            Submit Document Feedback 15
+
+                                                      Product Folder Links: ISO1044
+ISO1044                                                                                                                       www.ti.com
+
+SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+                     CANH                                  IO                                                                 3.5 V
+                     CANL
+                                               RXD                      VI        2V                               2.4 V
+                         1.5 V                      VO
+               VI          GND 2                               CL(RXD)  t pLH                   90 %                            1.5 V
+(SEE NOTE A )                              GND 1                                                10 %                      t pHL
+                                                                            0.7 Vcc 1
+                                                                         VO                                                      V OH
+
+                                                                                            tr                                0.3 Vcc 1
+
+                                                                                                                   tf         VOL
+
+A. The input pulse is supplied by a generator having the following characteristics: PRR  125 kHz, 50% duty cycle,
+     tr  6 ns, tf  6 ns, ZO = 50 .
+
+                                   Figure 7-5. Receiver Test Circuit and Voltage Waveforms
+
+                     Table 7-1. Receiver Differential Input Voltage Threshold Test
+
+INPUT                                                                   OUTPUT
+VCANH
+-11.5 V              VCANL                       |VID|                  RXD
+12.5 V               -12.5 V                     1000 mV                L
+-8.55 V              11.5 V
+9.45 V               -9.45 V                     1000 mV                L                       VOL
+-8.75 V              8.55 V
+9.25 V               -9.25 V                     900 mV                 L
+-11.8 V              8.75 V
+12.2 V               -12.2 V                     900 mV                 L
+Open                 11.8 V
+                     Open                        500 mV                 H
+
+                                                 500 mV                 H
+
+                                                 400 mV                 H                       VOH
+
+                                                 400 mV                 H
+
+                                                 X                      H
+
+                                                                                                                                      VI
+                                                                                  70%
+
+                                                    TXD
+
+                                           CANH                30%                                                 30%
+
+                TXD                                                     5 x tBIT                tBIT(TXD)                                0V
+         VI
+                                  RL       CL
+
+                                           CANL                                                                    tBIT(BUS)
+
+                                                                                                                              900 mV
+
+                                                    VDIFF
+
+         RXD                                                                                    500 mV
+
+VO       CL(RXD)
+
+         GND1                                                                                                                        VOH
+                                                                                                70%
+
+                                                    RXD
+
+                                                                                                                   tBIT(RXD)  30%
+                                                                                                                                        VOL
+
+                     Figure 7-6. tLOOP and CAN FD Timing Parameter Measurement
+
+16 Submit Document Feedback                                                       Copyright © 2020 Texas Instruments Incorporated
+
+                                                 Product Folder Links: ISO1044
+www.ti.com                                                                                                                                     ISO1044
+
+                                                                                                      SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+                                                                                                                                                             Vcc
+
+                   CANH                                                                   VI
+                                                                              VOD
+TXD                                                                                                                                          0V
+                                                                                                                                             VOD (D)
+                                                 RL      CL
+
+V I (see Note A )  CANL                                                                       900 mV
+        GND 1
+                                                                              VOD                     t TXD_DTO                      500 mV
+
+                                                                                                                                                     0V
+
+A. The input pulse is supplied by a generator having the following characteristics: tr  6 ns, tf  6 ns, ZO = 50 .
+
+                           Figure 7-7. Dominant Time-out Test Circuit and Voltage Waveforms
+
+                                                                                              IOS
+                                                                                                                              200 s
+
+                   CANH                          IOS
+
+TXD                CANL                          IOS                          VBUS                                                                   VBUS
+         VCC 1                                                            +   or                                                                     0V
+                                                                              VBUS                                                                   0V
+                                                                        VBUS
+
+                                                                          ±
+                                                          GND2
+
+                                                                                                                                                                                          VBUS
+
+                   Figure 7-8. Driver Short-Circuit Current Test Circuit and Waveforms
+
+                            C = 0.1mF VCC 1                                                   VCC2                                    C = 0.1mF ±1%
+                              ± 1%                                                                                                   GND2
+                                                                                               CANH
+                                      GND1                                                                 +
+
+                                            TXD                                                 60 W VOH or VOL
+                   S1
+
+                                                                                              CANL
+
+            0V
+                                                    RXD
+
+VOH or VOL
+
+                                     GND 1                                                    GND 2
+
+                     CL = 15 pF
+                   (includes probe and
+
+                     jig capacitance )
+
+                                                                       V CM
+
+                   Figure 7-9. Common-Mode Transient Immunity Test Circuit
+
+Copyright © 2020 Texas Instruments Incorporated                                                                                      Submit Document Feedback 17
+
+                                                         Product Folder Links: ISO1044
+ISO1044                                                                                      www.ti.com
+
+SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+8 Detailed Description
+8.1 Overview
+
+The ISO1044B device is a digitally isolated CAN transceiver that offers ±58-V DC bus fault protection and ±12-V
+common-mode voltage range. The device supports up to 5-Mbps data rate in CAN FD mode allowing much
+faster transfer of payload compared to classic CAN. The ISO1044B device has an isolation withstand voltage of
+3000 VRMS with a surge isolation voltage of 5kVPK. The device can operate from 1.8-V, 2.5-V, 3.3-V, and 5-V
+supplies on side 1 and a 5-V supply on side 2. This supply range is of particular advantage for applications
+operating in harsh industrial environments because the low voltage on side 1 enables the connection to low-
+voltage microcontrollers for power conservation, whereas the 5 V on side 2 maintains a high signal-to-noise ratio
+of the bus signals.
+
+8.2 Functional Block Diagram
+
+                             VCC1                                         VCC2
+
+                             RXD           GALVANIC ISOLATION                      CANH
+                                                               +
+                                                               ±
+
+                                                                                   CANL
+
+                             TXD
+
+                             GND1                                         GND2
+
+                                           Copyright © 2017, Texas Instruments Incorporated
+
+8.3 Feature Description
+8.3.1 CAN Bus States
+
+The CAN bus has two states during operation: dominant and recessive. A dominant bus state, equivalent to logic
+low, is when the bus is driven differentially by a driver. A recessive bus state is when the bus is biased to a
+common mode of VCC / 2 through the high-resistance internal input resistors of the receiver, equivalent to a logic
+high. The host microprocessor of the CAN node uses the TXD pin to drive the bus and receives data from the
+bus on the RXD pin. See Figure 8-1 and Figure 8-2.
+
+18 Submit Document Feedback                                               Copyright © 2020 Texas Instruments Incorporated
+
+                                           Product Folder Links: ISO1044
+www.ti.com                                                                                                                         ISO1044
+
+                                                                                          SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+            4
+
+                                   CANH
+            3
+
+                                                               Vdiff(D)
+            2
+
+                                    CANL
+
+            1
+            Typical Bus Voltage (V)                                             Vdiff(R)
+                                                                                                                        GALVANIC
+                                                                                                                            ISOLATION  Time (t)
+
+                  Recessive                      Dominant                Recessive
+                   Logic H                        Logic L                 Logic H
+
+                  Figure 8-1. Bus States (Physical Bit Representation)
+
+            CANH
+
+                  VCC / 2                                                                                                              RXD
+
+            CANL
+
+                           Figure 8-2. Simplified Recessive Common Mode Bias and Receiver
+
+8.3.2 Digital Inputs and Outputs: TXD (Input) and RXD (Output)
+
+The VCC1 supply for the isolated digital input and output side of the device can be supplied by 1.8-V, 2.5-V, 3.3-V,
+and 5-V supplies and therefore the digital inputs and outputs are 1.8-V, 2.5-V, 3.3-V, and 5-V compatible.
+
+8.3.3 Protection Features
+8.3.3.1 TXD Dominant Timeout (DTO)
+
+The TXD DTO circuit prevents the transceiver from blocking network communication in the event of a hardware
+or software failure where the TXD pin is held dominant longer than the timeout period, tTXD_DTO. The DTO circuit
+timer starts on a falling edge on the TXD pin. The DTO circuit disables the CAN bus driver if no rising edge
+occurs before the timeout period expires, which frees the bus for communication between other nodes on the
+network. The CAN driver is activated again when a recessive signal occurs on the TXD pin, clearing the TXD
+DTO condition. The receiver and RXD pin still reflect activity on the CAN bus, and the bus terminals are biased
+to the recessive level during a TXD dominant timeout.
+
+Copyright © 2020 Texas Instruments Incorporated                                                                                        Submit Document Feedback 19
+
+                                                 Product Folder Links: ISO1044
+ISO1044                                                                                                                    www.ti.com
+
+SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020                                                         Fault is repaired and transmission
+                                                                                                  capability is restored
+                                 TXD fault stuck dominant
+                                 Example: PCB failure or bad software
+
+   TXD                                     tTXD_DTO  Driver disabled freeing bus for other nodes
+(driver)
+
+                  Normal CAN                              Bus would be stuck dominant, blocking communication for the
+                  communication                           whole network but TXD DTO prevents this and frees the bus for
+                                                          communication after the tTXD_DTO time.
+  CAN
+   Bus                                     tTXD_DTO
+Signal
+
+                                                          Communication from                      Communication from
+                                                          other bus nodes                         repaired nodes
+
+      RXD
+(receiver)
+
+            Communication from                            Communication from                      Communication from
+            local node                                    other bus nodes                         repaired nodes
+
+                                 Figure 8-3. Example Timing Diagram for TXD DTO
+
+                                                                 Note
+
+The minimum dominant TXD time (tTXD_DTO) allowed by the TXD DTO circuit limits the minimum
+possible transmitted data rate of the device. The CAN protocol allows a maximum of eleven
+successive dominant bits (on TXD) for the worst case, where five successive dominant bits are
+followed immediately by an error frame. This, along with the tTXD_DTO minimum, limits the minimum
+data rate. Calculate the minimum transmitted data rate with Equation 1.
+
+Minimum Data Rate = 11 / tTXD_DTO                                                                                        (1)
+
+8.3.3.2 Thermal Shutdown (TSD)
+
+If the junction temperature of the device exceeds the thermal shutdown threshold (TTSD), the device turns off the
+CAN driver circuits, blocking the TXD-to-bus transmission path. The CAN bus terminals are biased to the
+recessive level during a thermal shutdown, and the receiver-to-RXD path remains operational. The shutdown
+condition is cleared when the junction temperature drops at least the thermal shutdown hysteresis temperature
+(TTSD_HYST) below the thermal shutdown temperature (TTSD) of the device.
+
+8.3.3.3 Undervoltage Lockout and Default State
+
+The supply pins have undervoltage detection that places the device in protected or default mode which protects
+the bus during an undervoltage event on the VCC1 or VCC2 supply pins. If the bus-side power supply, VCC2, is
+less than about 4 V, the power shutdown circuits in the ISO1044B device disable the transceiver to prevent false
+transmissions because of an unstable supply. If the VCC1 supply is still active when this occurs, the receiver
+output (RXD) goes to a default HIGH (recessive) value. Table 8-1 summarizes the undervoltage lockout and fail-
+safe behavior.
+
+                                 Table 8-1. Undervoltage Lockout and Default State
+
+   VCC1        VCC2                        DEVICE STATE                       BUS OUTPUT                       RXD
+> UVVCC1    > UVVCC2                          Functional               Per Device State and TXD            Mirrors Bus
+<UVVCC1     > UVVCC2                           Protected                                                 Undetermined
+>UVVCC1     < UVVCC2                           Protected                         Recessive        Recessive (Default High)
+                                                                             High Impedance
+
+20 Submit Document Feedback                                                   Copyright © 2020 Texas Instruments Incorporated
+
+                                           Product Folder Links: ISO1044
+www.ti.com                                                                                                               ISO1044
+
+                                                                                SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+                                                                 Note
+
+After an undervoltage condition is cleared and the supplies have returned to valid levels, the device
+typically resumes normal operation in 300 µs.
+
+8.3.3.4 Floating Pins
+
+The ISO1044B has internal pull-ups on critical pins which places the device into known states if the pin floats.
+This internal bias should not be relied upon by design though, especially in noisy environments, but instead
+should be considered a failsafe protection feature.
+
+When a CAN controller supporting open drain outputs is used, an adequate external pull-up resistor must be
+used to ensure that the TXD output of the CAN controller maintains adequate bit timing to the input of the CAN
+transceiver.
+
+8.3.3.5 Unpowered Device
+
+The device is designed to be ideal passive or no load to the CAN bus if it is unpowered. The bus pins (CANH,
+CANL) have extremely low leakage currents when the device is unpowered to avoid loading down the bus which
+is critical if some nodes of the network are unpowered while the rest of the of network remains in operation.
+
+8.3.3.6 CAN Bus Short Circuit Current Limiting
+
+The device has two protection features that limit the short circuit current when a CAN bus line has a short-circuit
+fault condition. The first protection feature is driver current limiting (both dominant and recessive states) and the
+second feature is TXD dominant state time out to prevent permanent higher short circuit current of the dominant
+state during a system fault. During CAN communication the bus switches between dominant and recessive
+states, therefore the short circuit current may be viewed either as the instantaneous current during each bus
+state or as an average current of the two states. For system current (power supply) and power considerations in
+the termination resistors and common-mode choke ratings, use the average short circuit current. Determine the
+ratio of dominant and recessive bits by the data in the CAN frame plus the following factors of the protocol and
+PHY that force either recessive or dominant at certain times:
+
+· Control fields with set bits
+· Bit stuffing
+· Interframe space
+· TXD dominant time out (fault case limiting)
+
+These factors ensure a minimum recessive amount of time on the bus even if the data field contains a high
+percentage of dominant bits. The short circuit current of the bus depends on the ratio of recessive to dominant
+bits and their respective short circuit currents. Use Equation 2 to calculate the average short circuit current.
+
+IOS(AVG) = %Transmit × [(%REC_Bits × IOS(SS)_REC) + (%DOM_Bits × IOS(SS)_DOM)] + [%Receive ×           (2)
+
+IOS(SS)_REC]
+
+where
+
+· IOS(AVG) is the average short circuit current
+· %Transmit is the percentage the node is transmitting CAN messages
+· %Receive is the percentage the node is receiving CAN messages
+· %REC_Bits is the percentage of recessive bits in the transmitted CAN messages
+· %DOM_Bits is the percentage of dominant bits in the transmitted CAN messages
+· IOS(SS)_REC is the recessive steady state short circuit current
+· IOS(SS)_DOM is the dominant steady state short circuit current
+
+                                                                 Note
+
+Consider the short circuit current and possible fault cases of the network when sizing the power
+ratings of the termination resistance and other network components.
+
+Copyright © 2020 Texas Instruments Incorporated                                  Submit Document Feedback 21
+
+                                                 Product Folder Links: ISO1044
+ISO1044                                                                                                               www.ti.com
+
+SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+8.4 Device Functional Modes
+
+Table 8-2 and Table 8-3 list the driver and receiver functions. Table 8-4 lists the functional modes for the
+ISO1044B device.
+
+                                                    Table 8-2. Driver Function Table
+
+                        INPUT                                 OUTPUTS                       DRIVEN BUS STATE
+                        TXD(1)
+                                                     CANH(1)               CANL(1)                  Dominant
+                           L                             H                     L                   Recessive
+                           H                             Z                     Z
+
+                  (1) H = high level, L = low level, Z = common mode (recessive) bias to VCC / 2. See Figure 8-1 and
+                          Figure 8-2 for bus state and common mode bias information.
+
+                                                 Table 8-3. Receiver Function Table
+
+                  DEVICE MODE              CAN DIFFERENTIAL INPUTS                  BUS STATE   RXD PIN(1)
+                       Normal                  VID = VCANH ­ VCANL (3)
+                                                      VID  VIT(MAX)                  Dominant         L
+                                               VIT(MIN) < VID < VIT(MAX)             Undefined  Undefined
+                                                      VID  VIT(MIN)                  Recessive
+                                                    Open (VID  0 V)                                   H
+                                                                                        Open          H
+
+                  (1) H = high level, L = low level
+
+                                                     Table 8-4. Function Table
+
+                        DRIVER(1)                                                           RECEIVER
+
+     INPUTS          OUTPUTS               BUS STATE          DIFFERENTIAL INPUTS               OUTPUT                BUS STATE
+        TXD                                                     VID = CANH­CANL(3)                 RXD
+        L(2)      CANH  CANL               DOMINANT                                                                   DOMINANT
+          H                                RECESSIVE                 VID  VIT(MAX)                    L                Undefined
+       Open       H             L          RECESSIVE           VIT(MIN) < VID < VIT(MAX)        Undefined             RECESSIVE
+                                           RECESSIVE                                                                  RECESSIVE
+X if VCC1 supply  Z             Z                                     VID  VIT(MIN)                  H
+< UVVCC1
+                  Z             Z
+
+                  Z             Z                                          Open (VID  0 V)      H
+
+(1) H = high level; L = low level; X = irrelevant; Z = high impedance
+(2) Logic low pulses to prevent dominant time-out.
+(3) See Receiver Electrical Characteristics section for input thresholds.
+
+22 Submit Document Feedback                                                                 Copyright © 2020 Texas Instruments Incorporated
+
+                                                     Product Folder Links: ISO1044
+www.ti.com                                                                                                                      ISO1044
+
+                                                                                       SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+9 Application and Implementation
+
+                                                                 Note
+
+Information in the following applications sections is not part of the TI component specification, and TI
+does not warrant its accuracy or completeness. TI's customers are responsible for determining
+suitability of components for their purposes. Customers should validate and test their design
+implementation to confirm system functionality.
+
+9.1 Application Information
+
+The ISO1044B device can be used with other components from Texas Instruments such as a microcontroller, a
+transformer driver, and a linear voltage regulator to form a fully isolated CAN interface.
+
+9.2 Typical Application
+
+                   GND D2                                4             8               1 IN                    OUT 5
+                                                                                       3 EN
+                   SN6505                                3             7
+
+            3.3 V EN        VCC                          2             6               TPS76350
+
+                                                         1             5               2 GND                   NC 4
+
+                   CLK D1
+
+            3.3 V                                1 VCC1                           8
+                                                                          VCC2
+
+                                  100 nF         2                        GND2 7       100 nF
+                                                    TXD                             6
+                     VDD                                                                    ISO
+                          TXD                    3          ISO1044                      Ground
+                                                    RXD                   CANH
+                    MCU                                                                          Optional bus
+                         RXD                                                                       protection
+                                                                                                    circuitry
+                   DGND
+                                                                                       CANH
+                                                 4                     CANL 5                         CMC
+                                                    GND1
+                                                                                       CANL
+                   Digital                           Galvanic
+                   Ground                        Isolation Barrier
+
+                                                         Optional bus
+                                                          protection
+                                                            circuitry
+
+                              Figure 9-1. Application Circuit With ISO1044 in 8-SOIC Package
+
+ISO1044B is optimized for small solution size and meets 8 kV contact ESD (Electrostatic discharge) per IEC
+61000-4-2 standalone with no external components on bus. If the application requires the usage of Common
+mode choke (CMC) as shown in Figure 9-1, then use of Transient voltage suppressor (TVS) is a must to achieve
+8kV IEC ESD. Test results with CMC Part number: ACT45B-101-2P-TL003 and TVS Part number: CPDT-12V
+show 8 kV IEC ESD (Level 4) pass.
+
+9.2.1 Design Requirements
+
+Unlike an optocoupler-based solution, which requires several external components to improve performance,
+provide bias, or limit current, the ISO1044B device only requires external bypass capacitors to operate.
+
+Copyright © 2020 Texas Instruments Incorporated                                                                Submit Document Feedback 23
+
+                                                 Product Folder Links: ISO1044
+ISO1044                                                                                www.ti.com
+
+SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+9.2.2 Detailed Design Procedure
+
+9.2.2.1 Bus Loading, Length and Number of Nodes
+
+The ISO 11898-2 Standard specifies a maximum bus length of 40 m and maximum stub length of 0.3 m.
+However, with careful design, users can have longer cables, longer stub lengths, and many more nodes to a
+bus. A large number of nodes requires transceivers with high input impedance such as the ISO1044B
+transceiver.
+
+Many CAN organizations and standards have scaled the use of CAN for applications outside the original ISO
+11898-2 Standard. These organizations and standards have made system-level trade-offs for data rate, cable
+length, and parasitic loading of the bus. Examples of some of these specifications are ARINC825, CANopen,
+DeviceNet, and NMEA2000.
+
+The ISO1044B device is specified to meet the 1.5-V requirement with a 50- load, incorporating the worst case
+including parallel transceivers. The differential input resistance of the ISO1044B device is a minimum of 30 k. If
+100 ISO1044B transceivers are in parallel on a bus, this requirement is equivalent to a 300- differential load
+worst case. That transceiver load of 300  in parallel with the 60  gives an equivalent loading of 50 .
+Therefore, the ISO1044B device theoretically supports up to 100 transceivers on a single bus segment.
+However, for CAN network design margin must be given for signal loss across the system and cabling, parasitic
+loadings, network imbalances, ground offsets and signal integrity, therefore a practical maximum number of
+nodes is typically much lower. Bus length may also be extended beyond the original ISO 11898 standard of 40 m
+by careful system design and data-rate tradeoffs. For example, CANopen network design guidelines allow the
+network to be up to 1 km with changes in the termination resistance, cabling, less than 64 nodes, and a
+significantly lowered data rate.
+
+This flexibility in CAN network design is one of the key strengths of the various extensions and additional
+standards that have been built on the original ISO 11898-2 CAN standard. Using this flexibility requires the
+responsibility of good network design and balancing these tradeoffs.
+
+9.2.2.2 CAN Termination
+
+The ISO11898 standard specifies the interconnect to be a single twisted pair cable (shielded or unshielded) with
+120- characteristic impedance (ZO). Resistors equal to the characteristic impedance of the line should be used
+to terminate both ends of the cable to prevent signal reflections. Unterminated drop-lines (stubs) connecting
+nodes to the bus should be kept as short as possible to minimize signal reflections. The termination may be in a
+node, but if nodes are removed from the bus, the termination must be carefully placed so that it is not removed
+from the bus.
+
+          Node 1                Node 2                     Node 3                            Node n
+       MCU or DSP            MCU or DSP                 MCU or DSP                     (with termination)
+
+                                                                                         MCU or DSP
+
+          CAN                                 CAN          CAN                            CAN
+       Controller                          Controller   Controller                     Controller
+
+           CAN                                 CAN          CAN                            CAN
+       Transceiver                         Transceiver  Transceiver                    Transceiver
+
+                                                                                          RTERM
+
+RTERM
+
+                                                       Figure 9-2. Typical CAN Bus
+
+Termination may be a single 120- resistor at the end of the bus, either on the cable or in a terminating node. If
+filtering and stabilization of the common-mode voltage of the bus is desired, then split termination can be used.
+
+24 Submit Document Feedback                                                            Copyright © 2020 Texas Instruments Incorporated
+
+                                                        Product Folder Links: ISO1044
+www.ti.com                                                                                                                     ISO1044
+
+                                                                                      SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+(See Figure 9-3). Split termination improves the electromagnetic emissions behavior of the network by
+eliminating fluctuations in the bus common-mode voltages at the start and end of message transmissions.
+
+            Standard Termination                                                Split Termination
+
+            CANH                                                                CANH
+
+                CAN                              RTERM      CAN                       RTERM / 2
+            Transceiver                                 Transceiver
+                                                                                                      CSPLIT
+                                                                                      RTERM / 2
+
+            CANL                                                                CANL
+
+                                            Figure 9-3. CAN Bus Termination Concepts
+
+10 Power Supply Recommendations
+
+To make sure operation is reliable at all data rates and supply voltages, a 0.1-µF bypass capacitor is
+recommended at the input and output supply pins (VCC1 and VCC2). The capacitors should be placed as close to
+the supply pins as possible. In addition, a bulk capacitance, typically 4.7 F, can be placed near the VCC2 supply
+pin. If only a single primary-side power supply is available in an application, isolated power can be generated for
+the secondary-side with the help of a transformer driver such as TI's SN6505B. For such applications, detailed
+power supply design, and transformer selection recommendations are available in the SN6505 Low-Noise 1-A
+Transformer Drivers for Isolated Power Supplies data sheet.
+
+Copyright © 2020 Texas Instruments Incorporated                                                    Submit Document Feedback 25
+
+                                                 Product Folder Links: ISO1044
+ISO1044                                                                             www.ti.com
+
+SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+11 Layout
+11.1 Layout Guidelines
+
+A minimum of four layers is required to accomplish a low EMI PCB design (see Section 11.2 Figure 11-1). Layer
+stacking should be in the following order (top-to-bottom): high-speed signal layer, ground plane, power plane and
+low-frequency signal layer.
+
+· Routing the high-speed traces on the top layer avoids the use of vias (and the introduction of their
+    inductances) and allows for clean interconnects between the isolator and the transmitter and receiver circuits
+    of the data link.
+
+· Placing a solid ground plane next to the high-speed signal layer establishes controlled impedance for
+    transmission line interconnects and provides an excellent low-inductance path for the return current flow.
+
+· Placing the power plane next to the ground plane creates additional high-frequency bypass capacitance of
+    approximately 100 pF/in2.
+
+· Routing the slower speed control signals on the bottom layer allows for greater flexibility as these signal links
+    usually have margin to tolerate discontinuities such as vias.
+
+Suggested placement and routing of ISO1044B bypass capacitors and optional TVS diodes is shown in Figure
+11-2. In particular, place the VCC2 bypass capacitors on the top layer, as close to the device pins as possible,
+and complete the connection to the VCC2 and GND2 pins without using vias.
+
+If an additional supply voltage plane or signal layer is needed, add a second power or ground plane system to
+the stack to keep it symmetrical. This makes the stack mechanically stable and prevents it from warping. Also
+the power and ground plane of each power system can be placed closer together, thus increasing the high-
+frequency bypass capacitance significantly.
+
+For detailed layout recommendations, refer to the Digital Isolator Design Guide.
+
+11.1.1 PCB Material
+
+For digital circuit boards operating at less than 150 Mbps, (or rise and fall times greater than 1 ns), and trace
+lengths of up to 10 inches, use standard FR-4 UL94V-0 printed circuit board. This PCB is preferred over lower-
+cost alternatives because of lower dielectric losses at high frequencies, less moisture absorption, greater
+strength and stiffness, and the self-extinguishing flammability-characteristics.
+
+11.2 Layout Example
+
+High-speed traces                          10 mils
+      Ground plane
+
+                                           40 mils  Keep this space        FR-4
+                                                    free from planes,     0r ~ 4.5
+                                                    traces, pads, and
+
+                                                            vias
+
+       Power plane                         10 mils
+Low-speed traces
+
+                             Figure 11-1. Recommended Layer Stack
+
+26 Submit Document Feedback                                               Copyright © 2020 Texas Instruments Incorporated
+
+                                           Product Folder Links: ISO1044
+www.ti.com                                                                                                                 ISO1044
+
+                                                                                  SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+                                                 Figure 11-2. 8-D Layout Example
+
+Copyright © 2020 Texas Instruments Incorporated                                   Submit Document Feedback 27
+
+                                                 Product Folder Links: ISO1044
+ISO1044                                                                            www.ti.com
+
+SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+12 Device and Documentation Support
+12.1 Documentation Support
+
+12.1.1 Related Documentation
+
+For related documentation see the following:
+
+· Texas Instruments, Digital Isolator Design Guide
+· Texas Instruments, ISO1044 Isolated CAN Transceiver Evaluation Module User's Guide
+· Texas Instruments, Isolate your CAN systems without compromising on performance or space TI TechNote
+· Texas Instruments, Isolation Glossary
+· Texas Instruments, High-voltage reinforced isolation: Definitions and test methodologies
+· Texas Instruments, How to Isolate Signal and Power in Isolated CAN Systems TI TechNote
+· Texas Instruments, How to Design Isolated CAN Systems With Correct Bus Protection Application Report
+12.2 Receiving Notification of Documentation Updates
+
+To receive notification of documentation updates, navigate to the device product folder on ti.com. In the upper
+right corner, click on Alert me to register and receive a weekly digest of any product information that has
+changed. For change details, review the revision history included in any revised document.
+
+12.3 Support Resources
+
+TI E2ETM support forums are an engineer's go-to source for fast, verified answers and design help -- straight
+from the experts. Search existing answers or ask your own question to get the quick design help you need.
+
+Linked content is provided "AS IS" by the respective contributors. They do not constitute TI specifications and do
+not necessarily reflect TI's views; see TI's Terms of Use.
+
+12.4 Trademarks
+TI E2ETM is a trademark of Texas Instruments.
+All other trademarks are the property of their respective owners.
+12.5 Electrostatic Discharge Caution
+
+                        This integrated circuit can be damaged by ESD. Texas Instruments recommends that all integrated circuits be handled
+                        with appropriate precautions. Failure to observe proper handling and installation procedures can cause damage.
+
+                        ESD damage can range from subtle performance degradation to complete device failure. Precision integrated circuits may
+                        be more susceptible to damage because very small parametric changes could cause the device not to meet its published
+                        specifications.
+
+12.6 Glossary
+
+TI Glossary    This glossary lists and explains terms, acronyms, and definitions.
+
+13 Mechanical, Packaging, and Orderable Information
+
+The following pages include mechanical packaging and orderable information. This information is the most
+current data available for the designated devices. This data is subject to change without notice and revision of
+this document. For browser-based versions of this data sheet, refer to the left-hand navigation.
+
+28 Submit Document Feedback                                               Copyright © 2020 Texas Instruments Incorporated
+
+                                           Product Folder Links: ISO1044
+www.ti.com                                                                                                                                      ISO1044
+
+          D0008B                                                                                                SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+                                     A                                                     PACKAGE OUTLINE
+                                               1
+                                                                                           SOIC - 1.75 mm max height
+                              .189-.197
+                              [4.81-5.00]                           SCALE 2.800
+
+                                NOTE 3                                                                      SMALL OUTLINE INTEGRATED CIRCUIT
+                                               4
+                                                    B  .228-.244 TYP                                                                                           C
+                                                       [5.80-6.19]                                                                   SEATING PLANE
+
+                                                                   PIN 1 ID AREA                                                              .004 [0.1] C
+                                                                                                               6X .050
+                                                                                                                     [1.27]
+
+                                                                                                  8
+
+                                                       .150-.157                  2X                                                 .069 MAX
+                                                       [3.81-3.98]              .150                                                 [1.75]
+                                                                                [3.81]
+                                                        NOTE 4
+                                                                                                       4X (0 -15 )
+
+                                                                    5
+                                                                              8X .012-.020
+                                                                                  [0.31-0.51]
+                                                                               .010 [0.25] C A B
+
+                                4X (0 -15 )                             .005-.010 TYP
+        SEE DETAIL A                                                    [0.13-0.25]
+
+                                                                    .010
+                                                                    [0.25]
+
+                                                                    0 -8                                                                              .004-.010
+                                                                                                                                                      [0.11-0.25]
+                                                                       .016-.050
+                                                                       [0.41-1.27]                                                   DETAIL A
+
+                                                                                                                             .041     TYPICAL
+                                                                                                                             [1.04]
+
+                                                                                                                                     4221445/C 02/2019
+
+NOTES:
+
+1. Linear dimensions are in inches [millimeters]. Dimensions in parenthesis are for reference only. Controlling dimensions are in inches.
+   Dimensioning and tolerancing per ASME Y14.5M.
+
+2. This drawing is subject to change without notice.
+3. This dimension does not include mold flash, protrusions, or gate burrs. Mold flash, protrusions, or gate burrs shall not
+
+   exceed .006 [0.15], per side.
+4. This dimension does not include interlead flash.
+5. Reference JEDEC registration MS-012, variation AA.
+
+                                                                    www.ti.com
+
+Copyright © 2020 Texas Instruments Incorporated                                                                                      Submit Document Feedback 29
+
+                                                       Product Folder Links: ISO1044
+ISO1044                                                                                                                                    www.ti.com
+
+SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020                                   EXAMPLE BOARD LAYOUT
+
+          D0008B                                                                    SOIC - 1.75 mm max height
+
+                                                                                             SMALL OUTLINE INTEGRATED CIRCUIT
+
+   8X (.061 )                SYMM              SEE                    8X (.055)                     SYMM   SEE
+         [1.55]                                DETAILS                     [1.4]                           DETAILS
+                   1
+                                            8                                       1                     8
+8X (.024)
+     [0.6]                                  SYMM                8X (.024)                                  SYMM
+                                                                     [0.6]
+
+                                                        (R.002 ) TYP                                                   (R.002 )
+
+             4                              5           [0.05]                     4                      5            [0.05]
+
+6X (.050 )                                                                                                             TYP
+     [1.27]
+                             (.213)                     6X (.050 )                                       (.217)
+                              [5.4]                          [1.27]                                       [5.5]
+
+                         IPC-7351 NOMINAL                                                  HV / ISOLATION OPTION
+             .150 [3.85] CLEARANCE / CREEPAGE                                      .162 [4.1] CLEARANCE / CREEPAGE
+
+                                            LAND PATTERN EXAMPLE
+
+                                               EXPOSED METAL SHOWN
+                                                            SCALE:6X
+
+             METAL                         SOLDER MASK          SOLDER MASK                               METAL UNDER
+                                           OPENING                     OPENING                            SOLDER MASK
+
+EXPOSDE                                                                 EXPOSED
+    METAL                                                                   METAL
+
+                               .0028 MAX    SOLDER MASK DETAILS                            .0028 MIN
+                                [0.07]                                                     [0.07]
+                                ALL AROUND                                                 ALL AROUND
+
+                      NON SOLDER MASK                                                  SOLDER MASK
+                              DEFINED                                                      DEFINED
+
+                                                                                                          4221445/C 02/2019
+
+NOTES: (continued)
+
+6. Publication IPC-7351 may have alternate designs.
+7. Solder mask tolerances between and around signal pads can vary based on board fabrication site.
+
+                                                        www.ti.com
+
+30 Submit Document Feedback                                                                         Copyright © 2020 Texas Instruments Incorporated
+
+                                            Product Folder Links: ISO1044
+www.ti.com                                                                                                                              ISO1044
+
+          D0008B                                                                                   SLLSFB0A ­ MARCH 2020 ­ REVISED JULY 2020
+
+                                                                            EXAMPLE STENCIL DESIGN
+
+                                                                                     SOIC - 1.75 mm max height
+
+                                                                                               SMALL OUTLINE INTEGRATED CIRCUIT
+
+   8X (.061 )                                    SYMM                   8X (.055)                     SYMM
+         [1.55]                                                               [1.4]
+                                                         8                               1                     8
+                    1                                       SYMM                                                  SYMM
+                                                                    8X (.024)
+8X (.024)                                                                [0.6]
+     [0.6]
+
+                                                            (R.002 ) TYP                                       (R.002 )
+
+                                                         5  [0.05]                                             5 [0.05]
+                                                                                                                    TYP
+6X (.050 )        4                                               6X (.050 )            4
+     [1.27]
+                                                                    [1.27]
+
+                                                 (.213)                                               (.217)
+                                                                                                       [5.5]
+                                                 [5.4]
+
+                              IPC-7351 NOMINAL                                        HV / ISOLATION OPTION
+                  .150 [3.85] CLEARANCE / CREEPAGE                            .162 [4.1] CLEARANCE / CREEPAGE
+
+                                                                  SOLDER PASTE EXAMPLE
+
+                                                         BASED ON .005 INCH [0.127 MM] THICK STENCIL
+                                                                                     SCALE:6X
+
+                                                                                                                                                                  4221445/C 02/2019
+
+NOTES: (continued)
+
+8. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+   design recommendations.
+
+9. Board assembly site may have different recommendations for stencil design.
+
+                                                            www.ti.com
+
+Copyright © 2020 Texas Instruments Incorporated                                                               Submit Document Feedback 31
+
+                                                         Product Folder Links: ISO1044
+www.ti.com                                                                                                                                                   PACKAGE OPTION ADDENDUM
+
+                                                                                                                                                                                                                              6-Feb-2026
+
+PACKAGING INFORMATION
+
+Orderable part number  Status Material type  Package | Pins                        Package qty | Carrier  RoHS     Lead finish/         MSL rating/                                      Op temp (°C)  Part marking
+                                                                                                                   Ball material        Peak reflow
+                       (1)     (2)                                                                           (3)                                                                           -40 to 125            (6)
+                                                                                                                             (4)                    (5)                                    -40 to 125
+   ISO1044BD           Active  Production                            SOIC (D) | 8        75 | TUBE         Yes                                                                             -40 to 125      1044B
+  ISO1044BD.A          Active  Production                            SOIC (D) | 8        75 | TUBE         Yes        NIPDAU      Level-2-260C-1 YEAR                                      -40 to 125      1044B
+ ISO1044BDG4           Active  Production                            SOIC (D) | 8        75 | TUBE         Yes        NIPDAU      Level-2-260C-1 YEAR                                      -40 to 125      1044B
+ISO1044BDG4.A          Active  Production                            SOIC (D) | 8        75 | TUBE         Yes        NIPDAU      Level-2-260C-1 YEAR                                      -40 to 125      1044B
+  ISO1044BDR           Active  Production                            SOIC (D) | 8  2500 | LARGE T&R        Yes        NIPDAU      Level-2-260C-1 YEAR                                                      1044B
+ISO1044BDR.A           Active  Production                            SOIC (D) | 8  2500 | LARGE T&R        Yes        NIPDAU      Level-2-260C-1 YEAR                                                      1044B
+                                                                                                                      NIPDAU      Level-2-260C-1 YEAR
+
+(1) Status: For more details on status, see our product life cycle.
+
+(2) Material type: When designated, preproduction parts are prototypes/experimental devices, and are not yet approved or released for full production. Testing and final process, including without limitation quality assurance,
+reliability performance testing, and/or process qualification, may not yet be complete, and this item is subject to further changes or possible discontinuation. If available for ordering, purchases will be subject to an additional
+waiver at checkout, and are intended for early internal evaluation purposes only. These items are sold without warranties of any kind.
+
+(3) RoHS values: Yes, No, RoHS Exempt. See the TI RoHS Statement for additional information and value definition.
+
+(4) Lead finish/Ball material: Parts may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead finish/Ball material values may wrap to two lines if the finish value exceeds the maximum
+column width.
+
+(5) MSL rating/Peak reflow: The moisture sensitivity level ratings and peak solder (reflow) temperatures. In the event that a part has multiple moisture sensitivity ratings, only the lowest level per JEDEC standards is shown.
+Refer to the shipping label for the actual reflow temperature that will be used to mount the part to the printed circuit board.
+
+(6) Part marking: There may be an additional marking, which relates to the logo, the lot trace code information, or the environmental category of the part.
+
+Multiple part markings will be inside parentheses. Only one part marking contained in parentheses and separated by a "~" will appear on a part. If a line is indented then it is a continuation of the previous line and the two
+combined represent the entire part marking for that device.
+
+Important Information and Disclaimer:The information provided on this page represents TI's knowledge and belief as of the date that it is provided. TI bases its knowledge and belief on information provided by third parties, and
+makes no representation or warranty as to the accuracy of such information. Efforts are underway to better integrate information from third parties. TI has taken and continues to take reasonable steps to provide representative
+and accurate information but may not have conducted destructive testing or chemical analysis on incoming materials and chemicals. TI and TI suppliers consider certain information to be proprietary, and thus CAS numbers
+and other limited information may not be available for release.
+
+In no event shall TI's liability arising out of such information exceed the total purchase price of the TI part(s) at issue in this document sold by TI to Customer on an annual basis.
+
+                                                                                   Addendum-Page 1
+www.ti.com                   PACKAGE OPTION ADDENDUM
+
+                                                                                              6-Feb-2026
+
+            Addendum-Page 2
+                                                                     PACKAGE MATERIALS INFORMATION
+
+www.ti.com                                                                                                                                     10-Aug-2026
+
+TAPE AND REEL INFORMATION                                               TAPE DIMENSIONS
+                                                                     K0 P1
+         REEL DIMENSIONS
+
+                                                                                                                             B0 W
+
+                                      Reel
+                                   Diameter
+
+                                                                     Cavity  A0
+
+                                                    A0 Dimension designed to accommodate the component width
+                                                    B0 Dimension designed to accommodate the component length
+                                                    K0 Dimension designed to accommodate the component thickness
+                                                    W Overall width of the carrier tape
+                                                    P1 Pitch between successive cavity centers
+
+                                          Reel Width (W1)
+                             QUADRANT ASSIGNMENTS FOR PIN 1 ORIENTATION IN TAPE
+
+                                                                                                             Sprocket Holes
+
+                                             Q1 Q2        Q1 Q2              User Direction of Feed
+                                             Q3 Q4        Q3 Q4
+
+                                                   Pocket Quadrants
+
+*All dimensions are nominal
+
+Device                       Package Package Pins   SPQ      Reel Reel A0         B0                                          K0    P1   W     Pin1
+                               Type Drawing         2500  Diameter Width (mm)    (mm)                                        (mm)  (mm)
+                                                                                                                                         (mm) Quadrant
+                                                            (mm) W1 (mm)          5.2                                         2.1   8.0
+ISO1044BDR                   SOIC  D         8                                                                                           12.0  Q1
+                                                            330.0 12.4 6.4
+
+                                                    Pack Materials-Page 1
+www.ti.com                               PACKAGE MATERIALS INFORMATION
+ TAPE AND REEL BOX DIMENSIONS
+                                                                                                                                       10-Aug-2026
+
+                                         Width (mm)
+
+                                                            H
+
+W                                     L
+
+*All dimensions are nominal  Package Type Package Drawing Pins  SPQ   Length (mm) Width (mm) Height (mm)
+              Device                                            2500
+                             SOIC  D     8                            350.0  350.0  43.0
+         ISO1044BDR
+
+                                      Pack Materials-Page 2
+www.ti.com                                              PACKAGE MATERIALS INFORMATION
+
+TUBE                                                                                                                                                  10-Aug-2026
+
+      T - Tube                                           L - Tube length
+        height
+
+W - Tube
+  width
+
+B - Alignment groove width
+
+*All dimensions are nominal  Package Name Package Type  Pins  SPQ  L (mm)  W (mm)  T (µm)  B (mm)
+              Device                                      8    75  505.46    6.76   3810       4
+                             D  SOIC                      8    75  505.46    6.76   3810       4
+          ISO1044BD                                       8    75  505.46    6.76   3810       4
+         ISO1044BD.A         D  SOIC                      8    75  505.46    6.76   3810       4
+        ISO1044BDG4
+       ISO1044BDG4.A         D  SOIC
+
+                             D  SOIC
+
+                                      Pack Materials-Page 3
+                                 IMPORTANT NOTICE AND DISCLAIMER
+
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES (INCLUDING REFERENCE
+DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY INFORMATION, AND OTHER RESOURCES "AS IS"
+AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES, EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY
+IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD
+PARTY INTELLECTUAL PROPERTY RIGHTS.
+
+These resources are intended for skilled developers designing with TI products. You are solely responsible for (1) selecting the appropriate
+TI products for your application, (2) designing, validating and testing your application, and (3) ensuring your application meets applicable
+standards, and any other safety, security, regulatory or other requirements.
+
+These resources are subject to change without notice. TI grants you permission to use these resources only for development of an
+application that uses the TI products described in the resource. Other reproduction and display of these resources is prohibited. No license
+is granted to any other TI intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, and you fully
+indemnify TI and its representatives against any claims, damages, costs, losses, and liabilities arising out of your use of these resources.
+
+TI's products are provided subject to TI's Terms of Sale, TI's General Quality Guidelines, or other applicable terms available either on
+ti.com or provided in conjunction with such TI products. TI's provision of these resources does not expand or otherwise alter TI's applicable
+warranties or warranty disclaimers for TI products. Unless TI explicitly designates a product as custom or customer-specified, TI products
+are standard, catalog, general purpose devices.
+
+TI objects to and rejects any additional or different terms you may propose.
+
+IMPORTANT NOTICE
+
+                                                           Copyright © 2026, Texas Instruments Incorporated
+
+                                                                               Last updated 10/2025
+

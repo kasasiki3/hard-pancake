@@ -1,0 +1,31 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\deep_sn_25V_50A_2n2_18k.cir
+Start Time: Tue Dec  1 00:55:29 2026
+Options:reltol=1e-3 abstol=1e-6 vntol=1e-4
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+abstol = 1e-06
+volttol = 0.0001
+Cbk: Increased Cpar to 3e-10
+Cc1: Increased Cpar to 1.5e-12
+WARNING: Node gha is floating.
+
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+Total elapsed time: 0.368 seconds.
+Total iterations: 56075
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\deep_sn_25V_50A_2n2_18k.cir
+
+p10_hs: AVG(V(sn1a,sn1b)*I(Rsn1))=0.104660988685 FROM 2e-06 TO 1.2e-05
+p10_ls: AVG(V(sn2a,sn2b)*I(Rsn2))=0.0890009098544 FROM 2e-06 TO 1.2e-05
+ppk_hs: MAX(V(sn1a,sn1b)*I(Rsn1))=169.678108768 FROM 2e-06 TO 1.2e-05
+ppk_ls: MAX(V(sn2a,sn2b)*I(Rsn2))=146.713741707 FROM 2e-06 TO 1.2e-05

@@ -1,0 +1,29 @@
+** Drc report for pancake.kicad_pcb **
+** Created on 2026-11-30T11:55:24 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 3 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(0.0000 mm, 68.5000 mm): Segment on Edge.Cuts
+    @(-8.8600 mm, 46.3400 mm): Segment of J1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(0.0000 mm, 68.5000 mm): Segment on Edge.Cuts
+    @(-8.8600 mm, 62.0600 mm): Segment of J1 on F.Silkscreen
+[lib_footprint_mismatch]: フットプリント 'Texas_RGZ0048A_VQFN-48-1EP_7x7mm_P0.5mm_EP5.15x5.15mm_ThermalVias' が、ライブラリ 'Package_DFN_QFN' のコピーと一致しません
+    Local override; warning
+    @(44.0500 mm, 24.0500 mm): Footprint U2
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

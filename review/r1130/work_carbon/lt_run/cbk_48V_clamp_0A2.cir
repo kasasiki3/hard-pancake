@@ -1,0 +1,34 @@
+* Clean 700kHz Buck with 5ns transition & PCB parasitics
+Vbus vbus 0 48.4
+Lbus0 vbus n13 3n Rpar=50
+C13 n13 g13 2.0u
+R13 g13 0 8m
+Lbus n13 c14p 5.0n Rpar=40
+C14 c14p c14m 0.40u
+Rc14 c14m g_bk 5m
+Lc14 c14p vin 2.3n Rpar=60
+Lgnd g_bk 0 0.5n Rpar=30
+Vpulse vp 0 PULSE(0 1 100n 5n 5n 156.0n 1428.6n)
+Bsw vin sw I=0.5*(1+tanh((V(vp)-0.5)/0.12))*(V(vin,sw)/0.90)
+Dbk sw vin DBODY_BK
+.model DBODY_BK D(Is=1n Rs=0.4 Cjo=55p Vj=0.7 M=0.4 TT=5n)
+Lsw sw sw_d3 1.0n Rpar=80
+D3 g_bk sw_d3 D_SS16
+.model D_SS16 D(Is=3u N=1.06 Rs=0.065 Cjo=140p Vj=0.45 M=0.45 TT=2n BV=65 IBV=1m)
+L1 sw_d3 l1b 22u
+Rl1 l1b vout 0.165
+C18 vout c18m 11u
+Rc18 c18m 0 6m
+Iload vout 0 0.2
+.ic V(vout)=5.02 I(L1)=0.2 V(c14p)=48.4 V(n13)=48.4
+.tran 0 80u 60u 0.3n
+.meas TRAN vout_avg AVG V(vout)
+.meas TRAN vout_pp PP V(vout)
+.meas TRAN vin_max MAX V(vin,g_bk)
+.meas TRAN vin_min MIN V(vin,g_bk)
+.meas TRAN sw_min MIN V(sw,g_bk)
+.meas TRAN t_sw_m03 INTEG (if(V(sw,g_bk)<-0.3, 1e9, 0)) FROM 70u TO 71.4286u
+.meas TRAN t_sw_m20 INTEG (if(V(sw,g_bk)<-2.0, 1e9, 0)) FROM 70u TO 71.4286u
+.meas TRAN p_ic AVG (V(vin,sw)*I(Bsw))
+.meas TRAN p_d3 AVG (V(g_bk,sw_d3)*I(D3))
+.end

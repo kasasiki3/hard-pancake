@@ -1,0 +1,57 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_argon\sim_q7_inrush.cir
+Start Time: Mon Nov 30 10:40:01 2026
+
+.step vbat=22.2
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step vbat=30
+.OP point found by inspection.
+.OP point found by inspection.
+Total elapsed time: 0.567 seconds.
+Total iterations: 57099
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_argon\sim_q7_inrush.cir
+
+
+Measurement: i_inrush_pk
+  step	MAX(I(L_wire))	FROM	TO
+     1	368.624389648	0	0.002
+     2	502.118469238	0	0.002
+
+Measurement: i_body_pk
+  step	MAX(I(D_body))	FROM	TO
+     1	368.655181885	0	0.002
+     2	502.137939453	0	0.002
+
+Measurement: v_gnd_drop_pk
+  step	MAX(V(GND_BRD))	FROM	TO
+     1	1.42954957485	0	0.002
+     2	1.70530688763	0	0.002
+
+Measurement: t_vgs_th
+  step	V(Q7_G,GND_BRD)=2.2
+     1	4.26720722076e-05
+     2	4.00560395207e-05
+
+Measurement: t_vgs_4v5
+  step	V(Q7_G,GND_BRD)=4.5
+     1	9.39736354588e-05
+     2	6.67891043824e-05
+
+Measurement: e_body
+  step	INTEG(V(GND_BRD)*I(D_body))	FROM	TO
+     1	0.011964212258	0	0.002
+     2	0.0190633114062	0	0.002
+
+Measurement: e_ch
+  step	INTEG(V(GND_BRD)*(-I(B_ch)))	FROM	TO
+     1	0.000763630769628	0	0.002
+     2	0.00119667757419	0	0.002

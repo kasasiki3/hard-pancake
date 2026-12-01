@@ -1,0 +1,27 @@
+* Clean Load Dump
+Vbat batp 0 25.2
+Rbat batp b1 10Meg
+Lwire b1 vbus 1.0u Rpar=200
+Lbk vbus nb1 3n Rpar=50
+Rbk nb1 nb2 10m
+Cbk nb2 0 240u
+Lcer vbus nc1 0.8n Rpar=20
+Rcer nc1 nc2 2m
+Ccer nc2 0 12u
+Ctvs vbus 0 900p
+Btvs vbus 0 I=if(V(vbus)>35.1, (V(vbus)-35.1)/1.07, 0)
+Vm_bemf n_mot 0 0
+Rmot n_mot m1 0.115
+Lmot m1 sh 300u
+* Low-side conducts until t=10u, then turns off softly over 150ns (DRV8323 soft OCP turn-off)
+Bls sh 0 I=if(time<10u, V(sh)/2m, if(time<10.15u, (1-(time-10u)/0.15u)*75, 0))
+Dfw sh vbus D_2BODY
+.model D_2BODY D(Is=2p N=2.1 Rs=4m Cjo=1.5n)
+.ic V(nb2)=25.2 V(nc2)=25.2 V(vbus)=25.2 V(sh)=0.1 I(Lmot)=75 I(Lwire)=0
+.tran 0 1.5m 0 0.5u
+.meas TRAN vbus_pk MAX V(vbus) FROM 9.5u TO 1.5m
+.meas TRAN vcap_pk MAX V(nb2) FROM 9.5u TO 1.5m
+.meas TRAN itvs_pk MAX I(Btvs) FROM 9.5u TO 1.5m
+.meas TRAN ptvs_pk MAX (V(vbus)*I(Btvs)) FROM 9.5u TO 1.5m
+.meas TRAN etvs_mj INTEG (V(vbus)*I(Btvs)*1000) FROM 9.5u TO 1.5m
+.end

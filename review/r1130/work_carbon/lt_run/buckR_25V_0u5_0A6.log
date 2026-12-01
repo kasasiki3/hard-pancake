@@ -1,0 +1,29 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\buckR_25V_0u5_0A6.cir
+Start Time: Mon Nov 30 10:55:31 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+C13: Increased Cpar to 2.5e-12
+C14: Increased Cpar to 5e-13
+C18: Increased Cpar to 1.1e-11
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\buckR_25V_0u5_0A6.cir(11): WARNING: Specified period is not longer than the sum of Trise, Tfall, and Ton. Increasing period to 1.334e-06.
+
+Vramp ramp 0 PULSE(0 1 0 1.32u 13n 1n 1.3333u)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 11.399 seconds.
+Total iterations: 7003023
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\buckR_25V_0u5_0A6.cir
+
+vin_max: MAX(V(vin_pin))=51.7159042358 FROM 9.5e-05 TO 0.00012
+vin_min: MIN(V(vin_pin))=7.06729364395 FROM 9.5e-05 TO 0.00012
+sw_min: MIN(V(sw))=-4.24100542068 FROM 9.5e-05 TO 0.00012
+il1_max: MAX(I(L1))=2.50175380707 FROM 9.5e-05 TO 0.00012
+vout_pp: PP(V(vout))=38.6170902252 FROM 9.5e-05 TO 0.00012
+p_sw: AVG(V(vin_pin,sw)*I(S1))=-1.4404250043 FROM 9.5e-05 TO 0.00012
+p_d3: AVG(-V(sw))*I(D3)=0.184900136273 FROM 9.5e-05 TO 0.00012

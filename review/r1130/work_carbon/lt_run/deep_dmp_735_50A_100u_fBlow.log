@@ -1,0 +1,22 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\deep_dmp_735_50A_100u_fBlow.cir
+Start Time: Tue Dec  1 00:55:31 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Cbk: Increased Cpar to 2.4e-10
+Ccer: Increased Cpar to 1.2e-11
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.151 seconds.
+Total iterations: 56025
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\deep_dmp_735_50A_100u_fBlow.cir
+
+vbus_pk: MAX(V(vbus))=70.4924926758 FROM 0 TO 0.0015
+itvs_pk: MAX(I(Btvs))=29.5586910248 FROM 0 TO 0.0015
+ptvs_pk: MAX(V(vbus)*I(Btvs))=2083.66581057 FROM 0 TO 0.0015
+etvs_mj: INTEG(V(vbus)*I(Btvs)*1000)=17.1423303678 FROM 0 TO 0.0015
+t_tvs_us: INTEG(if(I(Btvs)>0.05, 1e6, 0))=1024.44845109 FROM 0 TO 0.0015

@@ -1,0 +1,20 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\deep_q7th_Bounce3x_50A.cir
+Start Time: Tue Dec  1 00:55:35 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Ccer: Increased Cpar to 1.2e-11
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.205 seconds.
+Total iterations: 51363
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\deep_q7th_Bounce3x_50A.cir
+
+inrush_pk: MAX(I(Lwire))=485.643035889 FROM 0 TO 0.005
+pq7_pk: MAX(V(tj)*0 + ((-V(bminus))*I(Lwire)))=790.643835312 FROM 0 TO 0.005
+dtj_pk: MAX(V(tj))=83.4507827759 FROM 0 TO 0.005
+eq7_mj: INTEG(((-V(bminus))*I(Lwire))*1000)=150.520126392 FROM 0 TO 0.005

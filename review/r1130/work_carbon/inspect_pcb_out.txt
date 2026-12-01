@@ -1,0 +1,90 @@
+Board bbox: X=-0.050..92.050 (92.100mm), Y=-0.050..73.050 (73.100mm)
+Bottom footprints: ['TP7', 'TP5', 'TP4', 'TP1', 'TP8', 'TP2']
+Components within 2.0mm of board edge:
+  J1     (XT60PW-M        ) at (7.60, 57.80): min_pad_to_edge = 0.650 mm
+  C41    (10uF 25V        ) at (25.40, 2.10): min_pad_to_edge = 1.425 mm
+  U10    (L78M05ABDT-TR   ) at (16.90, 4.40): min_pad_to_edge = 1.550 mm
+
+Total vias: 564
+Via sizes (diam, drill): {(0.5, 0.3): 345, (0.6, 0.3): 219}
+Via drill overlapping SMD pad: 0
+Via drill < 0.15mm from SMD pad: 4
+  drill_gap=0.006mm ring_gap=0.000mm Q7.5(Net-(J1-Pin_2)) <-> via(8.97,67.00) net=Net-(J1-Pin_2)
+  drill_gap=0.009mm ring_gap=0.000mm Q7.5(Net-(J1-Pin_2)) <-> via(8.97,66.00) net=Net-(J1-Pin_2)
+  drill_gap=0.017mm ring_gap=0.000mm Q7.5(Net-(J1-Pin_2)) <-> via(10.00,62.68) net=Net-(J1-Pin_2)
+  drill_gap=0.017mm ring_gap=0.000mm Q7.5(Net-(J1-Pin_2)) <-> via(13.60,62.68) net=Net-(J1-Pin_2)
+Power part vias with ring_gap < 0.35mm: 20
+  ring_gap=0.000mm drill_gap=0.006mm Q7.5(Net-(J1-Pin_2)) <-> via(8.97,67.00) net=Net-(J1-Pin_2)
+  ring_gap=0.000mm drill_gap=0.009mm Q7.5(Net-(J1-Pin_2)) <-> via(8.97,66.00) net=Net-(J1-Pin_2)
+  ring_gap=0.000mm drill_gap=0.017mm Q7.5(Net-(J1-Pin_2)) <-> via(10.00,62.68) net=Net-(J1-Pin_2)
+  ring_gap=0.000mm drill_gap=0.017mm Q7.5(Net-(J1-Pin_2)) <-> via(13.60,62.68) net=Net-(J1-Pin_2)
+  ring_gap=0.100mm drill_gap=0.250mm D3.2(GND) <-> via(41.50,14.75) net=GND
+  ring_gap=0.100mm drill_gap=0.250mm D3.2(GND) <-> via(42.50,14.75) net=GND
+  ring_gap=0.100mm drill_gap=0.250mm D3.2(GND) <-> via(43.30,14.75) net=GND
+  ring_gap=0.213mm drill_gap=0.313mm Q3.5(VBUS) <-> via(44.90,59.45) net=Net-(J3-Pin_1)
+  ring_gap=0.253mm drill_gap=0.403mm Q7.5(Net-(J1-Pin_2)) <-> via(10.90,62.68) net=Net-(J1-Pin_2)
+  ring_gap=0.260mm drill_gap=0.360mm D8.1(Net-(D8-K)) <-> via(42.70,29.30) net=Net-(J3-Pin_1)
+  ring_gap=0.263mm drill_gap=0.363mm D7.1(Net-(D7-K)) <-> via(33.20,33.60) net=GND
+  ring_gap=0.267mm drill_gap=0.367mm Q3.4(Net-(Q3-G)) <-> via(44.90,59.45) net=Net-(J3-Pin_1)
+  ring_gap=0.316mm drill_gap=0.415mm D8.1(Net-(D8-K)) <-> via(41.40,31.10) net=Net-(U2-SNB)
+  ring_gap=0.330mm drill_gap=0.430mm D1.1(VBUS) <-> via(22.80,42.78) net=GND
+  ring_gap=0.342mm drill_gap=0.492mm Q7.5(Net-(J1-Pin_2)) <-> via(11.80,62.68) net=Net-(J1-Pin_2)
+  ring_gap=0.342mm drill_gap=0.492mm Q7.5(Net-(J1-Pin_2)) <-> via(12.70,62.68) net=Net-(J1-Pin_2)
+  ring_gap=0.345mm drill_gap=0.495mm Q7.5(Net-(J1-Pin_2)) <-> via(8.97,64.00) net=Net-(J1-Pin_2)
+  ring_gap=0.345mm drill_gap=0.495mm Q7.5(Net-(J1-Pin_2)) <-> via(8.97,65.00) net=Net-(J1-Pin_2)
+  ring_gap=0.350mm drill_gap=0.500mm D1.2(GND) <-> via(24.50,35.95) net=GND
+  ring_gap=0.350mm drill_gap=0.500mm D1.2(GND) <-> via(24.50,36.90) net=GND
+
+Track widths summary:
+  width=0.200mm: 1668 segs, total=1800.8mm, top nets=[('/パワー段/NTC_A', 68), ('/パワー段/NTC_B', 68), ('GND', 57), ('/パワー段/DRV_NFAULT', 50), ('Net-(U2-SOC)', 49)]
+  width=0.250mm: 220 segs, total=307.9mm, top nets=[('GND', 47), ('Net-(Q1-G)', 31), ('Net-(J2-Pin_1)', 24), ('Net-(D7-K)', 15), ('Net-(D8-K)', 14)]
+  width=0.280mm: 4 segs, total=4.4mm, top nets=[('VBUS', 4)]
+  width=0.300mm: 7 segs, total=8.5mm, top nets=[('+3V3', 4), ('GND_ISO', 3)]
+  width=0.400mm: 92 segs, total=116.1mm, top nets=[('+5V', 57), ('Net-(U10-IN)', 22), ('Net-(U1-EN)', 8), ('/制御 (MCU・CAN・エンコーダ)/SWD_5V', 5)]
+  width=0.500mm: 9 segs, total=13.7mm, top nets=[('GND', 9)]
+  width=0.900mm: 6 segs, total=10.6mm, top nets=[('Net-(C52-Pad1)', 1), ('Net-(C53-Pad1)', 1), ('Net-(C54-Pad1)', 1), ('Net-(C51-Pad1)', 1), ('Net-(C55-Pad1)', 1)]
+
+Zone filled areas (mm^2) per layer:
+  +3V3                     : F=   0.0, In1=   0.0, In2=2217.4, B=   0.0, Sum= 2217.4
+  +5V                      : F=  20.1, In1=   0.0, In2=   0.0, B=   0.0, Sum=   20.1
+  GND                      : F=2894.2, In1=4689.8, In2=1382.1, B=3747.1, Sum=12713.2
+  GND_ISO                  : F= 592.8, In1= 735.8, In2= 735.7, B= 695.1, Sum= 2759.4
+  Net-(C45-Pad2)           : F=  26.5, In1=   0.0, In2=   0.0, B=   0.0, Sum=   26.5
+  Net-(C46-Pad2)           : F=  26.1, In1=   0.0, In2=   0.0, B=   0.0, Sum=   26.1
+  Net-(C47-Pad2)           : F=  26.5, In1=   0.0, In2=   0.0, B=   0.0, Sum=   26.5
+  Net-(D3-K)               : F=  22.9, In1=   0.0, In2=   0.0, B=   0.0, Sum=   22.9
+  Net-(J1-Pin_2)           : F= 141.9, In1= 157.7, In2= 155.0, B= 157.7, Sum=  612.3
+  Net-(J2-Pin_1)           : F= 113.2, In1=  42.8, In2=  42.8, B=  84.6, Sum=  283.4
+  Net-(J3-Pin_1)           : F= 115.4, In1=  42.8, In2=  42.8, B=  86.7, Sum=  287.8
+  Net-(J4-Pin_1)           : F= 113.4, In1=  42.8, In2=  42.8, B=  84.6, Sum=  283.6
+  VBUS                     : F= 436.9, In1=   0.0, In2= 666.8, B= 348.2, Sum= 1451.9
+
+Detailed trace & via dump for target nets:
+  Net-(J1-Pin_2)      : len=  0.00mm, widths=[], layers=[], vias=25 [(4.8, 63.44), (10.9, 62.68), (9.0, 62.4), (8.97, 67.0), (12.7, 62.68), (7.2, 63.44), (8.97, 65.0), (11.8, 62.68), (13.6, 62.68), (7.8, 62.4), (6.6, 64.48), (8.4, 63.44)]
+  Net-(D10-K)         : len=  4.30mm, widths=[0.25], layers=['F.Cu'], vias=0 []
+  Net-(D7-K)          : len= 43.41mm, widths=[0.2, 0.25], layers=['B.Cu', 'F.Cu'], vias=4 [(26.9, 44.0), (21.05, 55.8), (38.6, 27.1), (35.8, 29.8)]
+  Net-(D8-K)          : len= 37.97mm, widths=[0.2, 0.25], layers=['B.Cu', 'F.Cu'], vias=3 [(35.15, 53.85), (43.6, 31.4), (44.3, 44.0)]
+  Net-(D9-K)          : len= 43.11mm, widths=[0.2, 0.25], layers=['B.Cu', 'F.Cu'], vias=4 [(45.4, 31.3), (45.3, 29.1), (57.85, 55.8), (49.5, 35.0)]
+  Net-(Q1-G)          : len= 53.20mm, widths=[0.2, 0.25], layers=['B.Cu', 'F.Cu'], vias=2 [(18.8, 61.6), (38.3, 26.3)]
+  Net-(Q3-G)          : len= 36.07mm, widths=[0.2, 0.25], layers=['B.Cu', 'F.Cu'], vias=2 [(45.5, 43.2), (45.5, 61.6)]
+  Net-(Q5-G)          : len= 48.98mm, widths=[0.2, 0.25], layers=['B.Cu', 'F.Cu'], vias=2 [(60.3, 43.9), (55.6, 61.6)]
+  Net-(U2-SPA)        : len= 33.75mm, widths=[0.2], layers=['B.Cu', 'F.Cu'], vias=2 [(26.5, 49.35), (28.2, 43.2)]
+  Net-(U2-SNA)        : len= 34.44mm, widths=[0.2], layers=['B.Cu', 'F.Cu'], vias=2 [(26.5, 52.25), (40.0, 27.3)]
+  Net-(U2-SPB)        : len= 34.41mm, widths=[0.2], layers=['B.Cu', 'F.Cu'], vias=2 [(34.5, 52.25), (41.5, 28.4)]
+  Net-(U2-SNB)        : len= 32.22mm, widths=[0.2], layers=['B.Cu', 'F.Cu'], vias=3 [(41.4, 31.1), (42.4, 43.5), (34.5, 49.35)]
+  Net-(U2-SPC)        : len= 35.20mm, widths=[0.2], layers=['B.Cu', 'F.Cu'], vias=2 [(45.3, 28.4), (63.3, 49.35)]
+  Net-(U2-SNC)        : len= 38.59mm, widths=[0.2], layers=['B.Cu', 'F.Cu'], vias=4 [(63.3, 52.25), (53.5, 30.4), (55.5, 30.6), (46.1, 28.5)]
+  Net-(U2-VDRAIN)     : len= 24.01mm, widths=[0.2], layers=['B.Cu', 'F.Cu'], vias=2 [(39.9, 32.3), (39.7, 24.4)]
+  Net-(U2-VCP)        : len=  7.08mm, widths=[0.2, 0.25], layers=['F.Cu'], vias=0 []
+  Net-(U2-CPH)        : len=  3.50mm, widths=[0.25], layers=['F.Cu'], vias=0 []
+  Net-(U2-CPL)        : len=  3.79mm, widths=[0.25], layers=['F.Cu'], vias=0 []
+  Net-(U2-DVDD)       : len= 23.12mm, widths=[0.2], layers=['F.Cu'], vias=0 []
+  Net-(D3-K)          : len=  1.45mm, widths=[0.25], layers=['F.Cu'], vias=0 []
+  Net-(U2-CB)         : len=  0.80mm, widths=[0.25], layers=['F.Cu'], vias=0 []
+  Net-(U2-FB)         : len=  1.90mm, widths=[0.2], layers=['F.Cu'], vias=0 []
+  Net-(U2-nSHDN)      : len=  6.58mm, widths=[0.2], layers=['B.Cu', 'F.Cu'], vias=2 [(39.7, 20.3), (40.2, 17.7)]
+  +5V                 : len= 88.73mm, widths=[0.2, 0.4], layers=['B.Cu', 'F.Cu'], vias=2 [(79.7, 21.6), (79.7, 18.9)]
+  Net-(U1-EN)         : len=  4.47mm, widths=[0.4], layers=['F.Cu'], vias=0 []
+  Net-(U10-IN)        : len= 36.75mm, widths=[0.2, 0.4], layers=['B.Cu', 'F.Cu'], vias=4 [(11.1, 24.6), (11.1, 30.9), (10.7, 17.2), (11.5, 16.4)]
+  Net-(U10-OUT)       : len= 20.54mm, widths=[0.2], layers=['B.Cu', 'F.Cu'], vias=2 [(25.6, 13.3), (26.7, 16.4)]
+  GND_ISO             : len=  2.99mm, widths=[0.3], layers=['F.Cu'], vias=8 [(16.6, 7.95), (18.9, 15.6), (17.8, 7.95), (14.2, 7.95), (11.8, 24.9), (13.0, 7.95), (25.95, 14.49), (15.4, 7.95)]

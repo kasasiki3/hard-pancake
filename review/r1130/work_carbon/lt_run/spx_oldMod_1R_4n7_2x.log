@@ -1,0 +1,30 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\spx_oldMod_1R_4n7_2x.cir
+Start Time: Mon Nov 30 10:35:25 2026
+Options:reltol=1e-3 abstol=1e-6 vntol=1e-4 cshunt=1e-15
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+abstol = 1e-06
+volttol = 0.0001
+WARNING: Node gha is floating.
+
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+Total elapsed time: 1.168 seconds.
+Total iterations: 121529
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\spx_oldMod_1R_4n7_2x.cir
+
+sp_min: MIN(V(sp))=-1.66675937176 FROM 1e-06 TO 1.2e-05
+sw_min: MIN(V(sw))=-5.98921012878 FROM 1e-06 TO 1.2e-05
+vdsl_pk: MAX(V(dli,sli))=29.1309747696 FROM 1e-06 TO 1.2e-05
+t_sp_lt1v_ns: INTEG(if(V(sp)<-1.0, 1e9, 0))=12.9 FROM 1e-06 TO 1.2e-05
+t_sp_lt3v_ns: INTEG(if(V(sp)<-3.0, 1e9, 0))=0 FROM 1e-06 TO 1.2e-05
+t_sw_lt5v_ns: INTEG(if(V(sw)<-5.0, 1e9, 0))=7.91999999998 FROM 1e-06 TO 1.2e-05
+t_sw_lt7v_ns: INTEG(if(V(sw)<-7.0, 1e9, 0))=0 FROM 1e-06 TO 1.2e-05

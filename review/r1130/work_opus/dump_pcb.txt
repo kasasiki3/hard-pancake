@@ -1,0 +1,248 @@
+== design settings
+min track 0.2 min via 0.5 min drill 0.3 min clearance 0.0 hole-to-hole 0.25 copper-edge 0.5 min annular 0.1
+== zones
+Net-(C47-Pad2)               F.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(58.2,49.6)-(60.6,51.7) filled=5.0mm2 keepout=False
+GND                          F.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(64.0,48.9)-(68.3,53.0) filled=17.8mm2 keepout=False
+Net-(J3-Pin_1)               F.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(33.9,59.5)-(46.5,63.6) filled=42.3mm2 keepout=False
+Net-(J3-Pin_1)               F.Cu                     pri=6 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(46.3,59.5)-(48.8,60.9) filled=3.5mm2 keepout=False
+Net-(J2-Pin_1)               F.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(21.2,56.2)-(27.1,59.5) filled=19.5mm2 keepout=False
+Net-(J4-Pin_1)               F.Cu                     pri=6 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(49.0,59.5)-(51.5,60.9) filled=3.5mm2 keepout=False
+GND_ISO                      F.Cu                     pri=0 clr=0.20 minw=0.20 pad=1 th_gap=0.25 spoke=0.40 bbox=(0.5,0.5)-(29.5,38.0) filled=592.8mm2 keepout=False
+Net-(J2-Pin_1)               F.Cu                     pri=7 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(26.9,59.9)-(29.4,61.7) filled=4.5mm2 keepout=False
+VBUS                         F.Cu                     pri=6 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(37.7,18.2)-(42.0,20.9) filled=5.7mm2 keepout=False
+VBUS                         F.Cu                     pri=3 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(0.8,46.0)-(70.6,53.7) filled=212.9mm2 keepout=False
++5V                          F.Cu                     pri=6 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(49.2,8.2)-(52.8,13.8) filled=20.1mm2 keepout=False
+VBUS                         F.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(12.3,48.6)-(20.6,54.6) filled=49.5mm2 keepout=False
+GND                          F.Cu                     pri=3 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(27.1,52.9)-(33.9,56.0) filled=12.6mm2 keepout=False
+Net-(J4-Pin_1)               F.Cu                     pri=8 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(54.2,63.4)-(61.0,69.7) filled=42.8mm2 keepout=False
+GND                          F.Cu                     pri=0 clr=0.20 minw=0.20 pad=1 th_gap=0.25 spoke=0.40 bbox=(0.5,0.5)-(91.5,72.5) filled=2794.4mm2 keepout=False
+Net-(J2-Pin_1)               F.Cu                     pri=8 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(17.4,63.4)-(24.2,69.7) filled=42.8mm2 keepout=False
+Net-(J2-Pin_1)               F.Cu                     pri=6 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(12.2,59.5)-(14.7,60.9) filled=3.5mm2 keepout=False
+Net-(C45-Pad2)               F.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(21.4,49.6)-(23.8,51.7) filled=5.0mm2 keepout=False
+Net-(J4-Pin_1)               F.Cu                     pri=7 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(63.7,59.9)-(66.2,61.7) filled=4.5mm2 keepout=False
+VBUS                         F.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(45.5,43.7)-(52.3,46.3) filled=17.7mm2 keepout=False
+Net-(C46-Pad2)               F.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(35.1,51.6)-(39.6,55.6) filled=16.6mm2 keepout=False
+Net-(C45-Pad2)               F.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(21.4,51.6)-(25.9,55.6) filled=15.7mm2 keepout=False
+Net-(J2-Pin_1)               F.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(14.5,59.5)-(27.1,63.6) filled=42.9mm2 keepout=False
+Net-(C46-Pad2)               F.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(32.2,54.0)-(34.1,55.3) filled=2.3mm2 keepout=False
+VBUS                         F.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(69.5,48.4)-(70.5,50.5) filled=2.2mm2 keepout=False
+Net-(C45-Pad2)               F.Cu                     pri=6 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(25.7,53.0)-(27.0,55.6) filled=3.4mm2 keepout=False
+Net-(C47-Pad2)               F.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(63.7,54.0)-(65.6,55.3) filled=2.3mm2 keepout=False
+GND                          F.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(37.7,14.3)-(43.6,17.1) filled=16.5mm2 keepout=False
+VBUS                         F.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(62.9,43.7)-(69.7,46.3) filled=17.7mm2 keepout=False
+Net-(J4-Pin_1)               F.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(58.0,56.2)-(63.9,59.5) filled=19.5mm2 keepout=False
+Net-(C47-Pad2)               F.Cu                     pri=6 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(62.5,53.0)-(63.8,55.6) filled=3.4mm2 keepout=False
+GND                          F.Cu                     pri=7 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(8.6,68.2)-(13.3,72.6) filled=20.1mm2 keepout=False
+Net-(D3-K)                   F.Cu                     pri=6 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(42.4,8.2)-(47.6,20.9) filled=22.9mm2 keepout=False
+VBUS                         F.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(28.1,43.7)-(34.9,46.3) filled=17.7mm2 keepout=False
+GND                          F.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(65.8,52.9)-(68.3,55.0) filled=5.5mm2 keepout=False
+Net-(J3-Pin_1)               F.Cu                     pri=9 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(33.9,63.0)-(35.8,64.5) filled=2.8mm2 keepout=False
+Net-(C46-Pad2)               F.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(37.2,49.6)-(39.6,51.7) filled=5.0mm2 keepout=False
+Net-(C47-Pad2)               F.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(58.2,51.6)-(62.6,55.6) filled=15.7mm2 keepout=False
+VBUS                         F.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(20.6,39.7)-(24.8,42.2) filled=10.5mm2 keepout=False
+VBUS                         F.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(40.5,48.6)-(57.4,54.6) filled=101.0mm2 keepout=False
+GND                          F.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(27.1,48.9)-(33.9,53.0) filled=27.5mm2 keepout=False
+Net-(J1-Pin_2)               F.Cu                     pri=7 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(0.8,53.9)-(14.4,67.8) filled=141.9mm2 keepout=False
+Net-(C46-Pad2)               F.Cu                     pri=6 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(34.0,53.0)-(35.3,55.6) filled=2.1mm2 keepout=False
+Net-(J3-Pin_1)               F.Cu                     pri=8 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(36.8,63.4)-(43.6,69.7) filled=42.8mm2 keepout=False
+Net-(C45-Pad2)               F.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(26.9,54.0)-(28.8,55.3) filled=2.3mm2 keepout=False
+Net-(J4-Pin_1)               F.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(51.3,59.5)-(63.9,63.6) filled=43.1mm2 keepout=False
+Net-(J3-Pin_1)               F.Cu                     pri=7 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(31.6,59.9)-(34.1,61.7) filled=4.5mm2 keepout=False
+VBUS                         F.Cu                     pri=6 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(46.0,54.3)-(47.1,56.0) filled=1.9mm2 keepout=False
+Net-(J3-Pin_1)               F.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(33.9,56.2)-(39.8,59.5) filled=19.5mm2 keepout=False
+Net-(J3-Pin_1)               B.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(33.9,56.0)-(39.8,62.0) filled=35.1mm2 keepout=False
+VBUS                         B.Cu                     pri=3 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(0.8,44.0)-(22.6,53.7) filled=132.0mm2 keepout=False
+GND                          B.Cu                     pri=0 clr=0.20 minw=0.20 pad=1 th_gap=0.25 spoke=0.40 bbox=(0.5,0.5)-(91.5,72.5) filled=3747.1mm2 keepout=False
+Net-(J2-Pin_1)               B.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(17.4,63.4)-(24.2,69.7) filled=42.6mm2 keepout=False
+VBUS                         B.Cu                     pri=3 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(29.8,42.2)-(32.2,52.2) filled=24.0mm2 keepout=False
+Net-(J4-Pin_1)               B.Cu                     pri=6 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(59.6,62.0)-(63.9,63.6) filled=7.0mm2 keepout=False
+Net-(J1-Pin_2)               B.Cu                     pri=7 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(0.8,54.0)-(14.0,67.8) filled=157.7mm2 keepout=False
+Net-(J2-Pin_1)               B.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(21.2,56.0)-(27.1,62.0) filled=35.0mm2 keepout=False
+GND_ISO                      B.Cu                     pri=0 clr=0.20 minw=0.20 pad=1 th_gap=0.25 spoke=0.40 bbox=(0.5,0.5)-(29.5,38.0) filled=695.1mm2 keepout=False
+VBUS                         B.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(46.0,53.6)-(51.4,59.4) filled=30.8mm2 keepout=False
+Net-(J4-Pin_1)               B.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(58.0,56.0)-(63.9,62.0) filled=35.0mm2 keepout=False
+Net-(J3-Pin_1)               B.Cu                     pri=6 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(33.9,62.0)-(38.2,63.6) filled=5.1mm2 keepout=False
+VBUS                         B.Cu                     pri=3 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(46.0,42.2)-(55.5,53.7) filled=101.6mm2 keepout=False
+Net-(J4-Pin_1)               B.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(54.2,63.4)-(61.0,69.7) filled=42.6mm2 keepout=False
+VBUS                         B.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(14.5,52.3)-(18.8,59.4) filled=30.2mm2 keepout=False
+Net-(J3-Pin_1)               B.Cu                     pri=5 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(36.8,63.4)-(43.6,69.7) filled=42.0mm2 keepout=False
+Net-(J2-Pin_1)               B.Cu                     pri=6 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(22.8,62.0)-(27.1,63.6) filled=7.0mm2 keepout=False
+Net-(J3-Pin_1)               B.Cu                     pri=7 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(38.9,61.9)-(41.5,63.6) filled=4.6mm2 keepout=False
+VBUS                         B.Cu                     pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(51.3,52.3)-(55.5,59.4) filled=29.6mm2 keepout=False
+Net-(J2-Pin_1)               In1.Cu                   pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(17.4,63.4)-(24.2,69.7) filled=42.8mm2 keepout=False
+Net-(J1-Pin_2)               In1.Cu                   pri=7 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(0.8,54.0)-(14.0,67.8) filled=157.7mm2 keepout=False
+Net-(J4-Pin_1)               In1.Cu                   pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(54.2,63.4)-(61.0,69.7) filled=42.8mm2 keepout=False
+Net-(J3-Pin_1)               In1.Cu                   pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(36.8,63.4)-(43.6,69.7) filled=42.8mm2 keepout=False
+GND                          In1.Cu                   pri=0 clr=0.20 minw=0.20 pad=1 th_gap=0.25 spoke=0.40 bbox=(0.5,0.5)-(91.5,72.5) filled=4689.8mm2 keepout=False
+GND_ISO                      In1.Cu                   pri=0 clr=0.20 minw=0.20 pad=1 th_gap=0.25 spoke=0.40 bbox=(0.5,0.5)-(29.5,38.0) filled=735.8mm2 keepout=False
+GND                          In2.Cu                   pri=2 clr=0.25 minw=0.20 pad=1 th_gap=0.25 spoke=0.40 bbox=(36.7,24.0)-(41.8,33.4) filled=20.0mm2 keepout=False
+Net-(J2-Pin_1)               In2.Cu                   pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(17.4,63.4)-(24.2,69.7) filled=42.8mm2 keepout=False
+GND_ISO                      In2.Cu                   pri=0 clr=0.20 minw=0.20 pad=1 th_gap=0.25 spoke=0.40 bbox=(0.5,0.5)-(29.5,38.0) filled=735.7mm2 keepout=False
+Net-(J3-Pin_1)               In2.Cu                   pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(36.8,63.4)-(43.6,69.7) filled=42.8mm2 keepout=False
+GND                          In2.Cu                   pri=1 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(0.8,54.0)-(64.0,72.2) filled=739.9mm2 keepout=False
+Net-(J1-Pin_2)               In2.Cu                   pri=7 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(0.8,54.0)-(14.0,67.8) filled=155.0mm2 keepout=False
+GND                          In2.Cu                   pri=2 clr=0.25 minw=0.20 pad=1 th_gap=0.25 spoke=0.40 bbox=(19.0,27.2)-(46.1,55.0) filled=164.2mm2 keepout=False
+GND                          In2.Cu                   pri=1 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(41.4,28.0)-(70.8,40.6) filled=358.0mm2 keepout=False
+GND                          In2.Cu                   pri=2 clr=0.25 minw=0.20 pad=1 th_gap=0.25 spoke=0.40 bbox=(55.8,41.0)-(64.6,55.0) filled=71.2mm2 keepout=False
++3V3                         In2.Cu                   pri=1 clr=0.25 minw=0.20 pad=1 th_gap=0.25 spoke=0.40 bbox=(33.8,1.0)-(91.0,72.0) filled=2217.4mm2 keepout=False
+Net-(J4-Pin_1)               In2.Cu                   pri=4 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(54.2,63.4)-(61.0,69.7) filled=42.8mm2 keepout=False
+VBUS                         In2.Cu                   pri=1 clr=0.25 minw=0.20 pad=2 th_gap=0.25 spoke=0.40 bbox=(0.8,17.0)-(70.6,54.2) filled=666.8mm2 keepout=False
+GND                          In2.Cu                   pri=2 clr=0.25 minw=0.20 pad=1 th_gap=0.25 spoke=0.40 bbox=(33.9,41.0)-(43.6,52.9) filled=28.9mm2 keepout=False
+== vias
+136 ('GND', 0.3, 0.6)
+102 ('GND', 0.3, 0.5)
+58 ('VBUS', 0.3, 0.5)
+53 ('VBUS', 0.3, 0.6)
+29 ('+3V3', 0.3, 0.5)
+25 ('Net-(J1-Pin_2)', 0.3, 0.6)
+9 ('Net-(J3-Pin_1)', 0.3, 0.5)
+9 ('/パワー段/NTC_A', 0.3, 0.5)
+9 ('/パワー段/NTC_SENSE', 0.3, 0.5)
+8 ('Net-(J2-Pin_1)', 0.3, 0.5)
+8 ('Net-(J4-Pin_1)', 0.3, 0.5)
+8 ('/パワー段/NTC_B', 0.3, 0.5)
+7 ('Net-(U2-SOA)', 0.3, 0.5)
+5 ('GND_ISO', 0.3, 0.6)
+4 ('Net-(D7-K)', 0.3, 0.5)
+4 ('Net-(D9-K)', 0.3, 0.5)
+4 ('Net-(U2-SNC)', 0.3, 0.5)
+4 ('Net-(U10-IN)', 0.3, 0.5)
+4 ('Net-(U3-PA12)', 0.3, 0.5)
+3 ('GND_ISO', 0.3, 0.5)
+3 ('Net-(U2-SNB)', 0.3, 0.5)
+3 ('Net-(D8-K)', 0.3, 0.5)
+3 ('/制御 (MCU・CAN・エンコーダ)/VBUS_SENSE', 0.3, 0.5)
+2 ('Net-(U10-OUT)', 0.3, 0.5)
+2 ('/パワー段/DRV_NFAULT', 0.3, 0.5)
+2 ('Net-(U2-SPC)', 0.3, 0.5)
+2 ('Net-(U2-VDRAIN)', 0.3, 0.5)
+2 ('Net-(Q1-G)', 0.3, 0.5)
+2 ('Net-(U2-SPA)', 0.3, 0.5)
+2 ('Net-(U2-SNA)', 0.3, 0.5)
+2 ('Net-(U2-SPB)', 0.3, 0.5)
+2 ('Net-(Q3-G)', 0.3, 0.5)
+2 ('Net-(Q5-G)', 0.3, 0.5)
+2 ('Net-(U2-SOC)', 0.3, 0.5)
+2 ('Net-(U2-SOB)', 0.3, 0.5)
+2 ('/パワー段/DRV_EN', 0.3, 0.5)
+2 ('/パワー段/DRV_CAL', 0.3, 0.5)
+2 ('/パワー段/PWM_AL', 0.3, 0.5)
+2 ('/パワー段/PWM_BH', 0.3, 0.5)
+2 ('/パワー段/PWM_CH', 0.3, 0.5)
+2 ('/パワー段/PWM_CL', 0.3, 0.5)
+2 ('Net-(U2-nSHDN)', 0.3, 0.5)
+2 ('+5V', 0.3, 0.5)
+2 ('Net-(J5-Pin_4)', 0.3, 0.5)
+2 ('Net-(J5-Pin_6)', 0.3, 0.5)
+2 ('Net-(U3-PB3)', 0.3, 0.5)
+2 ('Net-(U3-PB4)', 0.3, 0.5)
+2 ('Net-(U3-PA11)', 0.3, 0.5)
+2 ('Net-(U3-PB5)', 0.3, 0.5)
+2 ('Net-(U3-PA5)', 0.3, 0.5)
+2 ('Net-(U3-PA4)', 0.3, 0.5)
+2 ('Net-(U3-PA6)', 0.3, 0.5)
+2 ('Net-(U3-PB9)', 0.3, 0.5)
+1 ('Net-(JP3-B)', 0.3, 0.5)
+1 ('Net-(JP4-A)', 0.3, 0.5)
+1 ('Net-(J7-Pin_2)', 0.3, 0.5)
+1 ('Net-(J7-Pin_3)', 0.3, 0.5)
+1 ('Net-(J7-Pin_4)', 0.3, 0.5)
+1 ('Net-(JP2-B)', 0.3, 0.5)
+== tracks min width per net
++3V3                                     n=  41 widths={0.2: 27, 0.25: 10, 0.3: 4} len=24.0
++5V                                      n=  67 widths={0.2: 10, 0.4: 57} len=88.7
+/パワー段/DRV_CAL                            n=  31 widths={0.2: 31} len=17.8
+/パワー段/DRV_EN                             n=  41 widths={0.2: 41} len=18.5
+/パワー段/DRV_NFAULT                         n=  50 widths={0.2: 50} len=28.0
+/パワー段/ISENSE_A                           n=   7 widths={0.2: 7} len=6.3
+/パワー段/ISENSE_B                           n=   9 widths={0.2: 9} len=3.3
+/パワー段/ISENSE_C                           n=  17 widths={0.2: 17} len=4.0
+/パワー段/NTC_A                              n=  68 widths={0.2: 68} len=135.0
+/パワー段/NTC_B                              n=  68 widths={0.2: 68} len=122.5
+/パワー段/NTC_SENSE                          n=  47 widths={0.2: 47} len=95.9
+/パワー段/PWM_AH                             n=  21 widths={0.2: 21} len=10.3
+/パワー段/PWM_AL                             n=  28 widths={0.2: 28} len=12.2
+/パワー段/PWM_BH                             n=  21 widths={0.2: 21} len=11.5
+/パワー段/PWM_BL                             n=  26 widths={0.2: 26} len=13.4
+/パワー段/PWM_CH                             n=  20 widths={0.2: 20} len=12.8
+/パワー段/PWM_CL                             n=  22 widths={0.2: 22} len=13.6
+/制御 (MCU・CAN・エンコーダ)/SWD_5V               n=   5 widths={0.4: 5} len=16.2
+/制御 (MCU・CAN・エンコーダ)/VBUS_SENSE           n=  34 widths={0.2: 34} len=44.5
+GND                                      n= 113 widths={0.25: 47, 0.5: 9, 0.2: 57} len=82.9
+GND_ISO                                  n=   3 widths={0.3: 3} len=3.0
+Net-(C44-Pad1)                           n=   4 widths={0.2: 4} len=3.5
+Net-(C51-Pad1)                           n=   1 widths={0.9: 1} len=1.9
+Net-(C52-Pad1)                           n=   1 widths={0.9: 1} len=1.7
+Net-(C53-Pad1)                           n=   1 widths={0.9: 1} len=1.9
+Net-(C54-Pad1)                           n=   1 widths={0.9: 1} len=1.7
+Net-(C55-Pad1)                           n=   1 widths={0.9: 1} len=1.9
+Net-(C56-Pad1)                           n=   1 widths={0.9: 1} len=1.7
+Net-(D10-K)                              n=   5 widths={0.25: 5} len=4.3
+Net-(D3-K)                               n=   1 widths={0.25: 1} len=1.4
+Net-(D4-A)                               n=   6 widths={0.2: 6} len=5.9
+Net-(D5-A)                               n=   1 widths={0.2: 1} len=1.5
+Net-(D7-K)                               n=  30 widths={0.2: 15, 0.25: 15} len=43.4
+Net-(D8-K)                               n=  16 widths={0.25: 14, 0.2: 2} len=38.0
+Net-(D9-K)                               n=  32 widths={0.25: 12, 0.2: 20} len=43.1
+Net-(J2-Pin_1)                           n=  37 widths={0.25: 24, 0.2: 13} len=47.3
+Net-(J3-Pin_1)                           n=  14 widths={0.25: 11, 0.2: 3} len=34.2
+Net-(J4-Pin_1)                           n=  20 widths={0.2: 12, 0.25: 8} len=45.9
+Net-(J5-Pin_4)                           n=  10 widths={0.2: 10} len=12.8
+Net-(J5-Pin_5)                           n=  20 widths={0.2: 20} len=18.3
+Net-(J5-Pin_6)                           n=  11 widths={0.2: 11} len=11.4
+Net-(J6-Pin_4)                           n=   9 widths={0.2: 9} len=10.3
+Net-(J6-Pin_5)                           n=  12 widths={0.2: 12} len=10.5
+Net-(J6-Pin_6)                           n=  13 widths={0.2: 13} len=11.4
+Net-(J7-Pin_2)                           n=  22 widths={0.2: 22} len=21.3
+Net-(J7-Pin_3)                           n=  25 widths={0.2: 25} len=22.3
+Net-(J7-Pin_4)                           n=  32 widths={0.2: 32} len=38.7
+Net-(JP1-A)                              n=  18 widths={0.2: 18} len=18.6
+Net-(JP1-B)                              n=   4 widths={0.2: 4} len=3.3
+Net-(JP2-A)                              n=   4 widths={0.2: 4} len=3.6
+Net-(JP2-B)                              n=  29 widths={0.2: 29} len=23.4
+Net-(JP3-A)                              n=  31 widths={0.2: 31} len=27.7
+Net-(JP3-B)                              n=  32 widths={0.2: 32} len=35.7
+Net-(JP4-A)                              n=  20 widths={0.2: 20} len=25.7
+Net-(JP4-B)                              n=  18 widths={0.2: 18} len=30.1
+Net-(Q1-G)                               n=  45 widths={0.25: 31, 0.2: 14} len=53.2
+Net-(Q3-G)                               n=  16 widths={0.25: 11, 0.2: 5} len=36.1
+Net-(Q5-G)                               n=  29 widths={0.2: 18, 0.25: 11} len=49.0
+Net-(R24-Pad1)                           n=   2 widths={0.2: 2} len=3.0
+Net-(R25-Pad1)                           n=   6 widths={0.2: 6} len=4.2
+Net-(R26-Pad1)                           n=   4 widths={0.2: 4} len=2.5
+Net-(U1-EN)                              n=   8 widths={0.4: 8} len=4.5
+Net-(U10-IN)                             n=  28 widths={0.4: 22, 0.2: 6} len=36.8
+Net-(U10-OUT)                            n=  12 widths={0.2: 12} len=20.5
+Net-(U2-CB)                              n=   1 widths={0.25: 1} len=0.8
+Net-(U2-CPH)                             n=   1 widths={0.25: 1} len=3.5
+Net-(U2-CPL)                             n=  10 widths={0.25: 10} len=3.8
+Net-(U2-DVDD)                            n=  24 widths={0.2: 24} len=23.1
+Net-(U2-FB)                              n=   2 widths={0.2: 2} len=1.9
+Net-(U2-IDRIVE)                          n=   1 widths={0.2: 1} len=2.3
+Net-(U2-SNA)                             n=  21 widths={0.2: 21} len=34.4
+Net-(U2-SNB)                             n=  13 widths={0.2: 13} len=32.2
+Net-(U2-SNC)                             n=  35 widths={0.2: 35} len=38.6
+Net-(U2-SOA)                             n=  33 widths={0.2: 33} len=31.1
+Net-(U2-SOB)                             n=  45 widths={0.2: 45} len=33.4
+Net-(U2-SOC)                             n=  49 widths={0.2: 49} len=34.9
+Net-(U2-SPA)                             n=  27 widths={0.2: 27} len=33.8
+Net-(U2-SPB)                             n=  16 widths={0.2: 16} len=34.4
+Net-(U2-SPC)                             n=  30 widths={0.2: 30} len=35.2
+Net-(U2-VCP)                             n=  10 widths={0.25: 5, 0.2: 5} len=7.1
+Net-(U2-VDRAIN)                          n=  21 widths={0.2: 21} len=24.0
+Net-(U2-VDS)                             n=   5 widths={0.2: 5} len=2.5
+Net-(U2-nSHDN)                           n=   9 widths={0.2: 9} len=6.6
+Net-(U3-PA11)                            n=  44 widths={0.2: 44} len=35.3
+Net-(U3-PA12)                            n=  33 widths={0.2: 33} len=27.1
+Net-(U3-PA4)                             n=  19 widths={0.2: 19} len=17.5
+Net-(U3-PA5)                             n=  26 widths={0.2: 26} len=28.4
+Net-(U3-PA6)                             n=  23 widths={0.2: 23} len=18.1
+Net-(U3-PB10)                            n=  25 widths={0.2: 25} len=26.9
+Net-(U3-PB3)                             n=  24 widths={0.2: 24} len=34.1
+Net-(U3-PB4)                             n=  30 widths={0.2: 30} len=31.1
+Net-(U3-PB5)                             n=  11 widths={0.2: 11} len=33.2
+Net-(U3-PB8)                             n=   5 widths={0.2: 5} len=1.1
+Net-(U3-PB9)                             n=  22 widths={0.2: 22} len=20.6
+Net-(U3-PF0)                             n=   8 widths={0.2: 8} len=4.6
+Net-(U3-PF1)                             n=   3 widths={0.2: 3} len=2.4
+VBUS                                     n=   9 widths={0.25: 3, 0.2: 2, 0.28: 4} len=19.4

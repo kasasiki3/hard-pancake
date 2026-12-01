@@ -34,6 +34,29 @@ tracks = list(b.GetTracks())
 for t in tracks:
     if t.Type() == pcbnew.PCB_TRACE_T and re.fullmatch(r"Net-\(C5[1-6]-Pad1\)", t.GetNetname()):
         t.SetWidth(MM(0.9))
+# 迷路法の切り口に残る0.15mm以下の行き止まりの線（片方の端が何にもつながらない）を消す（2026-11-29、JP4-Bに0.1mmが残った）
+def _touch(net, pt, me):
+    for t in tracks:
+        if t is me or t.GetNetname() != net:
+            continue
+        if t.Type() == pcbnew.PCB_VIA_T:
+            if (t.GetPosition() - pt).EuclideanNorm() <= t.GetWidth(pcbnew.F_Cu) / 2:
+                return True
+        elif t.GetLayer() == me.GetLayer() and (t.GetStart() == pt or t.GetEnd() == pt):
+            return True
+    for f in b.Footprints():
+        for pd in f.Pads():
+            if pd.GetNetname() == net and pd.IsOnLayer(me.GetLayer()) and pd.HitTest(pt):
+                return True
+    return False
+
+
+for t in list(tracks):
+    if t.Type() == pcbnew.PCB_TRACE_T and t.GetLength() <= MM(0.15):
+        if not (_touch(t.GetNetname(), t.GetStart(), t) and _touch(t.GetNetname(), t.GetEnd(), t)):
+            print("drop stub", t.GetNetname(), t.GetStart().x / 1e6, t.GetStart().y / 1e6)
+            b.Delete(t)
+            tracks.remove(t)
 # A–BのシャントのGND端のビアは gen_pcb.py の SHUNT_GND_AB で入る（2026-11-28 専用ランドにして位置を変えたので、ここでは足さない）
 for z in [z for z in b.Zones() if z.GetZoneName() == NAME]:
     b.Delete(z)

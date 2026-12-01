@@ -1,0 +1,38 @@
+* DRV8323R Buck closed-loop / matched IC steady-state check
+.param VIN=10.0 C14=1.8u LLOOP=2.5n ILOAD=0.6
+Vin vi 0 {VIN}
+Rb vi b0 20m
+Lb b0 bus 50n Rpar=10
+Cblk bus 0 300u Rser=10m
+Lc bus c13n 5n Rpar=30
+C13 c13n 0 5u Rser=6m
+* Path from C13 to C14 (~12mm on VBUS)
+Lc14 c13n c14p 6n Rpar=20
+C14 c14p g_d3 {C14} Rser=4m
+* Tight surface loop C14 -> VIN(47) -> SW(45) -> D3 -> g_d3 (~7mm -> 2.5nH)
+Lvin c14p vin {LLOOP} Rpar=20
+Bsw vin sw I=if(V(pwm)>0.5, (V(vin,sw))/0.9, 0)
+Dbody sw vin DB
+Coss vin sw 80p
+Cpin vin g_d3 80p
+Lw sw k 1.0n Rpar=50
+D3 g_d3 k SS16
+Lg g_d3 0 0.6n Rpar=30
+L1 sw out 22u Rser=0.10
+C18 out 0 10u Rser=5m
+Iload out 0 {ILOAD}
+* Simple voltage+current feedback PWM at 700kHz
+Vramp ramp 0 PULSE(0 1 0 1420n 8n 1n 1429n)
+Bp pwm 0 V=if((0.20 + 2.5*(5.015 - V(out)) - 0.15*I(L1)) > V(ramp), 1, 0)
+.model SS16 D(Is=5u Rs=0.045 Cjo=180p N=1.08 Bv=65)
+.model DB D(Is=1n Rs=0.5 Cjo=20p N=1.2)
+.ic V(out)=5.015 I(L1)={ILOAD} V(c14p)={VIN} V(c13n)={VIN}
+.options reltol=1e-3 abstol=1e-6 vntol=1e-4
+.tran 0 60u 40u 0.5n
+.meas TRAN vin_pk MAX V(vin)
+.meas TRAN vin_min MIN V(vin)
+.meas TRAN sw_min MIN V(sw)
+.meas TRAN vout_pp PP V(out)
+.meas TRAN il1_pk MAX I(L1)
+.meas TRAN il1_min MIN I(L1)
+.end

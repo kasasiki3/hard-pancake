@@ -1,0 +1,49 @@
+* Snubber resistor power measurement over full 10us cycle (turn-on + turn-off)
+.param VB=28.0 IL=50.0 IS=60m IK=120m CSN=2.64n
+Vb bat 0 {VB}
+Rb bat b1 10m
+Lb b1 vb 1u Rpar=100
+Cbk vb 0 300u Rser=10m Lser=5n
+Cc1 vb 0 1.5u Rser=4m Lser=0.8n
+L45 dh n45 0.7n Rpar=100
+C4560 n45 sp 1.2u Rser=5m
+Ld vb dh 0.9n Rpar=100
+Lhd dh dhi 0.3n Rpar=100
+M1 dhi ghi shi shi FET
+Lhs shi sw 0.3n Rpar=100
+Lsw sw dl 0.25n Rpar=100
+Lld dl dli 0.3n Rpar=100
+M2 dli gli sli sli FET
+Lls sli sp 0.3n Rpar=100
+Rsh sp sn 0.5m
+Lsh sn 0 0.8n Rpar=100
+* RC snubbers (2.2 ohm + 2.2nF, or DC-biased 1.8nF / +20% 2.64nF)
+Lsn1 dh sn1a 1.0n Rpar=100
+Rsn1 sn1a sn1b 2.2
+Csn1 sn1b sw {CSN}
+Lsn2 sw sn2a 1.0n Rpar=100
+Rsn2 sn2a sn2b 2.2
+Csn2 sn2b sp {CSN}
+* Gate drive (full cycle inside 2u..12u: LS ON -> HS ON at 4u -> LS ON at 8u)
+Lgh gh0 gha 30n Rpar=100
+Rgh gha ghi 1.2
+Bgh sw gh0 I=limit(4*(V(ch)*10.5-V(gh0,sw)), -(IK+V(cl)*2), IS)
+Lpg pg 0 2.5n Rpar=100
+Bgl pg gl00 I=limit(4*(V(cl)*10.5-V(gl00,pg)), -(IK+V(ch)*2), IS)
+Lgl1 gl00 gld 7n Rpar=100
+Dcl pg gld RB160M30
+Lgl2 gld gla 25n Rpar=100
+Rgl gla gli 1.2
+Vch ch 0 PULSE(0 1 4.0u 5n 5n 3.5u 20u)
+Vcl cl 0 PULSE(1 0 3.5u 5n 5n 4.5u 20u)
+Iload sw 0 {IL}
+.model FET VDMOS(Rg=0 Vto=1.6 Kp=121 Rd=1.4m Rs=0.4m Rb=1.5m Cgdmax=0.35n Cgdmin=0.028n A=0.6 Cgs=3.55n Cjo=4.5n M=0.42 VJ=0.8 Is=1p TT=15n BV=66 Ibv=1m)
+.model RB160M30 D(Is=8u Rs=0.065 N=1.08 Cjo=65p M=0.4 Vj=0.5 Bv=35)
+.options reltol=1e-3 abstol=1e-6 vntol=1e-4
+.tran 0 13u 0 0.5n
+* Average power over 10us window [2u..12u] => E_cycle = P_avg_10u * 10e-6
+.meas TRAN p10_hs AVG (V(sn1a,sn1b)*I(Rsn1)) FROM 2u TO 12u
+.meas TRAN p10_ls AVG (V(sn2a,sn2b)*I(Rsn2)) FROM 2u TO 12u
+.meas TRAN ppk_hs MAX (V(sn1a,sn1b)*I(Rsn1)) FROM 2u TO 12u
+.meas TRAN ppk_ls MAX (V(sn2a,sn2b)*I(Rsn2)) FROM 2u TO 12u
+.end

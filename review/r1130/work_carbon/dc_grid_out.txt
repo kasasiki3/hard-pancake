@@ -1,0 +1,51 @@
+
+=== 1. Q7 (逆接保護) & BATT- 島 [Net-(J1-Pin_2)] 解析 ===
+  [1oz inner (指定)] J1.2 -> Q7.D: R = 0.094 mOhm | max via @30A = 5.88A, @50A = 9.79A at (8.97,64.00)
+    Top vias @30A: [(176.3, np.float64(8.97), np.float64(64.0), np.float64(0.3)), (81.48, np.float64(8.97), np.float64(65.0), np.float64(0.3)), (62.59, np.float64(10.0), np.float64(62.68), np.float64(0.3)), (59.23, np.float64(12.7), np.float64(62.68), np.float64(0.3)), (58.8, np.float64(11.8), np.float64(62.68), np.float64(0.3))]
+  [0.5oz inner (JLC標準誤選択時)] J1.2 -> Q7.D: R = 0.126 mOhm | max via @30A = 4.73A, @50A = 7.88A at (8.97,64.00)
+    Top vias @30A: [(141.9, np.float64(8.97), np.float64(64.0), np.float64(0.3)), (65.17, np.float64(8.97), np.float64(65.0), np.float64(0.3)), (65.11, np.float64(10.0), np.float64(62.68), np.float64(0.3)), (58.73, np.float64(11.8), np.float64(62.68), np.float64(0.3)), (58.58, np.float64(12.7), np.float64(62.68), np.float64(0.3))]
+
+=== 2. GND 経路 (Q7.S -> シャントGND端 / 電解GND端) 解析 ===
+  [1oz inner] R11(A)  -> Q7.S: R = 0.965 mOhm | max via @30A=5.35A, @50A=8.92A at (12.60,70.25)
+    Q7.S region vias (@30A, @50A, x, y): [(160.62, 267.69, np.float64(12.6), np.float64(70.25)), (117.52, 195.86, np.float64(11.7), np.float64(70.25)), (104.08, 173.47, np.float64(10.8), np.float64(70.25)), (95.65, 159.42, np.float64(9.9), np.float64(70.25)), (81.37, 135.62, np.float64(9.0), np.float64(70.25)), (60.48, 100.81, np.float64(16.2), np.float64(64.15)), (41.65, 69.41, np.float64(12.6), np.float64(71.25)), (34.07, 56.79, np.float64(11.2), np.float64(70.7)), (31.32, 52.21, np.float64(13.4), np.float64(72.1)), (23.41, 39.01, np.float64(14.6), np.float64(72.1))]
+  [1oz inner] R13(B)  -> Q7.S: R = 0.976 mOhm | max via @30A=5.35A, @50A=8.92A at (12.60,70.25)
+  [1oz inner] R15(C)  -> Q7.S: R = 1.293 mOhm | max via @30A=5.35A, @50A=8.92A at (12.60,70.25)
+  [1oz inner] C1      -> Q7.S: R = 1.031 mOhm | max via @30A=5.36A, @50A=8.93A at (12.60,70.25)
+  [1oz inner] C2      -> Q7.S: R = 1.093 mOhm | max via @30A=5.35A, @50A=8.92A at (12.60,70.25)
+  [1oz inner] C3      -> Q7.S: R = 1.173 mOhm | max via @30A=5.35A, @50A=8.92A at (12.60,70.25)
+  [0.5oz inner] R11(A)  -> Q7.S: R = 1.348 mOhm | max via @30A=5.03A, @50A=8.38A at (12.60,70.25)
+  [0.5oz inner] R13(B)  -> Q7.S: R = 1.358 mOhm | max via @30A=5.03A, @50A=8.38A at (12.60,70.25)
+  [0.5oz inner] R15(C)  -> Q7.S: R = 1.932 mOhm | max via @30A=5.03A, @50A=8.38A at (12.60,70.25)
+  [0.5oz inner] C1      -> Q7.S: R = 1.577 mOhm | max via @30A=5.04A, @50A=8.39A at (12.60,70.25)
+  [0.5oz inner] C2      -> Q7.S: R = 1.676 mOhm | max via @30A=5.03A, @50A=8.39A at (12.60,70.25)
+  [0.5oz inner] C3      -> Q7.S: R = 1.793 mOhm | max via @30A=5.03A, @50A=8.38A at (12.60,70.25)
+
+=== 3. VBUS 経路 & VDRAIN (NT7) 誤差解析 ===
+  [1oz inner] J1.1 -> Q1.D: R=0.323 mOhm | V(NT7)-V(Q1.D)=+0.125 mV/A (@50A: +6.3mV) | max via @30A=3.95A at (15.20,53.80)
+  [1oz inner] J1.1 -> Q3.D: R=3.504 mOhm | V(NT7)-V(Q3.D)=+0.781 mV/A (@50A: +39.1mV) | max via @30A=6.17A at (17.60,49.30)
+  [1oz inner] J1.1 -> Q5.D: R=3.704 mOhm | V(NT7)-V(Q5.D)=+0.978 mV/A (@50A: +48.9mV) | max via @30A=6.17A at (17.60,49.30)
+  [0.5oz inner] J1.1 -> Q1.D: R=0.382 mOhm | V(NT7)-V(Q1.D)=+0.135 mV/A (@50A: +6.7mV) | max via @30A=3.51A at (15.20,53.80)
+  [0.5oz inner] J1.1 -> Q3.D: R=3.904 mOhm | V(NT7)-V(Q3.D)=+1.008 mV/A (@50A: +50.4mV) | max via @30A=5.54A at (17.60,49.30)
+  [0.5oz inner] J1.1 -> Q5.D: R=4.105 mOhm | V(NT7)-V(Q5.D)=+1.206 mV/A (@50A: +60.3mV) | max via @30A=5.54A at (17.60,49.30)
+
+=== 4. シャントケルビン誤差 (電極等電位モデル) ===
+  A相 R11: SP=+0.00%, GND=-0.00%, 計=+0.00% | GND->Q7.S @50A max via=8.75A at (27.50,53.45)
+  B相 R13: SP=+0.00%, GND=-0.00%, 計=+0.00% | GND->Q7.S @50A max via=8.18A at (12.60,70.25)
+  C相 R15: SP=+0.00%, GND=-0.00%, 計=+0.00% | GND->Q7.S @50A max via=8.28A at (66.85,53.50)
+
+=== 5. GNDプレーン電位差 (Q7.S=0V基準、50A通電・電池30A引込み) ===
+  [V000 FOC sample (A=+50, B=-25, C=-25, Ibat=30A via C1-3)]
+    DRV PGND=+32.39mV, AGND=+32.57mV, BGND=+32.47mV, PAD=+32.38mV
+    MCU VSSA=+33.71mV, C7-9=+34.00mV, C6=+34.30mV, D10.A=+11.24mV
+    AGND - VSSA = -1.133 mV (-0.06 A equiv)
+    Max DRV GND pin diff = 0.198 mV
+  [Active vector C-low/A-high (R15->Q7.S 50A direct)]
+    DRV PGND=+44.85mV, AGND=+45.08mV, BGND=+44.95mV, PAD=+44.84mV
+    MCU VSSA=+46.79mV, C7-9=+47.30mV, C6=+47.79mV, D10.A=+18.71mV
+    AGND - VSSA = -1.711 mV (-0.09 A equiv)
+    Max DRV GND pin diff = 0.236 mV
+  [Active vector A-low/C-high (R11->Q7.S 50A direct)]
+    DRV PGND=+35.10mV, AGND=+35.10mV, BGND=+35.10mV, PAD=+35.10mV
+    MCU VSSA=+35.05mV, C7-9=+35.04mV, C6=+35.03mV, D10.A=+18.81mV
+    AGND - VSSA = +0.042 mV (+0.00 A equiv)
+    Max DRV GND pin diff = 0.004 mV

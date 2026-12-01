@@ -1,0 +1,19 @@
+* DRV8323RH Doubler Charge Pump (~400kHz internal clock) under 3-phase 40kHz gate load
+.param VVM=25.2 C15E=0.45u C16E=25n QG=52.0
+Vvm vm 0 {VVM}
+* Regulated doubler charge pump model calibrated to Fig 7-8 (Rout_cp ~ 92 ohm in doubler mode, Vopen = min(VVM+11.3, 2*VVM-1.3))
+Vcp_ideal n_cp vm 11.3
+Rcp_out n_cp vcp 92.0
+C15 vcp vm {C15E} Rser=15m Lser=0.6n
+* 3 phases switching at 40kHz (25us period), worst-case simultaneous / closely staggered turn-on (120mA/60mA pulses delivering QG each)
+* Pulse width = QG / 60mA
+Iga vcp vm PULSE(0.3m 60m 1.0u 5n 5n 866.7n 25u)
+Igb vcp vm PULSE(0.3m 60m 1.2u 5n 5n 866.7n 25u)
+Igc vcp vm PULSE(0.3m 60m 1.4u 5n 5n 866.7n 25u)
+.ic V(vcp)=36.5
+.tran 0 500u 350u 10n
+.meas TRAN vvcp_min MIN V(vcp,vm)
+.meas TRAN vvcp_avg AVG V(vcp,vm)
+.meas TRAN vvcp_pp PP V(vcp,vm)
+.meas TRAN ivcp_avg AVG (I(Iga)+I(Igb)+I(Igc))
+.end

@@ -1,0 +1,26 @@
+=== 1. 正接続ホットプラグ & 走行中瞬断再投入 (Q7 SOA・VBUSオーバーシュート) ===
+  6S_lowZ_0u3H   : Vbus_pk=31.83V Inrush= 489.0A Vds7_pk=1.63V Pq7_pk= 797.4W Eq7= 16.78mJ Itvs= 0.00A Etvs= 0.00mJ t4.5V=4500.00ms t8V=8000.00ms
+  6S_lowZ_1uH    : Vbus_pk=37.28V Inrush= 324.4A Vds7_pk=1.37V Pq7_pk= 445.1W Eq7= 17.84mJ Itvs= 3.15A Etvs= 2.19mJ t4.5V=4500.00ms t8V=8000.00ms
+  6S_lowZ_3uH    : Vbus_pk=39.83V Inrush= 202.3A Vds7_pk=1.17V Pq7_pk= 236.4W Eq7= 15.75mJ Itvs= 5.28A Etvs= 7.92mJ t4.5V=4500.00ms t8V=8000.00ms
+  6S_cold_ESR2x  : Vbus_pk=35.62V Inrush= 274.7A Vds7_pk=1.30V Pq7_pk= 356.0W Eq7= 12.36mJ Itvs= 1.76A Etvs= 0.85mJ t4.5V=4500.00ms t8V=8000.00ms
+  3S_10V_1uH     : Vbus_pk=13.36V Inrush= 115.6A Vds7_pk=1.03V Pq7_pk= 119.6W Eq7=  4.86mJ Itvs= 0.00A Etvs= 0.00mJ t4.5V=4500.00ms t8V=8000.00ms
+  6S_bounce_30A  : Vbus_pk=35.84V Inrush= 340.6A Vds7_pk=1.40V Pq7_pk= 477.2W Eq7= 25.40mJ Itvs= 1.95A Etvs= 1.06mJ t4.5V=4500.00ms t8V=8000.00ms
+  6S_bounce_50A  : Vbus_pk=35.42V Inrush= 357.0A Vds7_pk=1.43V Pq7_pk= 509.3W Eq7= 38.92mJ Itvs= 1.60A Etvs= 0.78mJ t4.5V=4500.00ms t8V=8000.00ms
+  3S_bounce_50A  : Vbus_pk=12.75V Inrush= 162.4A Vds7_pk=1.11V Pq7_pk= 180.8W Eq7= 33.87mJ Itvs= 0.00A Etvs= 0.00mJ t4.5V=4500.00ms t8V=8000.00ms
+
+=== 2. SPx 負側スパイク要因分解 & -1V / -3V 超過継続時間(ns) ===
+  oldMod_1R_4n7_1x   : SPmin= -0.84V (<-1V:   0.0ns, <-3V:  0.0ns) | SWmin= -4.81V (<-5V:  0.0ns) | Vdsl= 25.5V
+  oldMod_2R2_2n2_1x  : SPmin= -1.25V (<-1V:   1.8ns, <-3V:  0.0ns) | SWmin= -4.59V (<-5V:  0.0ns) | Vdsl= 27.6V
+  oldMod_1R_4n7_2x   : SPmin= -1.67V (<-1V:  12.9ns, <-3V:  0.0ns) | SWmin= -5.99V (<-5V:  7.9ns) | Vdsl= 29.1V
+  oldMod_2R2_2n2_2x  : SPmin= -2.40V (<-1V:  12.5ns, <-3V:  0.0ns) | SWmin= -5.73V (<-5V:  6.1ns) | Vdsl= 33.4V
+  fig7_2R2_2n2_1x    : SPmin= -1.74V (<-1V:   2.1ns, <-3V:  0.0ns) | SWmin= -4.68V (<-5V:  0.0ns) | Vdsl= 32.8V
+  fig7_2R2_2n2_2x    : SPmin= -3.17V (<-1V:  12.6ns, <-3V:  0.6ns) | SWmin= -5.85V (<-5V:  6.7ns) | Vdsl= 38.9V
+  125C_2R2_2n2_1x    : SPmin= -2.35V (<-1V:   3.1ns, <-3V:  0.0ns) | SWmin= -4.20V (<-5V:  0.0ns) | Vdsl= 40.9V
+  125C_2R2_2n2_2x    : SPmin= -4.17V (<-1V:  11.9ns, <-3V:  1.5ns) | SWmin= -5.28V (<-5V:  3.5ns) | Vdsl= 48.3V
+  125C_idrv18k_2x    : SPmin= -1.64V (<-1V:   2.0ns, <-3V:  0.0ns) | SWmin= -3.13V (<-5V:  0.0ns) | Vdsl= 25.3V
+
+=== 3. 5V降圧レギュレータ (C14 DCバイアス劣化 & 0.6A最大負荷 & TVSクランプ48V入力時) ===
+  25V_nom_0A3     : VIN_pk=34.21V VIN_pp=18.65V SW_min=-1.03V (<-2V:  0.0ns) IL1_pk=0.44A Vout_pp=73.4mV
+  25V_lowC14_0A6  : VIN_pk=32.04V VIN_pp=19.44V SW_min=-1.75V (<-2V:  0.0ns) IL1_pk=0.78A Vout_pp=412.1mV
+  48V_clamp_0A6   : VIN_pk=59.57V VIN_pp=31.33V SW_min=-1.78V (<-2V:  0.0ns) IL1_pk=0.81A Vout_pp=309.9mV
+  10V_min_0A6     : VIN_pk=13.99V VIN_pp=9.14V SW_min=-1.20V (<-2V:  0.0ns) IL1_pk=0.64A Vout_pp=283.7mV

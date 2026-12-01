@@ -1,0 +1,37 @@
+* Q7 hot-plug & contact bounce coupled with NTMFS5C628NL 4-stage Cauer ZthJC network
+.param VB=25.2 LW=0.3u VTO=2.0
+Vsrc batp bminus PULSE(0 {VB} 1u 20n 20n 10m 20m)
+Rbat batp b1 10m
+Lwire b1 vbus {LW} Rpar=200
+M7 bminus g7 0 0 Q7FET
+R40 vbus g7 100k
+D10 0 g7 BZT52C12
+Btvs vbus 0 I=if(V(vbus)>33.5, (V(vbus)-33.5)/1.20, 0)
+Lbk vbus nb1 3n Rpar=50
+Rbk nb1 nb2 10m
+Cbk nb2 0 300u
+Ccer vbus 0 12u Rser=2m Lser=1n
+Rdiv vbus 0 51.3k
+
+* Thermal Cauer network driven by Q7 total dissipation P_Q7 = (-V(bminus))*I(Lwire) (where I(Lwire)>0 into vbus returns from 0->bminus)
+Bpq7 0 tj I=max(0, (-V(bminus))*I(Lwire)) + max(0, V(bminus)*(-I(Lwire)))
+Ct1 tj 0 29.17u
+Rt1 tj t2 4.77m
+Ct2 t2 0 135.66u
+Rt2 t2 t3 26.81m
+Ct3 t3 0 2.003m
+Rt3 t3 t4 0.2263
+Ct4 t4 0 7.268m
+Rt4 t4 tcase 1.0421
+* Board pad thermal capacitance (~0.25 J/K) & Rth_pad_amb (~38 K/W)
+Cpad tcase 0 0.25
+Rpad tcase 0 38.0
+.model Q7FET VDMOS(Rg=1.2 Vto={VTO} Kp=121 Rd=1.6m Rs=0.5m Rb=1.5m Cgdmax=0.35n Cgdmin=0.028n A=0.6 Cgs=3.55n Cjo=4.5n M=0.42 VJ=0.8 Is=2p N=1.05 TT=15n BV=66 Ibv=1m)
+.model BZT52C12 D(Is=1n Rs=5 N=1.1 Cjo=180p Vj=0.7 M=0.4 Bv=12.0 Ibv=5m)
+.ic V(tj)=0 V(t2)=0 V(t3)=0 V(t4)=0 V(tcase)=0
+.tran 0 5m 0 0.2u
+.meas TRAN inrush_pk MAX I(Lwire)
+.meas TRAN pq7_pk MAX V(tj)*0 + ((-V(bminus))*I(Lwire))
+.meas TRAN dtj_pk MAX V(tj)
+.meas TRAN eq7_mj INTEG (((-V(bminus))*I(Lwire))*1000) FROM 0 TO 5m
+.end

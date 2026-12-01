@@ -1,0 +1,30 @@
+モデルID: Gemini 4 Argon (High)
+
+モータードライバ「固いパンケーキ」基板（r1130：制御側・回路照合・製造）の検証を開始します。
+まずは [readme.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/readme.md) をはじめとする仕様・決定事項、および前回までの査読履歴・基準コミット情報を読み込みます。
+仕様・決定事項（[readme.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/readme.md)、[BOM.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/BOM.md)、[設計チェック.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/%E8%A8%AD%E8%A8%88%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF.md)）、過去の査読履歴（[review/まとめ.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/%E3%81%BE%E3%81%A8%E3%82%81.md)、[review/r1128/まとめ.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1128/%E3%81%BE%E3%81%A8%E3%82%81.md)、[review/r1128/修正報告.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1128/%E4%BF%AE%E6%AD%A3%E5%A0%B1%E5%91%8A.md)）、および今回のネットリスト（[netlist.txt](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1130/netlist.txt)）と配置データ（[pos.csv](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1130/pos.csv)）を読み込みました。
+
+次に、[review/r1130/findings_argon.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1130/findings_argon.md) を初期化し、JLC発注データ（`review/r1130/jlc/` および [tools/export_jlc.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/tools/export_jlc.py)）と現行基板の整合性検証に進みます。
+JLC発注データと現行基板データの整合性・座標・回転・原点オフセットの照合を行い、[Q1〜Q7（C145537）のCPL原点オフセット0.94mmずれ](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1130/findings_argon.md) 等の検証結果を [findings_argon.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1130/findings_argon.md) に追記します。続けて全部品ネットリストとデータシートのピン表の機械的照合に進みます。
+モデルID: Gemini 4 Argon (High)
+
+モータードライバ「固いパンケーキ」基板の査読 r1130（制御側・回路照合・製造）を完了し、結果を [findings_argon.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1130/findings_argon.md) に出力しました（検証スクリプト・LTspiceシミュレーション・キャッシュはすべて `review/r1130/work_argon/` 内に保存しています）。
+
+### 主な発見事項（重い順）
+
+1. **[重大] JLC発注CPLでMOSFET `Q1〜Q7`（`C145537`）の原点オフセット（`0.936mm`）が未補正**
+   - KiCadの `ONSemi_SO-8FL_488AA` はランド全体の中心を原点としているのに対し、EasyEDAの `C145537` はピン1〜4中心とドレインパッド中心の中点を原点としているため `0.936mm` ピン側へずれています。`tools/export_jlc.py` の `OFS` に `"C145537": (-0.936, 0.0)` を追加しないと、ピン1〜4パッドの重なりが `0.06mm` しかなくソース・ゲート端子がギャップ内に落ちます（他43種のPCBA部品はすべて位置・回転・極性とも一致）。
+2. **[重大] 絶縁CANトランシーバ `U6`（`ISO1044BDR`）真下の絶縁バリア内にF.Cu配線が両側から侵入し、1次−2次間沿面・空間距離が `1.60mm` に半減**
+   - ベタ（ゾーン）同士の間隔は全層で `3.40〜4.19mm` 確保されていますが、`U6` のパッケージ真下（`x = 29.90〜32.90mm`）のF.Cu層で2次側 `CANH` 配線（`x = 30.20mm`、右端 `30.30mm`）と1次側 `+5V` 配線（`x = 32.10mm`、左端 `31.90mm`）および `Net-(U3-PA11)`（`x = 32.60mm`）が向かい合って走っており、クリアランスが `1.600mm` に低下しています。
+3. **[重大] 逆接保護MOSFET `Q7` のドレインパッド（`Q7.5`）に4本のビアが `0.13〜0.14mm` めり込んでいる**
+   - `Q7.5` のカスタムパッド突起部に `Via(8.97, 66.00)`, `Via(8.97, 67.00)`, `Via(10.00, 62.68)`, `Via(13.60, 62.68)` の4本が重なっており、ドリル穴縁からパッドのソルダーマスク開口縁まで `0.011〜0.022mm` しかなく、有料の穴埋め無しではリフロー時にはんだ吸い込みを起こします（上側ビア列を `y = 62.20mm`、左側ビア列を `x = 8.47mm` へ `0.5mm` 外へ逃がせば解消）。
+4. **[軽微] エンコーダ2（`J6`）からバッファ `U7〜U9`（`SN74LVC1G17DBVR`）の入力にプルアップ/プルダウンが無い**
+   - `J6` 未接続時に `U7〜U9` のCMOS入力がフローティングになるほか、オープンコレクタ出力の5Vエンコーダが動作しません。
+5. **[軽微] `C41`（0805）のパッド上端が基板上端（`y=0.0mm`）から `1.375mm`（`U10` も `1.500mm`）**
+   - [発注メモ.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1130/jlc/%E7%99%BA%E6%B3%A8%E3%83%A1%E3%83%A2.md#L20) の「端から1.5mm以上離れている」を割っており、`C41` を `2.1mm` 下の空き領域へ下げることでエッジレール不要の条件を確実に満たせます。
+6. **[軽微] CANバス給電（RJ45 Pin 4-5 → `L78M05`）の活線挿抜LC共振（LTspice検証）**
+   - 12V（〜16V）バス給電ではホットプラグ時のLC共振ピークが `22.8V`（`30.5V`）で `L78M05` の絶対最大 `35V` 内に収まりますが、24V系を流して活線挿抜すると `43.8〜45.8V` に跳ね上がり過電圧破壊するため、バス給電は12V（上限16V）運用とするか直列 `2.2Ω` ダンピング抵抗が必要です。
+7. **[軽微/改善案/確認要]** `PB0 (ISENSE_C = ADC1_IN15)`・`PB11 (NTC_SENSE = ADC12_IN14)` がSlow channelで2.5サイクル変換不可であること、COMP過電流保護に起動時ADCゼロ点オフセット補正を反映すべきこと（未補正だと `DRV8323R` の $V_{OFF}=\pm 4\text{ mV}$ で $\pm 13.4\text{ A}$ 誤差）、`U3` パスコン `C28〜C34` の表面直結改善、`D7〜D9`（`C7502715`）が `hongjiacheng` 製互換品であること、`COMP3_INM` と内部専用 `DAC3` / `DAC1`・`PB3/PB4` JTAG初期状態・`PA9/PA10` `UCPD1_DBDIS` の注意点を記載しています。
+
+=== CODEX DONE (exit 0) ===
+=== CODEX DONE (exit 0) model=gemini-4-argon-high out=review/r1130/log_argon.log ===

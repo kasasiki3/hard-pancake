@@ -1,0 +1,24 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\cbk_48V_lowC2xL_0A6.cir
+Start Time: Tue Dec  1 01:03:18 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 1.191 seconds.
+Total iterations: 565731
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\cbk_48V_lowC2xL_0A6.cir
+
+vout_avg: AVG(V(vout))=5.09921118826 FROM 6e-05 TO 8e-05
+vout_pp: PP(V(vout))=0.0918836593628 FROM 6e-05 TO 8e-05
+vin_max: MAX(V(vin,g_bk))=66.7252132229 FROM 6e-05 TO 8e-05
+vin_min: MIN(V(vin,g_bk))=27.1519125609 FROM 6e-05 TO 8e-05
+sw_min: MIN(V(sw,g_bk))=-0.59481438389 FROM 6e-05 TO 8e-05
+t_sw_m03: INTEG(if(V(sw,g_bk)<-0.3, 1e9, 0))=1257.69798693 FROM 7e-05 TO 7.14286e-05
+t_sw_m20: INTEG(if(V(sw,g_bk)<-2.0, 1e9, 0))=0 FROM 7e-05 TO 7.14286e-05
+p_ic: AVG(V(vin,sw)*I(Bsw))=0.648676680115 FROM 6e-05 TO 8e-05
+p_d3: AVG(V(g_bk,sw_d3)*I(D3))=0.189339315799 FROM 6e-05 TO 8e-05

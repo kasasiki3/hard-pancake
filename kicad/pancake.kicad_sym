@@ -1105,7 +1105,7 @@
 			)
 		)
 	)
-	(symbol "CA-IS2062A"
+	(symbol "ISO1044"
 		(pin_names
 			(offset 1.016)
 		)
@@ -1113,15 +1113,15 @@
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U"
-			(at 0 25.4 0)
+			(at 0 20.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "CA-IS2062A"
-			(at 0 -25.4 0)
+		(property "Value" "ISO1044"
+			(at 0 -22.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1155,10 +1155,10 @@
 				(hide yes)
 			)
 		)
-		(symbol "CA-IS2062A_0_1"
+		(symbol "ISO1044_0_1"
 			(rectangle
-				(start -12.7 22.86)
-				(end 12.7 -22.86)
+				(start -12.7 17.78)
+				(end 12.7 -20.32)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -1168,11 +1168,47 @@
 				)
 			)
 		)
-		(symbol "CA-IS2062A_1_1"
+		(symbol "ISO1044_1_1"
 			(pin output line
-				(at -17.78 20.32 0)
+				(at -17.78 15.24 0)
 				(length 5.08)
 				(name "RXD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -17.78 12.7 0)
+				(length 5.08)
+				(name "TXD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -17.78 -5.08 0)
+				(length 5.08)
+				(name "VCC1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1187,10 +1223,10 @@
 					)
 				)
 			)
-			(pin input line
-				(at -17.78 17.78 0)
+			(pin power_in line
+				(at -17.78 -15.24 0)
 				(length 5.08)
-				(name "TXD"
+				(name "GND1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1205,10 +1241,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -17.78 7.62 0)
+			(pin bidirectional line
+				(at 17.78 15.24 180)
 				(length 5.08)
-				(name "VDDP"
+				(name "CANH"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1223,28 +1259,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -17.78 0 0)
+			(pin bidirectional line
+				(at 17.78 12.7 180)
 				(length 5.08)
-				(name "VDDL"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "7"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -17.78 -7.62 0)
-				(length 5.08)
-				(name "GNDP1"
+				(name "CANL"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1260,9 +1278,9 @@
 				)
 			)
 			(pin power_in line
-				(at -17.78 -10.16 0)
+				(at 17.78 5.08 180)
 				(length 5.08)
-				(name "GND1"
+				(name "VCC2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1277,134 +1295,8 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at -17.78 -15.24 0)
-				(length 5.08)
-				(name "NC"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at -17.78 -17.78 0)
-				(length 5.08)
-				(name "NC"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 17.78 20.32 180)
-				(length 5.08)
-				(name "CANH"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "15"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 17.78 17.78 180)
-				(length 5.08)
-				(name "CANL"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "14"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_out line
-				(at 17.78 12.7 180)
-				(length 5.08)
-				(name "VISOOUT"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "11"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
 			(pin power_in line
-				(at 17.78 10.16 180)
-				(length 5.08)
-				(name "VISOIN"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "10"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 17.78 -7.62 180)
-				(length 5.08)
-				(name "GNDP2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "12"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 17.78 -10.16 180)
+				(at 17.78 -15.24 180)
 				(length 5.08)
 				(name "GND2"
 					(effects
@@ -1413,43 +1305,7 @@
 						)
 					)
 				)
-				(number "9"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at 17.78 -15.24 180)
-				(length 5.08)
-				(name "NC"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "16"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at 17.78 -17.78 180)
-				(length 5.08)
-				(name "NC"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "13"
+				(number "7"
 					(effects
 						(font
 							(size 1.27 1.27)

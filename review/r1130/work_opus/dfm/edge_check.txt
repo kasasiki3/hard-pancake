@@ -1,0 +1,44 @@
+F.Cu edge: closest 6
+   0.500  zone GND_ISO  (12.27,17.53)
+   0.501  zone GND  (10.97,70.38)
+   0.549  zone GND  (72.02,36.84)
+   0.550  zone GND  (22.27,38.49)
+   0.600  pad J1.   (1.60,60.95)
+   0.600  pad J1.   (1.60,47.45)
+F.Cu NPTH: closest 3
+   0.250  zone GND_ISO  to J9
+   0.250  zone GND_ISO  to J9
+   0.250  zone GND_ISO  to J8
+In1.Cu edge: closest 6
+   0.500  zone GND_ISO  (15.10,17.95)
+   0.549  zone GND  (54.49,38.85)
+   0.600  pad J1.   (1.60,60.95)
+   0.600  pad J1.   (1.60,47.45)
+   0.600  via GND  (23.00,72.10)
+   0.600  via GND  (19.40,72.10)
+In1.Cu NPTH: closest 3
+   0.250  zone GND_ISO  to J9
+   0.250  zone GND_ISO  to J9
+   0.250  zone GND_ISO  to J8
+In2.Cu edge: closest 6
+   0.500  zone GND_ISO  (15.10,17.95)
+   0.600  pad J1.   (1.60,60.95)
+   0.600  pad J1.   (1.60,47.45)
+   0.600  via GND  (23.00,72.10)
+   0.600  via GND  (19.40,72.10)
+   0.600  via GND  (55.40,72.10)
+In2.Cu NPTH: closest 3
+   0.250  zone GND_ISO  to J9
+   0.250  zone GND_ISO  to J9
+   0.250  zone GND_ISO  to J8
+B.Cu edge: closest 6
+   0.500  zone GND_ISO  (15.33,17.47)
+   0.549  zone GND  (57.90,37.91)
+   0.600  pad J1.   (1.60,60.95)
+   0.600  pad J1.   (1.60,47.45)
+   0.600  via GND  (23.00,72.10)
+   0.600  via GND  (19.40,72.10)
+B.Cu NPTH: closest 3
+   0.250  zone GND_ISO  to J9
+   0.250  zone GND_ISO  to J9
+   0.250  zone GND_ISO  to J8

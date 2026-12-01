@@ -11,3 +11,6 @@ tools/build/
 sim/run
 kicad/production/gerber/
 kicad/production/pancake.xml
+
+*.raw
+__pycache__/

@@ -1,0 +1,83 @@
+=== 1. 主要IC・パワー素子 ピン接続の機械照合 ===
+  U2 (DRV8323RH 49 pins) mismatches: 0 []
+  U6 (ISO1044BDR 8 pins) mismatches: 0 []
+  U10 (L78M05 DPAK) mismatches: 0 []
+  U1 (RT9013-33GB) mismatches: 0 []
+
+=== 2. 高電圧ノード接続部品の耐圧・LCSC番号監査 ===
+  C1   | val=100uF 63V      | LCSC=C46528099  | nets=['GND', 'VBUS']
+  C2   | val=100uF 63V      | LCSC=C46528099  | nets=['GND', 'VBUS']
+  C3   | val=100uF 63V      | LCSC=C46528099  | nets=['GND', 'VBUS']
+  D1   | val=SMBJ30A        | LCSC=C19077584  | nets=['GND', 'VBUS']
+  Q7   | val=NTMFS5C628NLT1G | LCSC=C145537    | nets=['GND', 'Net-(D10-K)', 'Net-(J1-Pin_2)']
+  C12  | val=100nF 100V     | LCSC=C28233     | nets=['GND', 'VBUS']
+  C13  | val=10uF 50V       | LCSC=C13585     | nets=['GND', 'VBUS']
+  C14  | val=2.2uF 100V     | LCSC=C5449052   | nets=['GND', 'VBUS']
+  C15  | val=1uF 50V        | LCSC=C15849     | nets=['Net-(U2-VCP)', 'VBUS']
+  C16  | val=47nF 50V       | LCSC=C1622      | nets=['Net-(U2-CPH)', 'Net-(U2-CPL)']
+  C17  | val=100nF 50V      | LCSC=C307331    | nets=['Net-(D3-K)', 'Net-(U2-CB)']
+  C19  | val=100nF 100V     | LCSC=C28233     | nets=['GND', 'VBUS']
+  C20  | val=2.2uF 100V     | LCSC=C5449052   | nets=['GND', 'VBUS']
+  C22  | val=100nF 100V     | LCSC=C28233     | nets=['GND', 'VBUS']
+  C23  | val=2.2uF 100V     | LCSC=C5449052   | nets=['GND', 'VBUS']
+  C25  | val=100nF 100V     | LCSC=C28233     | nets=['GND', 'VBUS']
+  C26  | val=2.2uF 100V     | LCSC=C5449052   | nets=['GND', 'VBUS']
+  C45  | val=1uF 100V       | LCSC=C5370002   | nets=['Net-(C45-Pad2)', 'VBUS']
+  C46  | val=1uF 100V       | LCSC=C5370002   | nets=['Net-(C46-Pad2)', 'VBUS']
+  C47  | val=1uF 100V       | LCSC=C5370002   | nets=['Net-(C47-Pad2)', 'VBUS']
+  C51  | val=2.2nF 100V     | LCSC=C113804    | nets=['Net-(C51-Pad1)', 'Net-(J2-Pin_1)']
+  C52  | val=2.2nF 100V     | LCSC=C113804    | nets=['Net-(C45-Pad2)', 'Net-(C52-Pad1)']
+  C53  | val=2.2nF 100V     | LCSC=C113804    | nets=['Net-(C53-Pad1)', 'Net-(J3-Pin_1)']
+  C54  | val=2.2nF 100V     | LCSC=C113804    | nets=['Net-(C46-Pad2)', 'Net-(C54-Pad1)']
+  C55  | val=2.2nF 100V     | LCSC=C113804    | nets=['Net-(C55-Pad1)', 'Net-(J4-Pin_1)']
+  C56  | val=2.2nF 100V     | LCSC=C113804    | nets=['Net-(C47-Pad2)', 'Net-(C56-Pad1)']
+  C60  | val=1uF 100V       | LCSC=C5370002   | nets=['Net-(C45-Pad2)', 'VBUS']
+  C61  | val=1uF 100V       | LCSC=C5370002   | nets=['Net-(C46-Pad2)', 'VBUS']
+  C62  | val=1uF 100V       | LCSC=C5370002   | nets=['Net-(C47-Pad2)', 'VBUS']
+  D3   | val=SS16           | LCSC=C18199176  | nets=['GND', 'Net-(D3-K)']
+  Q1   | val=NTMFS5C628NLT1G | LCSC=C145537    | nets=['Net-(J2-Pin_1)', 'Net-(Q1-G)', 'VBUS']
+  Q2   | val=NTMFS5C628NLT1G | LCSC=C145537    | nets=['Net-(C45-Pad2)', 'Net-(D7-K)', 'Net-(J2-Pin_1)']
+  Q3   | val=NTMFS5C628NLT1G | LCSC=C145537    | nets=['Net-(J3-Pin_1)', 'Net-(Q3-G)', 'VBUS']
+  Q4   | val=NTMFS5C628NLT1G | LCSC=C145537    | nets=['Net-(C46-Pad2)', 'Net-(D8-K)', 'Net-(J3-Pin_1)']
+  Q5   | val=NTMFS5C628NLT1G | LCSC=C145537    | nets=['Net-(J4-Pin_1)', 'Net-(Q5-G)', 'VBUS']
+  Q6   | val=NTMFS5C628NLT1G | LCSC=C145537    | nets=['Net-(C47-Pad2)', 'Net-(D9-K)', 'Net-(J4-Pin_1)']
+
+=== 3. CAN 12V [Net-(U10-IN)] の J8<->J9 素通し区間 vs U10分岐区間の確認 ===
+  F.Cu  w=0.40mm len= 0.14mm (11.30,23.30)->(11.20,23.20)
+  F.Cu  w=0.40mm len= 0.42mm (10.50,18.00)->(10.20,17.70)
+  F.Cu  w=0.40mm len= 0.14mm ( 8.90,16.50)->( 8.80,16.40)
+  F.Cu  w=0.40mm len= 0.14mm (10.50,31.60)->(10.60,31.50)
+  F.Cu  w=0.40mm len= 0.57mm (10.20,17.70)->( 9.80,17.30)
+  F.Cu  w=0.40mm len= 0.10mm (10.50,31.70)->(10.50,31.60)
+  F.Cu  w=0.40mm len= 0.57mm ( 8.70,16.40)->( 8.30,16.00)
+  F.Cu  w=0.40mm len= 0.60mm (11.30,23.90)->(11.30,23.30)
+  F.Cu  w=0.20mm len= 0.70mm (18.50, 9.40)->(19.20, 9.40)
+  F.Cu  w=0.40mm len= 0.10mm ( 8.80,16.40)->( 8.70,16.40)
+  F.Cu  w=0.40mm len= 0.28mm (11.10,24.10)->(11.30,23.90)
+  F.Cu  w=0.40mm len= 0.10mm ( 8.70,32.80)->( 8.60,32.80)
+  F.Cu  w=0.40mm len= 0.10mm (10.60,31.50)->(10.60,31.40)
+  F.Cu  w=0.40mm len= 1.13mm ( 9.70,32.50)->(10.50,31.70)
+  F.Cu  w=0.40mm len= 0.28mm ( 8.90,33.00)->( 8.70,32.80)
+  F.Cu  w=0.20mm len= 0.71mm (10.20,17.70)->(10.70,17.20)
+  F.Cu  w=0.40mm len= 0.10mm ( 9.70,32.60)->( 9.70,32.50)
+  F.Cu  w=0.20mm len= 9.90mm (11.50,16.40)->(18.50, 9.40)
+  F.Cu  w=0.20mm len= 2.30mm (22.00, 6.60)->(24.30, 6.60)
+  F.Cu  w=0.40mm len= 0.99mm (11.20,19.00)->(10.50,18.30)
+  F.Cu  w=0.40mm len= 0.42mm ( 8.60,32.80)->( 8.30,32.50)
+  F.Cu  w=0.40mm len= 0.30mm (10.50,18.30)->(10.50,18.00)
+  F.Cu  w=0.40mm len= 0.71mm (10.60,31.40)->(11.10,30.90)
+  F.Cu  w=0.20mm len= 3.82mm (19.20, 9.40)->(21.90, 6.70)
+  F.Cu  w=0.40mm len= 4.20mm (11.20,23.20)->(11.20,19.00)
+  F.Cu  w=0.40mm len= 0.50mm (11.10,24.60)->(11.10,24.10)
+  B.Cu  w=0.40mm len= 6.30mm (11.10,30.90)->(11.10,24.60)
+  B.Cu  w=0.20mm len= 1.13mm (10.70,17.20)->(11.50,16.40)
+
+=== 4. SNA / SPB / SNC の y=44.0 接続部の詳細 ===
+  Net-(U2-SNA)   B.Cu  w=0.20 (28.75,44.00)->(28.75,50.55)
+  Net-(U2-SPB)   B.Cu  w=0.20 (42.85,44.00)->(42.85,50.55)
+  Net-(U2-SNC)   B.Cu  w=0.20 (63.55,44.00)->(63.55,48.30)
+
+=== 5. JLC DFM 製造規則チェック (最小線幅・穴径・NPTHクリアランス・シルクパッド被り) ===
+  Min trace width = 0.200 mm | Min via drill = 0.300 mm | Min via diameter = 0.500 mm
+  U2 thermal vias: total=25, F.Mask open=0, B.Mask open=0
+  Min NPTH(3.2mm) edge to any copper across 4 layers = 1.887 mm (center radius = 3.487 mm)

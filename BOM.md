@@ -11,8 +11,9 @@
 | STM32G474CBT6（C730123） | 1 |
 | NTMFS5C628NLT1G（onsemi純正、C145537。Q1〜Q6、逆接保護のQ7） | 7 |
 | DRV8323RHRGZR | 1 |
-| CA-IS2062A（絶縁CANトランシーバ） | 1 |
-| TX32258M4FBDD2T（8MHz水晶） | 1 |
+| ISO1044BDR（絶縁CAN FDトランシーバ、TI、C2878225） | 1 |
+| L78M05ABDT-TR（CAN側5V、バスの12Vから、DPAK、Basic、C58069） | 1 |
+| X322516MLB4SI（16MHz水晶、YXC、Basic、C13738） | 1 |
 | TS-1187A-B-A-B（リセットボタン） | 1 |
 | BAT54C | 1 |
 | SRV05-4-P-T7（エンコーダのESD、C85364） | 2 |
@@ -20,7 +21,7 @@
 | C 47nF 50V 0603 | 1 |
 | C 100nF 100V 0805 | 4 |
 | C 22µF 25V X5R 1206 | 1 |
-| C 10µF 25V X5R 0805 | 2 |
+| C 10µF 25V X5R 0805 | 1 |
 | C 4.7µF 16V X5R 0603 | 1 |
 | C 1µF 50V X5R 0603 | 9 |
 | C 1µF 100V X7R 0805（C45〜C47・並列のC60〜C62、YAGEO、Extended、C5370002） | 6 |
@@ -28,7 +29,7 @@
 | C 1nF 50V 0402 | 4 |
 | C 4.7nF 50V 0402 | 1 |
 | C 2.2nF 100V X7R 0603（スナバ、YAGEO、Extended、C113804） | 6 |
-| C 15pF 50V C0G 0402 | 2 |
+| C 10pF 50V C0G 0402 | 2 |
 | R 100Ω | 9 |
 | R 120Ω | 4 |
 | R 1kΩ | 2 |
@@ -40,11 +41,11 @@
 | R 2.2Ω 1206 0.25W（スナバ、FOJAN、Extended、C2907376） | 6 |
 | LED 0603 | 2 |
 | ハイブリッド電解コンデンサ 100µF 63V（118EC447） | 3 |
-| C 2.2µF 100V 1210 | 4 |
+| C 2.2µF 100V X7R 1210（CCTC、C5449052） | 4 |
 | RLM25FEGMR50M（0.5mΩ 2512） | 3 |
 | SWPA6045S220MT（22µH） | 1 |
-| SMBJ30A | 1 |
-| SS16（SMA） | 1 |
+| SMBJ30A（hongjiacheng、Preferred、C19077584） | 1 |
+| SS16（SMA、hongjiacheng、Preferred、C18199176） | 1 |
 | ESDCAN24-2BLY | 1 |
 | RT9013-33GB | 1 |
 | SN74LVC1G17DBVR（エンコーダ2用バッファ、UMW、Extended、C7394021） | 3 |

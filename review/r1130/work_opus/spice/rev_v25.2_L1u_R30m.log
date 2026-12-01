@@ -1,0 +1,33 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_opus\spice\rev_v25.2_L1u_R30m.cir
+Start Time: Mon Nov 30 10:39:43 2026
+Options:reltol=1e-3 abstol=1e-7 vntol=1e-5 cshunt=1e-15
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+abstol = 1e-07
+volttol = 1e-05
+.OP point found by inspection.
+.OP point found by inspection.
+Total elapsed time: 0.867 seconds.
+Total iterations: 200074
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_opus\spice\rev_v25.2_L1u_R30m.cir
+
+vds_max: MAX(V(bm,bgx))=51.2227888107 FROM 0 TO 0.0002
+vds_min: MIN(V(bm,bgx))=0 FROM 0 TO 0.0002
+vgs_max: MAX(V(g7,bgx))=0.788054466248 FROM 0 TO 0.0002
+vgs_min: MIN(V(g7,bgx))=0 FROM 0 TO 0.0002
+vbus_max: MAX(V(vbus,bgx))=0.00328075885773 FROM 0 TO 0.0002
+vbus_min: MIN(V(vbus,bgx))=-0.0103073120117 FROM 0 TO 0.0002
+id_max: MAX(Id(M7))=0.927514493465 FROM 0 TO 0.0002
+id_min: MIN(Id(M7))=-0.510179162025 FROM 0 TO 0.0002
+ptot: INTEG(V(bm,bgx)*Id(M7))=7.18769314545e-07 FROM 0 TO 0.0002
+itvs_max: MAX(-I(Dtvs))=0.000129402469611 FROM 0 TO 0.0002
+etvs: INTEG(-V(vbus,bgx)*I(Dtvs))=3.50126770845e-15 FROM 0 TO 0.0002
+vbus_end: V(vbus,bgx)=-0.00023575041282 at 0.0002
+vgs_end: V(g7,bgx)=0.30940094369 at 0.0002
+Measurement "t_on" FAIL'ed

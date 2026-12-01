@@ -1,0 +1,51 @@
+* Snubber resistor energy per full PWM cycle (turn-on + turn-off)
+Vbus vbus 0 25.2
+Cesr vbus 0 300u Rser=10m Lser=3n
+Cmlcc vbus sp 2.0u Rser=3m Lser=0.8n
+Ldh vbus dh 1.0n Rser=0.4m
+X1 dh gh sh sh FET5C628
+Rsn1 dh n_sn1 2.2
+Lsn1 n_sn1 sh_sn1 0.8n
+Csn1 sh_sn1 sh 2.2n Rser=0.05
+Lsh sh dl 0.6n Rser=0.2m
+X2 dl gl sl sl FET5C628
+Rsn2 dl n_sn2 2.2
+Lsn2 n_sn2 sl_sn2 0.8n
+Csn2 sl_sn2 sl 2.2n Rser=0.05
+Lsl sl sp 0.5n Rser=0.2m
+Lshunt sp 0 0.8n Rser=0.5m
+Iload sh 0 6.0
+
+* Full PWM cycle: LS ON (0..1u) -> Deadtime (1u..1.5u) -> HS ON (1.5u..4.5u) -> Deadtime (4.5u..5.0u) -> LS ON (5.0u..7.0u)
+Vgh_cmd c_gh 0 PULSE(0 1 1.5u 5n 5n 3.0u 10u)
+Vgl_cmd c_gl 0 PULSE(1 0 1.0u 5n 5n 4.0u 10u)
+Bgh sh gh I=if(V(c_gh)>0.5, 0.06*tanh((11.0-V(gh,sh))/0.8), -0.12*tanh(V(gh,sh)/0.8)) - if(V(c_gh)<0.5, V(gh,sh)/90, 0)
+Bgl 0 gl I=if(V(c_gl)>0.5, 0.06*tanh((11.0-V(gl))/0.8), -0.12*tanh(V(gl)/0.8)) - if(V(c_gl)<0.5, V(gl)/90, 0)
+Dgl 0 gl D_RB160
+
+.subckt FET5C628 d g s sub
+Lg g gi 1.2n Rser=1.3
+Ld d di 0.4n Rser=0.2m
+Ls s si 0.5n Rser=0.2m
+Mcore di gi si si NMOS_CORE
+Cgs_p gi si 2100p
+Dbody si di DBODY
+Cgd_nl di gi Q=if(x<0, 850p*x, 65p*x + 785p*2.5*ln(1+x/2.5))
+Cds_nl di si Q=if(x<0, 3200p*x, 450p*x + 2750p*10.0*ln(1+x/10.0))
+.ends
+.model NMOS_CORE NMOS(Level=1 Vto=1.55 Kp=260 Rd=0.8m Rs=0.4m)
+.model DBODY D(Is=2n Rs=1.1m N=1.05 BV=65 IBV=1m TT=14n)
+.model D_RB160 D(Is=350n N=1.04 Rs=0.14 Cjo=95p Vj=0.38 M=0.42 TT=1n)
+
+* Integrator capacitors for exact resistor energy
+Behs 0 e_hs I=if(time>0.8u, V(dh,n_sn1)*V(dh,n_sn1)/2.2, 0)
+Cehs e_hs 0 1
+Rehs e_hs 0 1G
+Bels 0 e_ls I=if(time>0.8u, V(dl,n_sn2)*V(dl,n_sn2)/2.2, 0)
+Cels e_ls 0 1
+Rels e_ls 0 1G
+.ic V(e_hs)=0 V(e_ls)=0
+.tran 0 7.0u 0 0.5n
+.meas TRAN e_r_hs MAX V(e_hs)
+.meas TRAN e_r_ls MAX V(e_ls)
+.end

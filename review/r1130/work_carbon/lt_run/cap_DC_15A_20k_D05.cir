@@ -1,0 +1,35 @@
+* Input capacitor ripple sharing
+Vbat bat_p 0 25.2
+Lbat bat_p j1_p 0.8u Rser=30m
+Rq7 j1_m 0 2.4m
+* PCB VBUS network (from dc_grid_r1130.py: J1->A=0.32m, A->B neck=3.18m, B->C=0.20m)
+Rv_j1a j1_p bus_A 0.32m
+Lv_j1a bus_A bus_A2 0.5n Rser=0.01m
+Rv_ab bus_A2 bus_B0 3.18m
+Lv_ab bus_B0 bus_B 4.5n Rser=0.01m
+Rv_bc bus_B bus_C0 0.20m
+Lv_bc bus_C0 bus_C 1.2n Rser=0.01m
+* PCB GND network (Q7.S=j1_m: A=0.97m, B=0.98m, C=1.29m)
+Rg_j1a gnd_A j1_m 0.97m
+Rg_ab gnd_B gnd_A 0.15m
+Rg_bc gnd_C gnd_B 0.31m
+* Electrolytic C1 (at A), C2 (at B), C3 (at C): 100uF, ESR=30mOhm, ESL=8nH
+C1 bus_A gnd_A 100u Rser=30m Lser=8n
+C2 bus_B gnd_B 100u Rser=30m Lser=8n
+C3 bus_C gnd_C 100u Rser=30m Lser=8n
+* Ceramic bank per phase (10uF+2.2uF+1uFx2 => ~6.5uF effective @25V, ESR=3m, ESL=1n)
+CmA bus_A gnd_A 6.5u Rser=3m Lser=1n
+CmB bus_B gnd_B 6.5u Rser=3m Lser=1n
+CmC bus_C gnd_C 6.5u Rser=3m Lser=1n
+
+I_A bus_A 0 0
+I_B bus_B 0 0
+I_C bus_C gnd_C PULSE(0 15.0 0 20n 20n 25.000u 50.000u)
+
+.tran 0 1250.0u 750.0u 100n
+.meas TRAN ic1_rms RMS I(C1)
+.meas TRAN ic2_rms RMS I(C2)
+.meas TRAN ic3_rms RMS I(C3)
+.meas TRAN imlcc_rms RMS (I(CmA)+I(CmB)+I(CmC))
+.meas TRAN vrip_c PP V(bus_C,gnd_C)
+.end

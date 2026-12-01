@@ -1,0 +1,29 @@
+モデル: Gemini 4 Carbon (High)
+
+前回の途中経過（[findings_carbon.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1130/findings_carbon.md) および `work_carbon/` 内の計算出力）と、[readme.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/readme.md)、過去の査読記録、および10:15→11:55の基板更新差分を確認するところから再開します。
+既存資料（`readme.md`・`BOM.md`・過去査読記録）および前回の途中経過（`findings_carbon.md` と `work_carbon/` 内のLTspice・銅箔格子・3D熱解析出力一式）を確認しました。続いて最新の基板データ（`kicad/pancake.kicad_pcb`・11:55版 `netlist.txt` / `jlc/`）に対して既存の暫定指摘3件や各座標・シルクの状態を再検査します。
+最新基板（`kicad/pancake.kicad_pcb` および 11:55版製造データ）を再検査し、暫定指摘3件がいずれも未修正で残存していること、さらにシャント `RLM25` がマンガニン単板構造であること、および絶縁CAN `U6`（ISO1044BDR）の絶縁バリア直下に `+5V` 配線が通っていることを確認しました。続いて、U6直下の配線トポロジー・MCUデータシート仕様の裏取りと、LTspice（5V降圧・スナバ損失・回生/遮断サージ・チャージポンプ）の精密再計算に進みます。
+LTspiceによる5V降圧・スナバ抵抗電力・全OFF/ヒューズ断ロードダンプ・チャージポンプ・Q7ホットプラグ過渡熱（Cauer連成）およびシャントRLM25の0.05mm精密有限差分解析が完了しました。続いて、全ICのピン接続・定格の機械照合とJLC製造規則チェックを行い、銅箔電流密度・3D熱解析・GND影響の結果と統合します。
+全ICピン表の機械照合（不一致0件）、高耐圧部品の定格監査、CAN 12V配線・DFM全件検査、および3D熱解析・銅箔格子解析の統合が完了しました。これより [findings_carbon.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1130/findings_carbon.md) に全検証結果を重い順に整理して完成させ、ワークスペースの整合性を最終確認します。
+すべての検証項目を統合して [findings_carbon.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1130/findings_carbon.md) を完成させました。最終チェックとして、出力ファイルの末尾センチネル・体裁および範囲外ファイルの無変更を検証します。
+モデル: Gemini 4 Carbon (High)
+
+査読r1130（パワー段・電源・保護・熱）の残計算・追加検証および11:55更新版基板での再確認を完了し、[findings_carbon.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/findings_carbon.md) を完成させました（全計算スクリプト・出力は `review/r1130/work_carbon/` 内に格納し、範囲外のファイルは一切変更していません）。
+
+### 結論（概要）
+
+- **11:55更新版での暫定指摘3件の再確認**: 最新の [pancake.kicad_pcb](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/kicad/pancake.kicad_pcb) および [pos.csv](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/pos.csv)・[netlist.txt](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/netlist.txt) に対して再検査した結果、**暫定3件（現 #1・#5・#8）はいずれも最新基板で未修正（そのまま残存）** であることを確認し、確定させました。
+- **確定した指摘（全8件：重大2・軽微5・確認要1）**:
+  1. **[重大]** 逆接保護 `Q7.5` ドレインパッドの左耳・上耳にスルーホールビア4本が食い込み、`F.Mask` 開口〜ドリル穴端が `0.009〜0.020mm`（`F.Paste` は `0.010〜0.021mm`）しかない（穴埋め不要のままビア座標を `0.48〜0.52mm` 外へ移す案を提示）— [check_pads_cpl_shunt.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/work_carbon/check_pads_cpl_shunt.py)
+  2. **[重大]** 全基板3D過渡熱解析（168,408ノード）にて、ブラシ付きDC高デューティ50A（`D=0.95`）時に `Q5` が **`0.25秒` で150℃・`0.33秒` で絶対最大175℃** に到達（NTC `TH1` は44℃）、40kHz回転50Aで `2.36秒`、またNTC無しの `Q7` も高力率連続時に最熱となるため、ファーム熱保護をスイッチング損失込みRC熱推定＋`Q7` 独立推定へ更新が必要 — [thermal_full_r1130.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/work_carbon/thermal_full_r1130.py), [thermal_full_out.txt](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/work_carbon/thermal_full_out.txt)
+  3. **[軽微]** `U6`（`ISO1044BDR`）直下の `F.Cu` 絶縁帯に旧配線由来の `+5V` 大回り線と `CANH` 線が侵入し、1次–2次間最小間隔が `1.600mm` に縮小 — [check_iso_and_pins.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/work_carbon/check_iso_and_pins.py), [check_stubs_and_silk.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/work_carbon/check_stubs_and_silk.py)
+  4. **[軽微]** ハイブリッド電解 `C1〜C3` のリップル電流がFOC `6Arms` で定格比 `1.25倍`、735 `15A` 連続（`D=0.5`）で定格比 `2.9〜5.7倍` — [ltspice_buck_snub_cap.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/work_carbon/ltspice_buck_snub_cap.py)
+  5. **[軽微]** `NT7`〜`Q5.5` 間の `VBUS` 銅箔抵抗降下（`+0.978mV/A` @25℃）により、高温・高デューティ時のC相高側 `VDS_OCP` トリップ値が約 `46.5〜52.1A` まで低下 — [dc_grid_r1130.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/work_carbon/dc_grid_r1130.py)
+  6. **[確認要]** スナバ `2.2Ω+2.2nF` 化により、50A・`IDRIVE=75kΩ` 時の `SPx` 負スパイクは1x寄生では `−1.74〜−2.35V` で定格内だが、125℃・寄生2倍の最悪重畳時に `−4.17V`（`<−3V: 1.5ns`）となるため試作実測で確認要 — [ltspice_part2.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/work_carbon/ltspice_part2.py)
+  7. **[軽微]** シャント `RLM25FEGMR50M`（0.6mm MnCu単板）の電流出入口非対称により、A/B相（`−4.74%`）とC相（`−2.30%`）に約 `2.5%` の系統感度差が生じる（ソフト相間較正で補正可、温度ドリフトは `+0.64〜1.09%` と良好）— [check_shunt_and_crops.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/work_carbon/check_shunt_and_crops.py)
+  8. **[軽微]** 裏面シルク `(37.5, 7.3)` に旧型番 `'CAN ISO: CA-IS2062A'` が残存 — [check_stubs_and_silk.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/work_carbon/check_stubs_and_silk.py)
+
+詳細は [findings_carbon.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/findings_carbon.md) および補助検証スクリプト（[ltspice_deep_r1130.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/work_carbon/ltspice_deep_r1130.py), [ltspice_clean_check.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/work_carbon/ltspice_clean_check.py), [check_pinout_and_dfm.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1130/work_carbon/check_pinout_and_dfm.py)）をご参照ください。
+
+=== CODEX DONE (exit 0) ===
+=== CODEX DONE (exit 0) model=gemini-4-carbon-high out=review/r1130/log_carbon.log ===

@@ -1,0 +1,26 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\cap_DC_6A_10k_D05.cir
+Start Time: Mon Nov 30 10:56:08 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+C1: Increased Cpar to 1e-10
+C2: Increased Cpar to 1e-10
+C3: Increased Cpar to 1e-10
+CmA: Increased Cpar to 6.5e-12
+CmB: Increased Cpar to 6.5e-12
+CmC: Increased Cpar to 6.5e-12
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 2.781 seconds.
+Total iterations: 1198015
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\cap_DC_6A_10k_D05.cir
+
+ic1_rms: RMS(I(C1))=1.23375145228 FROM 0.0015 TO 0.0025
+ic2_rms: RMS(I(C2))=1.27988835177 FROM 0.0015 TO 0.0025
+ic3_rms: RMS(I(C3))=1.28800709353 FROM 0.0015 TO 0.0025
+imlcc_rms: RMS(I(CmA)+I(CmB)+I(CmC))=0.433595433361 FROM 0.0015 TO 0.0025
+vrip_c: PP(V(bus_C,gnd_C))=0.79378524702 FROM 0.0015 TO 0.0025

@@ -1,0 +1,20 @@
+モデルID: claude-opus-5-5
+
+査読r1130を完成させ、`review/r1130/findings_opus.md` に書きました（最終行に完了の印あり）。重大3件・軽微8件で、致命はありません。前回書いた指摘は、今の基板・CPL・readmeでどれも直っていないことを確かめました。査読を始めた後に変わっていたのは readme だけでした。
+
+重大の3件:
+1. JLCのCPLで、FETのQ1〜Q7が約0.94mmずれて置かれます。ゲートとソースのパッドへの乗りが0.06mmしか残りません。`tools/export_jlc.py` の補正にC145537を足せば直ります。
+2. 高速で振幅50Aを出すと、逆接保護のQ7が3.5秒で150℃に届きます。相のFETで一番早いものは5.0秒なので、Q7が先です。過渡熱の計算で確かめました。ファームの温度推定に電池電流の項を足せば守れます。
+3. 電流が大きすぎるときの保護（DRVのVDS監視）が、高温では50Aより手前で働きます。C相の高側で45A、B相の高側で50Aです。
+
+ひとつ、指定の範囲の外に変化があります。既存の `sim/thermal_50A.py` を import したため、Pythonが `sim/__pycache__/thermal_50A.cpython-312.pyc` を書き直しました。git管理外のキャッシュで、中身は同じソースから作られるので動作は変わりません。ほかに作業フォルダの外で変わったファイルはありません。
+
+委譲: なし（web-fetchを2回使い、JLCとRM0440のページを読んだだけ）
+
+Sources:
+- [JLCPCB PCB Assembly Capabilities](https://jlcpcb.com/capabilities/pcb-assembly-capabilities)
+- [JLCPCB PCBA FAQs part 2](https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2)
+- [JLCPCB edge rails/fiducials](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order)
+- [JLCPCB Capabilities（シルクの文字）](https://api.jlcpcb.com/capabilities/Capabilities)
+- [RM0440 COMP（非公式の写し）](https://stm32.dirba.io/rm0440-stm32g4/24-comparator-comp/)
+=== CODEX DONE (exit 0) model=claude-opus-5-5 effort=max ultracode ===

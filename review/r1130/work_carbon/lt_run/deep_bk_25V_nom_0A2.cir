@@ -1,0 +1,43 @@
+* LMR16006X 700kHz Buck with realistic 5ns switching & PCB parasitics
+.param VIN0=25.2 C14U=1.3 LLOOP=1.5n ILOAD=0.2
+Vbus vbus 0 {VIN0}
+* Path from C13(10uF 50V 1206 -> eff 4.5uF) at 11mm to C14: L=5nH, R=6m
+C13 vbus 0 4.5u Rser=8m Lser=1.2n
+Lbus vbus c14p 5.0n Rser=6m Rpar=40
+* C14 (CCTC 2.2uF 100V 1210 -> eff 1.3uF) between c14p and local buck gnd (g_bk)
+C14 c14p g_bk {C14U}u Rser=5m Lser=0.8n
+Lgnd g_bk 0 0.5n Rser=1m Rpar=20
+* Surface hot loop: C14.1 -> U2.47(VIN) -> U2.45(SW) -> D3(SS16) -> C14.2
+Lvin c14p vin {LLOOP} Rser=3m Rpar=60
+Cpin vin g_bk 40p
+* High-side switch with ~5ns transition (Rg_int+Cg_int) and body diode + Coss(65pF)
+Vramp ramp 0 PULSE(0 1 0 1418n 9n 1n 1428.6n)
+* Stable proportional + current-mode feedback around steady-state duty
+Bpwm pwm_cmd 0 V=if((0.2146 + 1.2*(5.015 - V(vout)) - 0.25*(I(L1)-0.2)) > V(ramp), 5, 0)
+Rdrv pwm_cmd gsw 50
+Cdrv gsw 0 60p
+S1 vin sw gsw 0 BKSW
+.model BKSW SW(Ron=0.90 Roff=1Meg Vt=2.5 Vh=-1.5)
+Dbk sw vin DBODY_BK
+.model DBODY_BK D(Is=1n Rs=0.4 Cjo=55p Vj=0.7 M=0.4 TT=5n)
+* SW trace to D3.K and L1.1
+Lsw sw sw_d3 1.2n Rser=2m Rpar=80
+D3 g_bk sw_d3 D_SS16
+.model D_SS16 D(Is=3u N=1.06 Rs=0.065 Cjo=140p Vj=0.45 M=0.45 TT=2n BV=65 IBV=1m)
+L1 sw_d3 vout 22u Rser=0.165 Cpar=6p
+C18 vout 0 11u Rser=6m Lser=1.0n
+Iload vout 0 {ILOAD}
+.ic V(vout)=5.015 I(L1)={ILOAD} V(c14p)={VIN0}
+.options reltol=1e-3 abstol=1e-6 vntol=1e-4
+.tran 0 90u 65u 0.4n
+.meas TRAN vin_max MAX V(vin,g_bk)
+.meas TRAN vin_min MIN V(vin,g_bk)
+.meas TRAN sw_min MIN V(sw,g_bk)
+.meas TRAN t_sw_m03 INTEG (if(V(sw,g_bk)<-0.3, 1e9, 0)) FROM 70u TO 71.4286u
+.meas TRAN t_sw_m20 INTEG (if(V(sw,g_bk)<-2.0, 1e9, 0)) FROM 70u TO 71.4286u
+.meas TRAN il1_max MAX I(L1)
+.meas TRAN il1_min MIN I(L1)
+.meas TRAN vout_pp PP V(vout)
+.meas TRAN p_sw AVG (V(vin,sw)*I(S1))
+.meas TRAN p_d3 AVG (V(g_bk,sw_d3)*I(D3))
+.end

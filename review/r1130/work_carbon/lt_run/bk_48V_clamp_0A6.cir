@@ -1,0 +1,39 @@
+* DRV8323R buck with C14 DC-bias variation & 48V surge input
+Vin vi 0 48.4
+Rb vi b0 20m
+Lb b0 bus 50n Rpar=10
+Cblk bus cb 300u
+Rblk cb 0 10m
+Lc bus c1 6n Rpar=50
+C13 c1 c13 2u
+R13 c13 g0 8m
+* C14 (2.2uF 100V 1210 CCTC) near VIN/BGND
+Cin c1 c2 0.25u
+Rc c2 g0 5m
+Lloop c1 vin 8n Rpar=10
+S1 vin sw ctl 0 SW
+Dbody sw vin DB
+Coss vin sw 100p
+Cpin vin g0 100p
+Vctl ctl 0 PULSE(0 1 100n 4n 4n 160n 1428n)
+Lw sw k 1.5n Rpar=50
+D3 gd k SS16
+Ld 0 gd 1.5n Rpar=50
+Lg g0 0 0.8n Rpar=50
+Cs sw 0 60p
+L1 sw out 22u Rser=0.10
+Co out 0 10u Rser=5m
+Iload out 0 0.6
+.model SW SW(Ron=0.9 Roff=1Meg Vt=0.5 Vh=-0.4)
+.model SS16 D(Is=5u Rs=0.045 Cjo=180p N=1.08 Bv=65)
+.model DB D(Is=1n Rs=0.5 Cjo=20p N=1.2)
+.ic V(out)=5.02
+.tran 0 120u 80u 0.5n
+.meas TRAN sw_min MIN V(sw)
+.meas TRAN sw_lt_m03_ns INTEG (if(V(sw)<-0.3, 1e9, 0)) FROM 100u TO 101.43u
+.meas TRAN sw_lt_m20_ns INTEG (if(V(sw)<-2.0, 1e9, 0)) FROM 100u TO 101.43u
+.meas TRAN vin_pk MAX V(vin)
+.meas TRAN vin_pp PP V(vin)
+.meas TRAN vout_pp PP V(out)
+.meas TRAN il1_pk MAX I(L1)
+.end

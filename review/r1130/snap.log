@@ -1,0 +1,52 @@
+review/r1130:
+total 520
+drwxr-xr-x 1 naota 197609      0 Nov 30 11:54 .
+drwxr-xr-x 1 naota 197609      0 Nov 30 00:09 ..
+-rw-r--r-- 1 naota 197609   5460 Nov 30 00:10 _common.md
+-rw-r--r-- 1 naota 197609   1060 Nov 30 11:55 base_commit.txt
+-rw-r--r-- 1 naota 197609   1271 Nov 30 11:55 drc.rpt
+-rw-r--r-- 1 naota 197609   1046 Nov 30 11:55 erc.rpt
+-rw-r--r-- 1 naota 197609  44934 Nov 30 10:48 findings_argon.md
+-rw-r--r-- 1 naota 197609   7223 Nov 30 10:30 findings_carbon.md
+-rw-r--r-- 1 naota 197609  17502 Nov 30 11:12 findings_opus.md
+-rwxr-xr-x 1 naota 197609   1166 Nov 30 11:05 go.sh
+drwxr-xr-x 1 naota 197609      0 Nov 30 11:55 img
+drwxr-xr-x 1 naota 197609      0 Nov 30 10:15 jlc
+-rw-r--r-- 1 naota 197609   7761 Nov 30 10:49 log_argon.log
+-rw-r--r-- 1 naota 197609    348 Nov 30 11:05 log_carbon.log
+-rw-r--r-- 1 naota 197609   7004 Nov 30 11:05 log_carbon_1.log
+-rw-r--r-- 1 naota 197609      0 Nov 30 10:15 log_opus.log
+-rw-r--r-- 1 naota 197609  25466 Nov 30 11:54 netlist.txt
+-rw-r--r-- 1 naota 197609  25466 Nov 30 11:54 netlist_1030.txt
+-rw-r--r-- 1 naota 197609 244454 Nov 30 11:54 pancake.xml
+-rw-r--r-- 1 naota 197609   9987 Nov 30 11:54 pos.csv
+-rw-r--r-- 1 naota 197609   9987 Nov 30 11:54 pos_1015.csv
+-rw-r--r-- 1 naota 197609   6834 Nov 30 00:10 prompt_argon.md
+-rw-r--r-- 1 naota 197609   6157 Nov 30 00:10 prompt_carbon.md
+-rw-r--r-- 1 naota 197609   6956 Nov 30 11:05 prompt_carbon2.md
+-rw-r--r-- 1 naota 197609   6180 Nov 30 00:10 prompt_opus.md
+-rw-r--r-- 1 naota 197609      0 Nov 30 11:54 snap.log
+-rwxr-xr-x 1 naota 197609   1488 Nov 30 00:10 snap.sh
+drwxr-xr-x 1 naota 197609      0 Nov 30 10:41 work_argon
+drwxr-xr-x 1 naota 197609      0 Nov 30 11:03 work_carbon
+drwxr-xr-x 1 naota 197609      0 Nov 30 11:00 work_opus
+
+review/r1130/img:
+total 4404
+drwxr-xr-x 1 naota 197609      0 Nov 30 11:55 .
+drwxr-xr-x 1 naota 197609      0 Nov 30 11:54 ..
+-rw-r--r-- 1 naota 197609 281351 Nov 30 11:55 B.Cu.pdf
+-rw-r--r-- 1 naota 197609 291060 Nov 30 11:55 B.Cu.png
+-rw-r--r-- 1 naota 197609 478404 Nov 30 11:55 F.Cu.pdf
+-rw-r--r-- 1 naota 197609 443602 Nov 30 11:55 F.Cu.png
+-rw-r--r-- 1 naota 197609 201055 Nov 30 11:55 F.Fab.pdf
+-rw-r--r-- 1 naota 197609 397301 Nov 30 11:55 F.Fab.png
+-rw-r--r-- 1 naota 197609 277773 Nov 30 11:55 In1.Cu.pdf
+-rw-r--r-- 1 naota 197609 260171 Nov 30 11:55 In1.Cu.png
+-rw-r--r-- 1 naota 197609 298339 Nov 30 11:55 In2.Cu.pdf
+-rw-r--r-- 1 naota 197609 292593 Nov 30 11:55 In2.Cu.png
+-rw-r--r-- 1 naota 197609 526428 Nov 30 11:55 sch.pdf
+-rw-r--r-- 1 naota 197609  68160 Nov 30 11:55 sch_1.png
+-rw-r--r-- 1 naota 197609 103261 Nov 30 11:55 sch_2.png
+-rw-r--r-- 1 naota 197609 264009 Nov 30 11:55 sch_3.png
+-rw-r--r-- 1 naota 197609 284795 Nov 30 11:55 sch_4.png

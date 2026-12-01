@@ -1,0 +1,31 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\fix_bk_48V_clamp_0A2.cir
+Start Time: Tue Dec  1 01:00:00 2026
+Options:reltol=1e-3 abstol=1e-6 vntol=1e-4
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+abstol = 1e-06
+volttol = 0.0001
+C13: Increased Cpar to 2e-12
+C14: Increased Cpar to 4e-13
+C18: Increased Cpar to 1.1e-11
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 2.348 seconds.
+Total iterations: 1238203
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\fix_bk_48V_clamp_0A2.cir
+
+vin_max: MAX(V(vin,g_bk))=61.6497273892 FROM 6.5e-05 TO 9e-05
+vin_min: MIN(V(vin,g_bk))=36.6872460768 FROM 6.5e-05 TO 9e-05
+sw_min: MIN(V(sw,g_bk))=-5.30087327957 FROM 6.5e-05 TO 9e-05
+t_sw_m03: INTEG(if(V(sw,g_bk)<-0.3, 1e9, 0))=210.977991521 FROM 7e-05 TO 7.14286e-05
+t_sw_m20: INTEG(if(V(sw,g_bk)<-2.0, 1e9, 0))=10.2240074145 FROM 7e-05 TO 7.14286e-05
+il1_max: MAX(I(L1))=0.527769446373 FROM 6.5e-05 TO 9e-05
+il1_min: MIN(I(L1))=-0.127143323421 FROM 6.5e-05 TO 9e-05
+vout_pp: PP(V(vout))=13.2529420853 FROM 6.5e-05 TO 9e-05
+p_sw: AVG(V(vin,sw)*I(S1))=-0.885410628784 FROM 6.5e-05 TO 9e-05
+p_d3: AVG(V(g_bk,sw_d3)*I(D3))=0.0541425543709 FROM 6.5e-05 TO 9e-05

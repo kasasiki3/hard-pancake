@@ -1,0 +1,80 @@
+* half bridge
+* LPG: PGND〜GNDプレーン〜シャントGND端の誘導分
+.param LPG=3n LPK=0.3n LCAP=0.35n LD=.9n LSW=.2n LSH=.8n LRET=.5n LGH=35n LGL=1p IS=60m IK=120m IL=50 VB=25.2
+Vb bat 0 {VB}
+Rb bat b1 10m
+Lb b1 vb 1u Rpar=100
+* bulk 100uF (30mohm, ESL) near each phase + other two
+Lbk vb k1 8n Rpar=100
+Rbk k1 k2 30m
+Cbk k2 0 100u
+Lk2 vb k3 10n Rpar=100
+Rk2 k3 k4 15m
+Ck2 k4 0 200u
+* ceramics: 2.2u 100V (1.5u at bias) + 0.1u
+Lc1 vb c1 {LCAP} Rpar=100
+Rc1 c1 c2 4m
+Cc1 c2 gl0 1.5u
+Lc2 vb c3 0.5n Rpar=100
+Rc2 c3 c4 15m
+Cc2 c4 gl0 0.09u
+Lret gl0 0 {LRET} Rpar=100
+Ld vb dh {LD} Rpar=100
+Lhd dh dhi {LPK} Rpar=100
+M1 dhi ghi shi shi FET
+Lhs shi sw {LPK} Rpar=100
+Lsw sw dl {LSW} Rpar=100
+Lld dl dli {LPK} Rpar=100
+M2 dli gli sli sli FET
+Lls sli sp {LPK} Rpar=100
+Rsh sp sn 0.5m
+Lsh sn 0 {LSH} Rpar=100
+* snubber
+L45 dh n45 .8n Rpar=100
+C45 n45 sp 0.8u
+Rsh1 dh s1 1
+Lsh1 s1 s1b 1n
+Csh1 s1b sw 4.7n
+Rsl1 dl s2 1
+Lsl1 s2 s2b 1n
+Csl1 s2b sp 4.7n
+Lcl tap kcl 1.70n Rpar=100
+Dcl pg kcl DCL
+.model DCL D(Is=31.7u Rs=.051 N=1.373 Cjo=110p M=.35 Eg=.69 Xti=2 Bv=40)
+
+* gate lines
+Lgh gh0 gha {LGH} Rpar=100
+Rgh gha ghi 1.2
+Lgl1 gl00 tap 10.79n Rpar=100
+Lgl2 tap gla 29.93n Rpar=100
+Rgl gla gli 1.2
+* driver: source IS / sink IK; off side held by 2A strong pulldown while other side on. return = own source trace
+Bgh sw gh0 I=limit(4*(V(ch)*10.5-V(gh0,sw)), -(IK+V(cl)*2), IS)
+Lpg pg 0 {LPG} Rpar=100
+Bgl pg gl00 I=limit(4*(V(cl)*10.5-V(gl00,pg)), -(IK+V(ch)*2), IS)
+Vch ch 0 PULSE(0 1 3u 5n 5n 4u 100u)
+Vcl cl 0 PULSE(1 0 1.5u 5n 5n 7.5u 100u)
+Iload sw 0 {IL} 
+Cp sw 0 100p
+.model FET VDMOS(Rg=0 Vto=2.1 Kp=121 Rd=1.4m Rs=0.4m Rb=1.5m Cgdmax=0.9n Cgdmin=0.028n A=1.2 Cgs=3.55n Cjo=9.5n M=0.5 VJ=0.8 Is=1p TT=15n BV=66 Ibv=1m Rds=10Meg)
+.options reltol=2e-3 abstol=1e-6 vntol=1e-4 cshunt=1e-15
+.tran 0 12u 0 1n
+.meas TRAN vdsl_pk MAX V(dli,sli) FROM 1u TO 12u
+.meas TRAN vdsh_pk MAX V(dhi,shi) FROM 1u TO 12u
+.meas TRAN sw_min MIN V(sw) FROM 1u TO 12u
+.meas TRAN sw_max MAX V(sw) FROM 1u TO 12u
+.meas TRAN gl_bump MAX V(gli,sli) FROM 3u TO 7u
+.meas TRAN gh_bump MAX V(ghi,shi) FROM 9u TO 12u
+.meas TRAN gh_pk MAX V(ghi,shi) FROM 1u TO 12u
+.meas TRAN gl_pk MAX V(gli,sli) FROM 1u TO 12u
+.meas TRAN vb_pk MAX V(vb) FROM 1u TO 12u
+.meas TRAN vb_min MIN V(vb) FROM 1u TO 12u
+.meas TRAN sh_pk MAX V(sp) FROM 1u TO 12u
+.meas TRAN sp_min MIN V(sp) FROM 1u TO 12u
+.meas TRAN sw_minl MIN V(sw) FROM 1u TO 12u
+.meas TRAN gl_min MIN V(gl00,pg) FROM 1u TO 12u
+.meas TRAN idl_pk MAX I(Lld) FROM 3u TO 7u
+.meas TRAN gl_bumpx MAX V(gli,sli) FROM 3u TO 7u
+.meas TRAN idcl_pk MAX I(Dcl) FROM 1u TO 12u
+.meas TRAN gl_minpin MIN V(tap,pg) FROM 1u TO 12u
+.end

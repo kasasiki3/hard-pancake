@@ -1,0 +1,47 @@
+* Q7 hot plug (rev)
+* battery: ideal source + ESR, contact closes as 20ns ramp; cable L/R on both conductors
+Vb bat 0 PWL(0 0 1u 0 1.02u 25.2)
+Rbi bat b1 30m
+Lp b1 cp 0.1u Rpar=50
+Rp cp cp2 5m
+Ln 0 cn 0.1u Rpar=50
+Rn cn cn2 5m
+* forward: + -> VBUS, - -> BATT- (Q7 drain). reverse: + -> BATT-, - -> VBUS
+Rcp cp2 bm 1m
+Rcn cn2 vbus 1m
+* board between vbus and bgx (bgx = Q7 source)
+Cbk vbus k1 300u
+Rbk k1 k2 10m
+Lbk k2 bgx 5n
+Ccer vbus c1 10u
+Rcer c1 bgx 3m
+* TVS SMBJ30A (VBR 33.3-36.8V, clamp 48.4V@12.4A): anode bgx, cathode vbus
+Dtvs bgx vbus TVS
+.model TVS D(Is=1e-11 N=1.6 Rs=0.9 BV=34 IBV=1m Cjo=1.5n M=0.4)
+* bridge body diodes (3 phases: LS + HS in series), bgx -> vbus
+Dlb bgx sw BD
+Dhb sw vbus BD
+.model BD D(Is=3p N=1.1 Rs=0.7m Cjo=20n M=0.5 TT=15n)
+* Q7: D=bm, G=g7, S=bgx
+M7 bm g7 bgx bgx FET
+R40 vbus g7 100k
+Dz bgx g7 ZEN
+.model ZEN D(Is=1e-14 N=1.0 Rs=15 BV=11.6 IBV=1m Cjo=80p M=0.33)
+.model FET VDMOS(Rg=0 Vto=1.6 Kp=121 Rd=1.4m Rs=0.4m Rb=1.5m Cgdmax=0.9n Cgdmin=0.028n A=1.2 Cgs=3.55n Cjo=9.5n M=0.5 VJ=0.8 Is=1p TT=15n BV=66 Ibv=1m Rds=10Meg)
+.options reltol=1e-3 abstol=1e-7 vntol=1e-5 cshunt=1e-15
+.tran 0 200u 0 2n
+.meas TRAN vds_max MAX V(bm,bgx)
+.meas TRAN vds_min MIN V(bm,bgx)
+.meas TRAN vgs_max MAX V(g7,bgx)
+.meas TRAN vgs_min MIN V(g7,bgx)
+.meas TRAN vbus_max MAX V(vbus,bgx)
+.meas TRAN vbus_min MIN V(vbus,bgx)
+.meas TRAN id_max MAX Id(M7)
+.meas TRAN id_min MIN Id(M7)
+.meas TRAN ptot INTEG V(bm,bgx)*Id(M7)
+.meas TRAN itvs_max MAX -I(Dtvs)
+.meas TRAN etvs INTEG -V(vbus,bgx)*I(Dtvs)
+.meas TRAN vbus_end FIND V(vbus,bgx) AT 200u
+.meas TRAN vgs_end FIND V(g7,bgx) AT 200u
+.meas TRAN t_on WHEN V(g7,bgx)=4 RISE=1
+.end

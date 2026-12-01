@@ -1,0 +1,34 @@
+=== 1. 5V降圧 (LMR16006X 700kHz, tr/tf=5ns, 実配線ループL=2.2nH/4.4nH) ===
+  25V_nom_0A2      : VIN= 0.00.. 0.00V | SW_min=  0.00V (<-0.3V: 0.0ns, <-2V: 0.0ns) | IL1=0.00..0.00A | Vout_pp= 0.0mV | P_IC=  0.0mW, P_D3=  0.0mW
+  25V_lowC_0A6     : VIN= 0.00.. 0.00V | SW_min=  0.00V (<-0.3V: 0.0ns, <-2V: 0.0ns) | IL1=0.00..0.00A | Vout_pp= 0.0mV | P_IC=  0.0mW, P_D3=  0.0mW
+  25V_2xL_0A6      : VIN= 0.00.. 0.00V | SW_min=  0.00V (<-0.3V: 0.0ns, <-2V: 0.0ns) | IL1=0.00..0.00A | Vout_pp= 0.0mV | P_IC=  0.0mW, P_D3=  0.0mW
+  48V_clamp_0A2    : VIN= 0.00.. 0.00V | SW_min=  0.00V (<-0.3V: 0.0ns, <-2V: 0.0ns) | IL1=0.00..0.00A | Vout_pp= 0.0mV | P_IC=  0.0mW, P_D3=  0.0mW
+  48V_lowC2xL_0A6  : VIN= 0.00.. 0.00V | SW_min=  0.00V (<-0.3V: 0.0ns, <-2V: 0.0ns) | IL1=0.00..0.00A | Vout_pp= 0.0mV | P_IC=  0.0mW, P_D3=  0.0mW
+  10V_min_0A6      : VIN= 0.00.. 0.00V | SW_min=  0.00V (<-0.3V: 0.0ns, <-2V: 0.0ns) | IL1=0.00..0.00A | Vout_pp= 0.0mV | P_IC=  0.0mW, P_D3=  0.0mW
+
+=== 2. RCスナバ抵抗 R31~R36 (2.2ohm 1206 0.25W) 1周期エネルギー & 消費電力 ===
+  25V_0A_2n2_75k    : E_HS= 0.37uJ, E_LS= 0.37uJ | @20kHz: HS=  0.0mW, LS=  0.0mW | @40kHz: HS=  0.0mW, LS=  0.0mW | Ppk_LS=  9.3W
+  25V_20A_2n2_75k   : E_HS= 0.63uJ, E_LS= 0.64uJ | @20kHz: HS=  0.0mW, LS=  0.0mW | @40kHz: HS=  0.0mW, LS=  0.0mW | Ppk_LS= 54.1W
+  25V_50A_2n2_75k   : E_HS= 0.73uJ, E_LS= 0.81uJ | @20kHz: HS=  0.0mW, LS=  0.0mW | @40kHz: HS=  0.0mW, LS=  0.0mW | Ppk_LS=133.0W
+  25V_50A_2n64_75k  : E_HS= 0.94uJ, E_LS= 1.01uJ | @20kHz: HS=  0.0mW, LS=  0.0mW | @40kHz: HS=  0.0mW, LS=  0.0mW | Ppk_LS=141.7W
+  28V_50A_2n64_75k  : E_HS= 1.10uJ, E_LS= 1.16uJ | @20kHz: HS=  0.0mW, LS=  0.0mW | @40kHz: HS=  0.0mW, LS=  0.0mW | Ppk_LS=144.6W
+  25V_50A_2n2_18k   : E_HS= 1.05uJ, E_LS= 0.89uJ | @20kHz: HS=  0.0mW, LS=  0.0mW | @40kHz: HS=  0.0mW, LS=  0.0mW | Ppk_LS=146.7W
+
+=== 3. 全OFF遮断・ヒューズ溶断ロードダンプ過渡 (LTspice) ===
+  5010_50A_battON     : Vbus_pk=66.54V | Itvs_pk=28.73A | Ptvs_pk=1911.4W | Etvs=  0.00mJ (dur=  0.0us)
+  5010_50A_fuseBlown  : Vbus_pk=70.49V | Itvs_pk=29.56A | Ptvs_pk=2083.6W | Etvs=  0.00mJ (dur=  0.0us)
+  735_50A_100u_fBlow  : Vbus_pk=70.49V | Itvs_pk=29.56A | Ptvs_pk=2083.7W | Etvs= 17.14mJ (dur=1024.4us)
+  735_50A_300u_fBlow  : Vbus_pk=70.49V | Itvs_pk=29.56A | Ptvs_pk=2083.7W | Etvs=235.94mJ (dur=1440.5us)
+  735_75A_300u_fBlow  : Vbus_pk=90.13V | Itvs_pk=46.64A | Ptvs_pk=4203.4W | Etvs=630.63mJ (dur=1462.9us)
+  Regen_28V_50A_open  : Vbus_pk=71.25V | Itvs_pk=30.22A | Ptvs_pk=2153.1W | Etvs=394.80mJ (dur=1457.6us)
+
+=== 4. Q7 正接続ホットプラグ & 3回チャタリング時のダイ温度上昇 dTj_max (Cauer 4段連成) ===
+  Single_6S_0u3H  : Inrush_pk=497.5A | Eq7= 17.78mJ | dTj_max = +49.19 degC
+  Single_6S_1u0H  : Inrush_pk=328.0A | Eq7= 19.12mJ | dTj_max = +32.52 degC
+  Bounce3x_50A    : Inrush_pk=485.6A | Eq7=150.52mJ | dTj_max = +83.45 degC
+
+=== 5. DRV8323RH チャージポンプ VCP リップル & CPUV余裕 (40kHz 3相同時スイッチング) ===
+  25V_40k_typ    : Ivcp_avg=7.14mA | V(VCP-VM)_avg=10.64V | V(VCP-VM)_min=10.43V (pp=372.5mV, CPUV=2.8V)
+  10V_40k_minVM  : Ivcp_avg=6.19mA | V(VCP-VM)_avg= 8.46V | V(VCP-VM)_min= 8.30V (pp=267.3mV, CPUV=2.8V)
+  9V_40k_sag     : Ivcp_avg=5.71mA | V(VCP-VM)_avg= 7.52V | V(VCP-VM)_min= 7.39V (pp=222.2mV, CPUV=2.8V)
+  6V_40k_uvlo    : Ivcp_avg=4.52mA | V(VCP-VM)_avg= 4.86V | V(VCP-VM)_min= 4.79V (pp=144.4mV, CPUV=2.8V)

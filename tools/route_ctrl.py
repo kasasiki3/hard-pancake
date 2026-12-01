@@ -22,7 +22,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "tools", "build")
 OUT = os.path.join(ROOT, "kicad", "pancake.kicad_pcb")
 MOVED = ("U4", "U5", "R21", "R22", "R23", "R24", "R25", "R26", "U7", "U8", "U9", "C48", "JP1", "JP2", "JP3", "JP4", "J7", "SW1", "D4", "D5",
-         "R19", "R20", "R1", "J5", "J6", "C49", "C50", "R39", "D7", "D8", "D9", "TP13", "NT7") + tuple(
+         "R19", "R20", "R1", "J5", "J6", "C49", "C50", "R39", "D7", "D8", "D9", "TP13", "NT7",
+         # 2026-11-29 絶縁CANをISO1044BDR＋L78M05に変更
+         "U6", "U10", "C39", "C40", "C41", "C42", "C43") + tuple(
     # 2026-11-26 パワー段を横並びに作り直した（スナバ・相ごとのNTCも追加）
     "Q1 Q2 Q3 Q4 Q5 Q6 R11 R13 R15 C45 C46 C47 C60 C61 C62 NT1 NT2 NT3 NT4 NT5 NT6 J2 J3 J4 TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 "
     "R31 R32 R33 R34 R35 R36 R37 R38 C51 C52 C53 C54 C55 C56 C57 C58 C59 TH1 TH2 TH3".split())
@@ -32,7 +34,8 @@ CUT_X = 70.4
 CUT_BOXES = [(59.3, 1.5, 73.3, 8.8),   # SWD端子の旧位置
              (10, 34.5, 72, 68 + DY),   # パワー段（C1〜C3がy=35へ下がったので34.5から切る。DRVからの束は y=39 で固定線とつなぐ）
              (65.3, 14.5, 68.6, 19.2),   # マイコンの右（PA2・PA3を出すため、隣のISENSE_A等も引き直す）
-             (16.8, 8.6, 29.0, 26.6)]   # CANの島のジャンパ（2026-11-29 ピンヘッダに変更）。左端はJ9からCAN2Lへの斜めの線（端16.7）を残す位置
+             (16.8, 8.6, 29.0, 26.6),
+             (10.5, 0.5, 38.5, 17.5)]    # 2026-11-29 絶縁CAN（U6をISO1044に、島の上にU10）   # CANの島のジャンパ（2026-11-29 ピンヘッダに変更）。左端はJ9からCAN2Lへの斜めの線（端16.7）を残す位置
 EXTRA = ("/パワー段/ISENSE_A",)
 W40 = ("+5V", "/制御 (MCU・CAN・エンコーダ)/SWD_5V")
 CLR = .2
@@ -89,7 +92,9 @@ r = json.load(open(os.path.join(ROOT, "tools", "routes_92.json"), encoding="utf-
 # 2026-11-29 JP5・JP6をやめ、エンコーダの電源を直結にした（ENC1=+3V3、ENC2=+5V）。前の配線のネット名を今の名前へ
 RENAME = {"Net-(J5-Pin_1)": "+3V3", "Net-(J6-Pin_1)": "+5V",
           # 2026-11-29 GLxにショットキー（D7〜D9）を足したので、低側のゲートのネット名がカソードの名前になった
-          "Net-(Q2-G)": "Net-(D7-K)", "Net-(Q4-G)": "Net-(D8-K)", "Net-(Q6-G)": "Net-(D9-K)"}
+          "Net-(Q2-G)": "Net-(D7-K)", "Net-(Q4-G)": "Net-(D8-K)", "Net-(Q6-G)": "Net-(D9-K)",
+          # 2026-11-29 絶縁CANをISO1044＋L78M05に。RJ45の4-5番（バスの12V）はL78M05の入力の名前になった
+          "Net-(J8-Pad4)": "Net-(U10-IN)"}
 for t in r["tracks"] + r["vias"]:
     t[0] = RENAME.get(t[0], t[0])
 # 2026-11-29 TP13（VCP）をC15の左へ移したので、前のTP13（39.4,30.2）へ下りていたVCPの枝を消す。
@@ -106,6 +111,9 @@ def dropped(net, p, q):
 
 
 base_t, base_v = [], []
+NETNAMES = {n for f in b.Footprints() for n in (p.GetNetname() for p in f.Pads())} | {z.GetNetname() for z in b.Zones()}
+r["tracks"] = [t for t in r["tracks"] if t[0] in NETNAMES]    # 今の回路に無いネット（CA-IS2062AのVISOなど）の線・ビアは捨てる
+r["vias"] = [v for v in r["vias"] if v[0] in NETNAMES]
 for net, layer, w, p, q in r["tracks"]:
     if net in CUTN and (in_cut(*p) or in_cut(*q)) or dropped(net, p, q):
         continue
@@ -629,45 +637,47 @@ for net, x, y, d in all_v:
     v.SetNet(b.FindNet(net))
     b.Add(v)
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
-# ビアの無いGNDの島（表・裏）に、空いている所を探してビアを打つ（切り口の整理で古いGNDビアが消えた所など）
-gv = [Point(t.GetPosition().x / 1e6, t.GetPosition().y / 1e6) for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T and t.GetNetname() == "GND"]
-gv += [Point(p.GetPosition().x / 1e6, p.GetPosition().y / 1e6) for f in b.Footprints() for p in f.Pads() if p.GetNetname() == "GND" and p.GetDrillSizeX() > 0]
-vb = blocked("GND", "v")
-vok = ~(vb[0] | vb[1] | NOVIA | HOLES)
+# ビアの無いGND・GND_ISOの島（表・裏）に、空いている所を探してビアを打つ（切り口の整理で古いビアが消えた所など。
+# GND_ISOは2026-11-29 絶縁CANの作り直しで、表面のESD・終端のコンデンサの片がつながらなくなったので足した）
 added = 0
-for z in b.Zones():
-    if z.GetNetname() != "GND":
-        continue
-    for li, l in enumerate(LAY):
-        if not z.IsOnLayer(l):
+for GNET in ("GND", "GND_ISO"):
+    gv = [Point(t.GetPosition().x / 1e6, t.GetPosition().y / 1e6) for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T and t.GetNetname() == GNET]
+    gv += [Point(p.GetPosition().x / 1e6, p.GetPosition().y / 1e6) for f in b.Footprints() for p in f.Pads() if p.GetNetname() == GNET and p.GetDrillSizeX() > 0]
+    vb = blocked(GNET, "v")
+    vok = ~(vb[0] | vb[1] | NOVIA | HOLES)
+    for z in b.Zones():
+        if z.GetNetname() != GNET:
             continue
-        fp = z.GetFilledPolysList(l)
-        for k in range(fp.OutlineCount()):
-            ol = fp.Outline(k)
-            pg = Polygon([(ol.CPoint(j).x / 1e6, ol.CPoint(j).y / 1e6) for j in range(ol.PointCount())]).buffer(0)
-            if any(pg.contains(v) for v in gv):
+        for li, l in enumerate(LAY):
+            if not z.IsOnLayer(l):
                 continue
-            inner = pg.buffer(-(VD / 2 + .05))
-            if inner.is_empty:
-                continue
-            m = shapely.contains_xy(inner, gx, gy) & vok
-            js, is_ = np.nonzero(m)
-            if len(js) == 0:
-                print("  GND island without via", round(pg.centroid.x, 1), round(pg.centroid.y, 1))
-                continue
-            c0 = inner.centroid
-            n = int(np.argmin((X0 + is_ * S - c0.x) ** 2 + (Y0 + js * S - c0.y) ** 2))
-            x, y = round(X0 + is_[n] * S, 3), round(Y0 + js[n] * S, 3)
-            v = pcbnew.PCB_VIA(b)
-            v.SetPosition(V(x, y))
-            v.SetWidth(MM(VD))
-            v.SetDrill(MM(.3))
-            v.SetNet(b.FindNet("GND"))
-            b.Add(v)
-            gv.append(Point(x, y))
-            add_hole(x, y)
-            vok &= ~HOLES
-            added += 1
+            fp = z.GetFilledPolysList(l)
+            for k in range(fp.OutlineCount()):
+                ol = fp.Outline(k)
+                pg = Polygon([(ol.CPoint(j).x / 1e6, ol.CPoint(j).y / 1e6) for j in range(ol.PointCount())]).buffer(0)
+                if any(pg.contains(v) for v in gv):
+                    continue
+                inner = pg.buffer(-(VD / 2 + .05))
+                if inner.is_empty:
+                    continue
+                m = shapely.contains_xy(inner, gx, gy) & vok
+                js, is_ = np.nonzero(m)
+                if len(js) == 0:
+                    print("  %s island without via" % GNET, round(pg.centroid.x, 1), round(pg.centroid.y, 1))
+                    continue
+                c0 = inner.centroid
+                n = int(np.argmin((X0 + is_ * S - c0.x) ** 2 + (Y0 + js * S - c0.y) ** 2))
+                x, y = round(X0 + is_[n] * S, 3), round(Y0 + js[n] * S, 3)
+                v = pcbnew.PCB_VIA(b)
+                v.SetPosition(V(x, y))
+                v.SetWidth(MM(VD))
+                v.SetDrill(MM(.3))
+                v.SetNet(b.FindNet(GNET))
+                b.Add(v)
+                gv.append(Point(x, y))
+                add_hole(x, y)
+                vok &= ~HOLES
+                added += 1
 if added:
     print("GND stitching vias", added)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())

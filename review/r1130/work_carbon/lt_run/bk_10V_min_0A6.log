@@ -1,0 +1,22 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\bk_10V_min_0A6.cir
+Start Time: Mon Nov 30 10:35:46 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 1.487 seconds.
+Total iterations: 547766
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1130\work_carbon\lt_run\bk_10V_min_0A6.cir
+
+sw_min: MIN(V(sw))=-1.19701683521 FROM 8e-05 TO 0.00012
+sw_lt_m03_ns: INTEG(if(V(sw)<-0.3, 1e9, 0))=634.930025532 FROM 0.0001 TO 0.00010143
+sw_lt_m20_ns: INTEG(if(V(sw)<-2.0, 1e9, 0))=0 FROM 0.0001 TO 0.00010143
+vin_pk: MAX(V(vin))=13.9947099686 FROM 8e-05 TO 0.00012
+vin_pp: PP(V(vin))=9.14365434647 FROM 8e-05 TO 0.00012
+vout_pp: PP(V(out))=0.28365278244 FROM 8e-05 TO 0.00012
+il1_pk: MAX(I(L1))=0.636318743229 FROM 8e-05 TO 0.00012
