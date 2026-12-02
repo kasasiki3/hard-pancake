@@ -1,0 +1,11 @@
+商品ページの詳細取得と案A向けの追加検索を実行中です。完了次第、結果を確認します。
+最終候補12件の出荷元・販売元・送料条件を確認中です。完了次第、`result_amazon.md` にまとめます。
+Amazon.co.jp の個別商品ページ（`/dp/ASIN`）を直接取得して寸法・価格・送料条件・在庫・配送目安・付属物を確認し、[result_amazon.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/heatsink/result_amazon.md) にまとめました。
+
+### 要点
+- **収録件数**: 計12件（案A 4件［無加工適合2件＋幅+1〜+2mmの要カット2件］、案B 8件［無加工適合7件＋長さ+2mmの要カット1件］）
+- **案Aの傾向**: Amazon.co.jp では 50×12×8mm 前後の無加工適合品の流通が少なく、無加工適合は uxcell `50 x 11 x 5mm`（5個入 `B08JGB6LZX`／10個入 `B08JG32K8B`）のみ確認できた。おすすめは Amazon 出荷で3〜5日・5個￥533の `B08JGB6LZX`。
+- **案Bの傾向**: `50×25×10mm` が最も豊富で、`60×20×10mm`（`B09M8M5J81`）も確認できた。おすすめは在庫あり・3〜4日・4個￥871のオーディオファン `25mm × 50mm × 10mm`（`B099JF35TG`、1個単品なら送料無料￥408・約2日の `B0HB9CP6V5`）。
+
+=== CODEX DONE ===
+=== CODEX DONE (exit 0) model=gemini-4-neon-medium out=log_amazon.log ===

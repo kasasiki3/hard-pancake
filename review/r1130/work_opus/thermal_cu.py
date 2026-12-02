@@ -19,7 +19,7 @@ import thermal_50A as T5   # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CU_O = float(os.environ.get("CU_O", "35e-6")); CU_I = float(os.environ.get("CU_I", "35e-6"))
-GRID = os.path.join(HERE, "grid02.npz")
+GRID = os.path.join(HERE, os.environ.get("GRID", "grid02.npz"))   # 2026-12-02 パッド内ビアの比較のため差し替え可能に
 
 
 def load_board(coarse=2):
@@ -229,7 +229,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 5:
         MOD = float(sys.argv[5])
     sc, labels, rec, cw = run(key, ta, tend)
-    tg = "thcu_%s_o%d_i%d_m%.2f%s" % (key, round(CU_O*1e6), round(CU_I*1e6), MOD, (("_" + os.environ["HS"]) if os.environ.get("HS") else "") + (("_capx" + os.environ["CAPX"]) if os.environ.get("CAPX") else "") + (("_I" + os.environ["IAMP"]) if os.environ.get("IAMP") else ""))
+    tg = "thcu_%s_o%d_i%d_m%.2f%s" % (key, round(CU_O*1e6), round(CU_I*1e6), MOD, (("_" + os.environ["HS"]) if os.environ.get("HS") else "") + (("_capx" + os.environ["CAPX"]) if os.environ.get("CAPX") else "") + (("_I" + os.environ["IAMP"]) if os.environ.get("IAMP") else "") + (("_" + os.environ["GRID"][:-4]) if os.environ.get("GRID") else ""))
     np.save(os.path.join(HERE, tg + ".npy"), rec)
     t = rec[:, 0]
     out = ["== %s（周囲%g℃、%gV、%gkHz、α=0.7）" % (sc["name"], ta, T5.VB, T5.FSW / 1e3)]

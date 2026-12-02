@@ -305,7 +305,8 @@ LCSC = {
     ("18k", "R_0402_1005"): "C25762", ("75k", "R_0402_1005"): "C25798", ("100k", "R_0402_1005"): "C25741",
     ("LED", "LED_0603_1608"): "C2286", ("TS-1187A-B-A-B", None): "C318884",
     # 値だけで決まるもの（2026-11-26 JLCの在庫で確認）
-    ("100uF 63V", None): "C46528099", ("SMBJ30A", None): "C19077584", ("BAT54C", None): "C37704",
+    # 2026-12-01 入力電解を118EC447(100uF 63V, C46528099)→日本ケミコン HHXF630ARA820MJA0G(82uF 63V, 135℃, 22mΩ, C20233763)へ変更
+    ("82uF 63V", None): "C20233763", ("SMBJ30A", None): "C19077584", ("BAT54C", None): "C37704",
     ("XT60PW-M", None): "C98732", ("RT9013-33GB", None): "C47773", ("ESDCAN24-2BLY", None): "C246766",
     ("エンコーダ1", None): "C225449", ("エンコーダ2", None): "C225449", ("SWD", None): "C157993",
     ("RJ45", None): "C385834", ("STM32G474CBT6", None): "C730123", ("SRV05-4", None): "C85364",
@@ -314,7 +315,7 @@ LCSC = {
     ("0.5m", None): "C710260", ("10k NTC", None): "C13564", ("DRV8323RHRGZR", None): "C543035",
     ("1uF 50V", "C_1206_3216"): "C1848", ("SN74LVC1G17", None): "C7394021",    # 2026-11-29 TI純正(DBVT C2862344 $0.42)→UMWのDBVR($0.039、在庫2万)。ピン配置は同じ（1 NC・2 A・3 GND・4 Y・5 VCC）、入力は電源によらず5.5Vまで
     ("2.2", "R_1206_3216"): "C2907376", ("2.2nF 100V", "C_0603_1608"): "C113804",
-    ("1uF 100V", "C_0805_2012"): "C5370002",
+    ("1uF 100V", "C_0805_2012"): "C5370002", ("0", "R_0603_1608"): "C21189", ("4.7", "R_0603_1608"): "C23164",
     # 手はんだのピンヘッダ（2026-11-29）
     ("RB160M-30", None): "C7502715",
     # 2026-11-29 取付費を減らす置き換え: SMBJ30A・SS16を同じ型番のPreferred（hongjiacheng）へ、水晶を8MHz(Extended)→16MHz(YXC、Basic、CL 9pF)へ、
@@ -382,8 +383,8 @@ comp(P, "J", "Connector_Generic:Conn_01x02", "XT60PW-M", {"1": "VBUS", "2": "BAT
 # SMBJ30Aは単方向。極性が見えるようにツェナーの記号を使う（1=K=VBUS、2=A=GND）
 comp(P, "D", "Device:D_Zener", "SMBJ30A", {"1": "VBUS", "2": "GND"}, (55, 60), 270, "SMB")
 for i in range(3):
-    comp(P, "C", "Device:C_Polarized", "100uF 63V", {"1": "VBUS", "2": "GND"}, (72 + 17 * i, 60),
-         0, "CP10", "118EC447")
+    comp(P, "C", "Device:C_Polarized", "82uF 63V", {"1": "VBUS", "2": "GND"}, (72 + 17 * i, 60),
+         0, "CP10", "HHXF630ARA820MJA0G")
 flag(P, "VBUS", (40, 85))
 flag(P, "GND", (60, 85))
 
@@ -478,10 +479,10 @@ for k, ph in enumerate("ABC"):
     ox, oy = ph_org(k)
     fx = ox + 38.1
     comp(B, "Q", "Transistor_FET:NTMFS016N06CT1G", "NTMFS5C628NLT1G",
-         {"4": "GATE_%sH" % ph, "5": "VBUS~" + ph, "1": "PHASE_" + ph, "2": "PHASE_" + ph,
+         {"4": "GATE_%sH_FET" % ph, "5": "VBUS~" + ph, "1": "PHASE_" + ph, "2": "PHASE_" + ph,
           "3": "PHASE_" + ph}, (fx, oy), txt="right")
     comp(B, "Q", "Transistor_FET:NTMFS016N06CT1G", "NTMFS5C628NLT1G",
-         {"4": "GATE_%sL" % ph, "5": "PHASE_" + ph, "1": "SHUNT_" + ph, "2": "SHUNT_" + ph,
+         {"4": "GATE_%sL_FET" % ph, "5": "PHASE_" + ph, "1": "SHUNT_" + ph, "2": "SHUNT_" + ph,
           "3": "SHUNT_" + ph}, (fx, oy + 20.32), txt="right")
     comp(B, "R", "Device:R", "0.5m", {"1": "SHUNT_" + ph, "2": "GND~" + ph}, (fx + 2.54, oy + 35.56),
          0, "R2512", "RLM25FEGMR50M")
@@ -669,8 +670,8 @@ for k, ph in enumerate("ABC"):
     # 2026-11-29 TVSクランプ(48.4V)に余裕を持たせるため100V品へ（YAGEO Extended C5370002）
     comp(B, "C", "Device:C", "1uF 100V", {"1": "VBUS~" + ph, "2": "SHUNT_" + ph},
          (ox + 66.04, oy + 25.4), 0, "C0805")
-    tp(B, "GH" + ph, "GATE_%sH" % ph, (ox + 20.32, oy - 2.54))
-    tp(B, "GL" + ph, "GATE_%sL" % ph, (ox + 20.32, oy + 17.78))
+    tp(B, "GH" + ph, "GATE_%sH_FET" % ph, (ox + 20.32, oy - 2.54))   # 2026-12-02 ゲート抵抗のFET側（テストポイントはFETのそばにある）
+    tp(B, "GL" + ph, "GATE_%sL_FET" % ph, (ox + 20.32, oy + 17.78))
     tp(B, "SH" + ph, "PHASE_" + ph, (ox + 96.52, oy + 7.62))
 block("ゲートドライバ・5V降圧 (DRV8323RH)")
 nettie(B, "VDRAIN", "VBUS", (137.16, ry(5)))
@@ -771,6 +772,18 @@ comp(M, "#FLG", "power:PWR_FLAG", "PWR_FLAG", {"1": "CAN_12V"}, (297.18, 139.7),
 block("エンコーダ2 (ABZ、5V入力はSN74LVC1G17で3.3Vへ変換)")
 for s_ in ("ENC2_A", "ENC2_B", "ENC2_Z"):
     R(M, "10k", "+5V", s_ + "_BUF", (E2_BUF_X[s_] - 15.24, my(E2_ROW[s_]) - 5.08))
+
+# ---- 2026-12-02 ゲートの直列抵抗（上下6本、0603、4.7Ω、UNI-ROYAL 0603WAF470KT5E、JLCのBasic C23164）。
+# ゲートの線（30〜43nH）の共振を抑える。DRV8323は電流源（IDRIVE 60/120mA）なので4.7Ωでの電圧降下は0.56Vで、スイッチングはほぼ遅くならない。
+# sim/loopL/rgate_sweep.py（ドライバ内部のGH−SHダイオード入り、FETのソース1.0nH）: 40Aで0Ω→4.7Ω SHx −9.46→−7.58V、GHx−SHx −1.76→−1.47V、
+# オフ側のゲートの浮き（125℃、Vth約0.7V）低側1.20→0.25V・高側0.96→0.12V、1周期の損失+1.1%。25Aでも浮きは低側1.08→0.24V。
+# DRVのピン側にGLxのクランプ（D7〜D9）、FET側にテストポイント。
+# 部品番号がずれないよう最後に足す（R44=AH、R45=AL、R46=BH、R47=BL、R48=CH、R49=CL）
+for k, ph in enumerate("ABC"):
+    block("%s相 ハーフブリッジ" % ph)
+    ox, oy = ph_org(k)
+    R(B, "4.7", "GATE_%sH" % ph, "GATE_%sH_FET" % ph, (ox + 38.1 - 11.43, oy), rot=90, fp="R0603")
+    R(B, "4.7", "GATE_%sL" % ph, "GATE_%sL_FET" % ph, (ox + 38.1 - 11.43, oy + 20.32), rot=90, fp="R0603")
 
 SHEETS = [("power", "電源"), ("bridge", "パワー段"), ("ctrl", "制御 (MCU・CAN・エンコーダ)")]
 PAPER = {"power": ("A3", 420, 297), "bridge": ("A3", 420, 297), "ctrl": ("A3", 420, 297)}
