@@ -17,6 +17,8 @@ sys.argv = [sys.argv[0], ROOT] + sys.argv[1:]
 sys.path.insert(0, os.path.join(ROOT, "review", "r1130", "work_opus"))
 import thermal_cu as TC   # noqa: E402
 T5 = TC.T5
+SUF = "" if abs(TC.CU_I - 35e-6) < 1e-9 else "_i%d" % round(TC.CU_I * 1e6)   # 2026-12-02 内層0.5oz（CU_I=18e-6）は resp_<hs>_i18.npz
+CU_NAME = "内層1oz" if not SUF else "内層%gµm" % round(TC.CU_I * 1e6)
 FETS = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7"]
 PROBE_EXTRA = ["TH1", "TH2", "TH3"]
 SCEN = ("stall", "rot50", "dc50", "dc30")
@@ -93,12 +95,12 @@ def build(hs):
             T = lu.solve(bd.C[:, None] / dt * T + E)
             t += dt
             ts.append(t); R.append(Q.T @ T)    # R[k, j] = 源kに1W → 点jの温度上昇
-    np.savez(os.path.join(OUT, "resp_%s.npz" % hs), t=np.array(ts), R=np.array(R), src=np.array(src_names), probes=np.array(FETS + PROBE_EXTRA))
+    np.savez(os.path.join(OUT, "resp_%s%s.npz" % (hs, SUF)), t=np.array(ts), R=np.array(R), src=np.array(src_names), probes=np.array(FETS + PROBE_EXTRA))
 
 
 class Model:
     def __init__(self, hs, dt=0.01, tend=1800.0):
-        d = np.load(os.path.join(OUT, "resp_%s.npz" % hs))
+        d = np.load(os.path.join(OUT, "resp_%s%s.npz" % (hs, SUF)))
         self.src = list(d["src"]); self.probes = list(d["probes"])
         self.tc, self.R = d["t"], d["R"]          # 粗い時刻、(nt, 源, 点)
         tg = np.arange(0, tend + dt / 2, dt)
@@ -181,7 +183,7 @@ def worst(M, key, I, **kw):
 
 def rating(hs):
     M = Model(hs, tend=3600.0)
-    print("\n==== %s（周囲40℃・25.2V・20kHz・内層1oz・Rds最大、BLDC回転は変調率1） ====" % ("放熱なし" if hs == "none" else "放熱板（70×25×3mmアルミ・自然対流）"))
+    print("\n==== %s（周囲40℃・25.2V・20kHz・%s・Rds最大、BLDC回転は変調率1） ====" % ("放熱なし" if hs == "none" else "放熱板（70×25×3mmアルミ・自然対流）", CU_NAME))
     for key, name in (("stall", "BLDC停止・保持（最悪角）"), ("rot50", "BLDC回転（高速）"), ("735", "ブラシ付き735（停動付近／全開の悪い方）")):
         # 連続: 3600秒後に一番熱いFETが125℃
         lo, hi = 2.0, 60.0

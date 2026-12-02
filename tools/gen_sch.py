@@ -309,7 +309,7 @@ LCSC = {
     ("82uF 63V", None): "C20233763", ("SMBJ30A", None): "C19077584", ("BAT54C", None): "C37704",
     ("XT60PW-M", None): "C98732", ("RT9013-33GB", None): "C47773", ("ESDCAN24-2BLY", None): "C246766",
     ("エンコーダ1", None): "C225449", ("エンコーダ2", None): "C225449", ("SWD", None): "C157993",
-    ("RJ45", None): "C385834", ("STM32G474CBT6", None): "C730123", ("SRV05-4", None): "C85364",
+    ("RJ45", None): "C-00159", ("STM32G474CBT6", None): "C730123", ("SRV05-4", None): "C85364",
     ("ISO1044BDR", None): "C2878225", ("L78M05ABDT-TR", None): "C58069", ("16MHz", None): "C13738", ("2.2uF 100V", None): "C5449052",
     ("SS16", None): "C18199176", ("22uH", None): "C83454", ("NTMFS5C628NLT1G", None): "C145537",
     ("0.5m", None): "C710260", ("10k NTC", None): "C13564", ("DRV8323RHRGZR", None): "C543035",
@@ -640,7 +640,7 @@ for i in range(2):
                                             "6": "CAN2L", "4": "CAN_12V", "5": "CAN_12V",
                                             "7": "GND_ISO", "8": "GND_ISO"},
          (398.78 if i == 0 else 348.0, CAN_Y + 66.04), 180 if i == 0 else 0,
-         "pancake:RJ45_R-RJ45R08P-A004", "R-RJ45R08P-A004", txt="above", mirror=(i == 1),
+         "pancake:RJ45_7810-8P8C", "7810-8P8C", txt="above", mirror=(i == 1),
          vlabel=True)
 
 # ======== 測定用・調整用の追加 (既存の部品番号をずらさないよう最後に置く)

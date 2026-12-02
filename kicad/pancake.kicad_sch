@@ -45,7 +45,7 @@
 		)
 		(pin "VBUS_SENSE" output
 			(at 76.2 45.72 0)
-			(uuid "0fa7018d-c4d4-4de7-a527-b8609cf94c47")
+			(uuid "5eb534b8-e72f-4e04-ba25-97ed8428ba5b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -55,7 +55,7 @@
 		)
 		(pin "SWD_5V" input
 			(at 76.2 48.26 0)
-			(uuid "678df483-be97-4bba-947a-cf4a36e05b71")
+			(uuid "9949922b-07af-4fcc-bf5b-8eeec8482b5a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -107,7 +107,7 @@
 		)
 		(pin "VBUS_SENSE" input
 			(at 101.6 45.72 180)
-			(uuid "8d936499-e211-4d39-a592-33dcc634ad33")
+			(uuid "587d96b0-4b72-4f72-9f84-ced8872bc474")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -117,7 +117,7 @@
 		)
 		(pin "SWD_5V" output
 			(at 101.6 48.26 180)
-			(uuid "9fc001b3-306c-4ed0-97f2-2f6499832062")
+			(uuid "849735f8-015f-47b0-aa95-918e24e391a6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -127,7 +127,7 @@
 		)
 		(pin "PWM_AH" output
 			(at 152.4 45.72 0)
-			(uuid "5dd0ed16-1451-4cef-a35a-0a5bac3d3b9b")
+			(uuid "3513aca9-e0b0-42ea-a73b-5ebc017550f0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -137,7 +137,7 @@
 		)
 		(pin "PWM_AL" output
 			(at 152.4 48.26 0)
-			(uuid "fd8794e8-e326-45f5-8114-b1cc903228ed")
+			(uuid "635d1b0b-97e3-4f07-a0aa-e2be8864aee3")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -147,7 +147,7 @@
 		)
 		(pin "PWM_BH" output
 			(at 152.4 50.8 0)
-			(uuid "e7ad0715-09dd-4c45-a972-b6d40ee83722")
+			(uuid "081579e2-a68e-42f3-9329-3ad6fffa6c1b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -157,7 +157,7 @@
 		)
 		(pin "PWM_BL" output
 			(at 152.4 53.34 0)
-			(uuid "bbc9a818-78da-44aa-bc8c-6f0a4b8a0816")
+			(uuid "300d8b7c-fb6a-40c8-adca-4074a5025873")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -167,7 +167,7 @@
 		)
 		(pin "PWM_CH" output
 			(at 152.4 55.88 0)
-			(uuid "affee844-3fec-4934-96e7-7ee7f826a27d")
+			(uuid "162b917f-4430-4612-adf6-50e48d4787ec")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -177,7 +177,7 @@
 		)
 		(pin "PWM_CL" output
 			(at 152.4 58.42 0)
-			(uuid "a59a289e-af90-48ed-bf5a-d00e1f417d9f")
+			(uuid "ee16b92d-0773-48c7-a196-b7864ae86936")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -187,7 +187,7 @@
 		)
 		(pin "DRV_EN" output
 			(at 152.4 60.96 0)
-			(uuid "d9c415ee-8cf7-4948-9f84-4da6169ed077")
+			(uuid "1b53ccc7-2838-4454-8830-3e9da65ebbb4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -197,7 +197,7 @@
 		)
 		(pin "DRV_CAL" output
 			(at 152.4 63.5 0)
-			(uuid "612aa667-8fda-48af-80f4-bbe206093d77")
+			(uuid "deb60efe-fbd0-41ed-822f-8eb43ea52893")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -207,7 +207,7 @@
 		)
 		(pin "DRV_NFAULT" input
 			(at 152.4 66.04 0)
-			(uuid "86afd3de-a9f4-4994-a091-c5c8e5d14131")
+			(uuid "4d20c941-06ff-4d28-8d34-cad832a2ff4e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -217,7 +217,7 @@
 		)
 		(pin "ISENSE_A" input
 			(at 152.4 68.58 0)
-			(uuid "a6434e3f-2c7c-4799-ad08-a35af8632e78")
+			(uuid "86f007d1-78b1-446a-9b5e-05bc0a67842e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -227,7 +227,7 @@
 		)
 		(pin "ISENSE_B" input
 			(at 152.4 71.12 0)
-			(uuid "0e85bc04-2d12-4a0c-8d7a-e97fa51c2f8c")
+			(uuid "9af8c031-c2e8-435c-b4f6-d5ad4f6796aa")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -237,7 +237,7 @@
 		)
 		(pin "ISENSE_C" input
 			(at 152.4 73.66 0)
-			(uuid "b39e7cf1-8170-457a-afbb-54a603d97870")
+			(uuid "80f52b5c-bdf8-48ef-a792-c1662aa96e0f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -247,7 +247,7 @@
 		)
 		(pin "NTC_SENSE" input
 			(at 152.4 76.2 0)
-			(uuid "2d5f722d-b9b7-4d18-ad34-acff9287f57c")
+			(uuid "e282da47-2494-452d-aea1-f84c54bc02bb")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -257,7 +257,7 @@
 		)
 		(pin "NTC_A" input
 			(at 152.4 78.74 0)
-			(uuid "62059825-cd2f-4afe-acc6-28f33955bd96")
+			(uuid "95f4f7e8-fac2-4854-8e94-78b7ae63023e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -267,7 +267,7 @@
 		)
 		(pin "NTC_B" input
 			(at 152.4 81.28 0)
-			(uuid "f2c5ebf5-b150-4f0a-8308-daf91281abdb")
+			(uuid "4caaafbd-fd2f-4bbf-a09f-d3c10bb11f54")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -319,7 +319,7 @@
 		)
 		(pin "PWM_AH" input
 			(at 177.8 45.72 180)
-			(uuid "3779e07c-17cb-4ded-bfc3-745714f500cc")
+			(uuid "989caf98-61a3-485b-a69e-b8303090ee51")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -329,7 +329,7 @@
 		)
 		(pin "PWM_AL" input
 			(at 177.8 48.26 180)
-			(uuid "83349add-3112-4a97-9caa-ea992a9530f8")
+			(uuid "6d82e388-5865-41c3-ab57-eb1d785e5370")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -339,7 +339,7 @@
 		)
 		(pin "PWM_BH" input
 			(at 177.8 50.8 180)
-			(uuid "36bcd08f-a172-44e3-ac43-0bc3482ee344")
+			(uuid "26d3f4a9-091d-40da-8dfd-e9986896ecf1")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -349,7 +349,7 @@
 		)
 		(pin "PWM_BL" input
 			(at 177.8 53.34 180)
-			(uuid "c0a0f4b7-fb94-48af-986b-b52c329caaa7")
+			(uuid "05a2d9cf-1b9b-4a90-822a-0d09bfde5d87")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -359,7 +359,7 @@
 		)
 		(pin "PWM_CH" input
 			(at 177.8 55.88 180)
-			(uuid "8a6be0a5-3fa4-483d-93f2-3cd7cf661bd7")
+			(uuid "6fed98c8-2d17-4790-a3af-f65b7c39a829")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -369,7 +369,7 @@
 		)
 		(pin "PWM_CL" input
 			(at 177.8 58.42 180)
-			(uuid "833fba94-e23c-415e-8446-2e121a8d92bc")
+			(uuid "2830c33b-24c5-4216-a361-ab4632758b16")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -379,7 +379,7 @@
 		)
 		(pin "DRV_EN" input
 			(at 177.8 60.96 180)
-			(uuid "32eb455d-d3d0-4799-9f49-e4956a33b124")
+			(uuid "73b1ed82-e086-459c-88c6-8b9427deda1e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -389,7 +389,7 @@
 		)
 		(pin "DRV_CAL" input
 			(at 177.8 63.5 180)
-			(uuid "4e3e908e-eecc-4de5-9e2e-183ad137978b")
+			(uuid "cef67232-817f-4bb3-a8fa-2b11c2d2ea41")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -399,7 +399,7 @@
 		)
 		(pin "DRV_NFAULT" output
 			(at 177.8 66.04 180)
-			(uuid "4e2ff397-ce64-44e1-b3f5-6080b8d75156")
+			(uuid "8f260e9c-4f75-4917-acbb-519d392db1d1")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -409,7 +409,7 @@
 		)
 		(pin "ISENSE_A" output
 			(at 177.8 68.58 180)
-			(uuid "de301d2e-42b6-42fd-bf2d-9f2a0262887e")
+			(uuid "2b065881-038e-4c84-8362-dfefb2c48dd6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -419,7 +419,7 @@
 		)
 		(pin "ISENSE_B" output
 			(at 177.8 71.12 180)
-			(uuid "49645fd1-6292-4bd1-8db5-c58b633c04e3")
+			(uuid "5f20f59c-f01e-4d18-9ac7-fc346492a6b4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -429,7 +429,7 @@
 		)
 		(pin "ISENSE_C" output
 			(at 177.8 73.66 180)
-			(uuid "14b46f09-5ed0-4797-b55c-554041e64002")
+			(uuid "f7f0977d-c740-459c-8b40-134532e1d52b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -439,7 +439,7 @@
 		)
 		(pin "NTC_SENSE" output
 			(at 177.8 76.2 180)
-			(uuid "d2e2ccac-9b21-4530-b483-6857ad665c79")
+			(uuid "80369188-c14c-4e42-9e9b-b8d1a0aea072")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -449,7 +449,7 @@
 		)
 		(pin "NTC_A" output
 			(at 177.8 78.74 180)
-			(uuid "eeb6b76c-c43b-4218-9a47-e82213b260b1")
+			(uuid "78d0fa4e-b6f7-4d8e-ac49-7cf038174e4d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -459,7 +459,7 @@
 		)
 		(pin "NTC_B" output
 			(at 177.8 81.28 180)
-			(uuid "8411e0a1-c6fd-46a3-bbdc-0393a220e64a")
+			(uuid "840c2962-1642-40af-b916-264dbebdbb19")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -484,7 +484,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "93186afc-c15b-4f6d-ac41-ccaa66ea554d")
+		(uuid "9ac54ea2-96ad-4039-aa15-2fb0eeecc740")
 	)
 	(wire
 		(pts
@@ -495,7 +495,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cc8f2367-0dbe-4df8-a560-1090828faace")
+		(uuid "f4dca673-3089-4794-9b50-3762dc31a8bd")
 	)
 	(wire
 		(pts
@@ -506,7 +506,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f1b11cf7-3408-4813-bb51-899eaffaa8ff")
+		(uuid "90194c70-2994-42a2-b690-93bf7ff643eb")
 	)
 	(wire
 		(pts
@@ -517,7 +517,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "da070ffd-2573-4d55-9983-5ab5edf4132c")
+		(uuid "2a0225ff-603b-4545-9ca5-b91cc6365c72")
 	)
 	(wire
 		(pts
@@ -528,7 +528,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "65375a90-a2da-4222-8e56-46b9bfbf81b2")
+		(uuid "10adb3fd-1866-4a41-819d-b10d23976fb8")
 	)
 	(wire
 		(pts
@@ -539,7 +539,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "676d58b5-0449-4ee5-a1c2-0e0f322ee711")
+		(uuid "51ea1e3b-18d4-4810-89a1-005c4eddc49d")
 	)
 	(wire
 		(pts
@@ -550,7 +550,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3f546209-ea48-4a24-8093-159062329a0d")
+		(uuid "e3b26692-72d4-4327-bbf5-d711ecf2eaa8")
 	)
 	(wire
 		(pts
@@ -561,7 +561,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "83934ca8-f3b4-4bbd-a187-8804d273a8ed")
+		(uuid "4704a323-97fa-4737-9d62-0437cfedf912")
 	)
 	(wire
 		(pts
@@ -572,7 +572,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ce828683-1631-49de-a59e-b96691e19ae2")
+		(uuid "2cb88f9f-988c-4541-afd6-71e0c58456dd")
 	)
 	(wire
 		(pts
@@ -583,7 +583,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "17ae3cff-a690-4211-9120-50e0e13fef63")
+		(uuid "4cc1cfa7-5ec6-4a62-9bda-819990b84421")
 	)
 	(wire
 		(pts
@@ -594,7 +594,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bd7ace6f-5446-4815-8440-fdd5c55748d8")
+		(uuid "53118893-6925-41d0-b9e8-1f103132d8d2")
 	)
 	(wire
 		(pts
@@ -605,7 +605,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fd564e6c-669c-488f-b1bb-6f6b6f62eb35")
+		(uuid "c0a9102f-ed0c-4c90-96da-926577ab7571")
 	)
 	(wire
 		(pts
@@ -616,7 +616,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "37010bbc-ecf4-4ea7-99e1-0751a8a06344")
+		(uuid "e488bec9-4531-47f4-9326-aa0243654a21")
 	)
 	(wire
 		(pts
@@ -627,7 +627,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f406b612-46a1-46ed-80d6-af899f3646c6")
+		(uuid "8421f464-3187-4c7f-a230-49b185b631c9")
 	)
 	(wire
 		(pts
@@ -638,7 +638,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9a6274b4-efac-4e37-ae6b-c2709bd3cd7f")
+		(uuid "32724a12-b74d-4a0d-a2ad-7af234efefa3")
 	)
 	(wire
 		(pts
@@ -649,7 +649,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "25bb7e8f-2257-47cf-aee7-da5e10ec6c39")
+		(uuid "55bc77c9-3298-4a4e-9c1e-2672b8a08667")
 	)
 	(wire
 		(pts
@@ -660,7 +660,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "57071736-2e72-44de-b557-a17d4656a590")
+		(uuid "a9004c7f-2c8f-471c-a305-11dc81551ed8")
 	)
 	(sheet_instances
 		(path "/"

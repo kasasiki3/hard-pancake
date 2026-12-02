@@ -33,6 +33,36 @@ for x in (-6.35, 6.35):
 o.append(")")
 open(os.path.join(PRETTY, N + ".kicad_mod"), "w", encoding="utf-8", newline="\n").write("\n".join(o) + "\n")
 
+# RJ45 7810-8P8C: Neltron 7810-XPXC（秋月 C-00159、シールド付き・Tab Up）。差込口は+Y、原点は前列ピン列の中央。
+# 2022.4.1秋月修正図: ペグ 2-φ2.5（間隔14.80、前列から+2.30、前面から6.20→前面+8.50・背面-6.10）、
+# シールド足 2-φ1.5（間隔16.25、後列と同列 -2.54、機械固定の未接続PTH）、信号 8-φ0.9（ピッチ1.02・列間2.54）。
+# ピン番号は桔梗の雛形（MucchoSP_Library:7810-8P8C）と同じ穴に同じ番号: 1番は前列の左端 x=-3.57、奇数1,3,5,7が前列、偶数2,4,6,8が後列。
+# 桔梗電子規格のピン図（背面から見た図、1番が左）とも一致。2026-12-02 以前は1番を後列の右端に振っていて、雛形と1↔8が逆（雛形のCAN1がGND_ISOに入る）だった
+N = "RJ45_7810-8P8C"
+u.n = 0
+o = ['(footprint "%s" (version 20240108) (generator "gen") (layer "F.Cu")' % N,
+     '(descr "Neltron 7810-8P8C (Akizuki C-00159, shielded, tab up)") (attr through_hole)',
+     '(property "Reference" "REF**" (at 0 -7.2 0) (layer "F.SilkS") %s (effects (font (size 1 1) (thickness 0.15))))' % u(),
+     '(property "Value" "%s" (at 0 9.6 0) (layer "F.Fab") %s (effects (font (size 1 1) (thickness 0.15))))' % (N, u()),
+     '(fp_rect (start -8.35 -6.1) (end 8.35 8.5) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab") %s)' % u()]
+cy_pts = [(-8.5, 8.65), (8.5, 8.65), (8.5, -1.4), (9.25, -1.4), (9.25, -3.65), (8.5, -3.65),
+          (8.5, -6.25), (-8.5, -6.25), (-8.5, -3.65), (-9.25, -3.65), (-9.25, -1.4), (-8.5, -1.4)]
+o.append('(fp_poly (pts %s) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") %s)'
+         % (" ".join("(xy %s %s)" % p for p in cy_pts), u()))
+for a, b, c, d in ((-8.45, -6.2, 8.45, -6.2), (-8.45, -6.2, -8.45, -3.9), (-8.45, -1.2, -8.45, 0.8), (-8.45, 3.8, -8.45, 7.5),
+                   (8.45, -6.2, 8.45, -3.9), (8.45, -1.2, 8.45, 0.8), (8.45, 3.8, 8.45, 7.5)):
+    o.append('(fp_line (start %s %s) (end %s %s) (stroke (width 0.12) (type solid)) (layer "F.SilkS") %s)' % (a, b, c, d, u()))
+o.append('(fp_text user "1" (at -5.2 0 0) (layer "F.SilkS") %s (effects (font (size 1 1) (thickness 0.15))))' % u())
+for n in range(1, 9):
+    o.append('(pad "%d" thru_hole %s (at %.2f %s) (size 1.4 1.4) (drill 0.9) (layers "*.Cu" "*.Mask") %s)'
+             % (n, "rect" if n == 1 else "circle", -3.57 + 1.02 * (n - 1), 0 if n % 2 else -2.54, u()))
+for x in (-7.4, 7.4):
+    o.append('(pad "" np_thru_hole circle (at %s 2.3) (size 2.5 2.5) (drill 2.5) (layers "*.Cu" "*.Mask") %s)' % (x, u()))
+for x in (-8.125, 8.125):
+    o.append('(pad "" thru_hole circle (at %s -2.54) (size 2.1 2.1) (drill 1.5) (layers "*.Cu" "*.Mask") %s)' % (x, u()))
+o.append(")")
+open(os.path.join(PRETTY, N + ".kicad_mod"), "w", encoding="utf-8", newline="\n").write("\n".join(o) + "\n")
+
 # モーター線パッド: moteus r5 の POWER_M2.5（4.07mm角）を30A・AWG14用に6mm角へ拡大。ビア穴は0.3mm
 import math
 K = 6 / 4.07
