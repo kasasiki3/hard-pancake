@@ -127,6 +127,24 @@ def scen(key):
         name = "BLDC回転 振幅%gA（%.1fA rms、変調率%.2f・力率1で電池電流%.1fA）" % (ipk, math.sqrt(irms2), MOD, ibat)
         split = [("R11", "2", 1 / 3), ("R13", "2", 1 / 3), ("R15", "2", 1 / 3)]
         hs = [("Q1", "5", 1 / 3), ("Q3", "5", 1 / 3), ("Q5", "5", 1 / 3)]
+    elif key == "stall":
+        # 2026-12-02 BLDC停止・最悪角（A=+I、B・C=−I/2、デューティ≈0.5）。sim/thermal_50A.py の stall と同じ損失。電池電流はモーターの銅損だけでほぼ0
+        ia, ib, D = (float(os.environ.get("IAMP", "50")),) * 2 + (0.5,)
+        ib = ia / 2
+        dtl = lambda i: T5.VSD * i * 2 * T5.TDT * FSW
+        fet = {"Q1": (ia ** 2 * D, psw(ia)), "Q2": (ia ** 2 * (1 - D), dtl(ia)), "Q3": (ib ** 2 * D, dtl(ib)), "Q4": (ib ** 2 * (1 - D), psw(ib)),
+               "Q5": (ib ** 2 * D, dtl(ib)), "Q6": (ib ** 2 * (1 - D), psw(ib))}
+        ibat = 0.0
+        cu = []
+        for (net_o, h, j, net_s, lo, r), i in ((("Net-(J2-Pin_1)", "Q1", "J2", "Net-(C45-Pad2)", "Q2", "R11"), ia),
+                                              (("Net-(J3-Pin_1)", "Q3", "J3", "Net-(C46-Pad2)", "Q4", "R13"), ib),
+                                              (("Net-(J4-Pin_1)", "Q5", "J4", "Net-(C47-Pad2)", "Q6", "R15"), ib)):
+            cu += [(net_o, [(h, "1", 1 / 3), (h, "2", 1 / 3), (h, "3", 1 / 3)], [(j, "1")], i ** 2 * D),
+                   (net_o, [(lo, "5", 1.0)], [(j, "1")], i ** 2 * (1 - D)),
+                   (net_s, [(lo, "1", 1 / 3), (lo, "2", 1 / 3), (lo, "3", 1 / 3)], [(r, "1")], i ** 2 * (1 - D))]
+        shunt = {"R11": T5.RSH * ia ** 2 * (1 - D), "R13": T5.RSH * ib ** 2 * (1 - D), "R15": T5.RSH * ib ** 2 * (1 - D)}
+        name = "BLDC停止・最悪角 A+%gA／B・C−%gA" % (ia, ib)
+        return dict(name=name, fet=fet, cu=cu, shunt=shunt, ibat=ibat)
     else:
         i = float(os.environ["IAMP"]) if os.environ.get("IAMP") else (30.0 if key == "dc30" else 50.0)
         D = 1.0 if key == "dc30" else (i * (0.115 + 2 * RDS * 1.4 + T5.RSH)) / VB
