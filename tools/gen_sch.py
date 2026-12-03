@@ -252,7 +252,7 @@ MCU_RIGHT = {0: _io("8", "PA0"), 1: _io("9", "PA1"), 2: _io("15", "PA7"), 3: _io
              34: ("23", "VSS", "power_in"), 35: ("35", "VSS", "power_in"), 36: ("47", "VSS", "power_in"),
              37: ("19", "VSSA", "power_in"),
              40: _io("2", "PC13"), 41: _io("3", "PC14"), 42: _io("4", "PC15"), 43: _io("39", "PA15")}
-# 2026-11-29 CA-IS2062A（LGA-16、JLCのエコノミーPCBAで載らない・LCSCで単体販売なし）→ TI ISO1044BDR（SOIC-8、CAN FD 5Mbps、C2878225）。
+# 2026-11-29 CA-IS2062A（LGA-16、JLCのエコノミーPCBAで載らない・LCSCで単体販売なし）→ TI ISO1044BDR（SOIC-8、CAN FD 5Mbps、C2878225）。2026-12-03 JLCの棚のリール品が2個になったので同じチップのチューブ品 ISO1044BD（C2878198）へ。
 # 絶縁電源は内蔵しないので、CAN側の5VはRJ45の4-5番の12V（バスから来る）をL78M05で落として作る
 U6_LEFT = {0: ("3", "RXD", "output"), 1: ("2", "TXD", "input"),
            8: ("1", "VCC1", "power_in"), 12: ("4", "GND1", "power_in")}
@@ -310,9 +310,10 @@ LCSC = {
     ("XT60PW-M", None): "C98732", ("RT9013-33GB", None): "C47773", ("ESDCAN24-2BLY", None): "C246766",
     ("エンコーダ1", None): "C225449", ("エンコーダ2", None): "C225449", ("SWD", None): "C157993",
     ("RJ45", None): "C-00159", ("STM32G474CBT6", None): "C730123", ("SRV05-4", None): "C85364",
-    ("ISO1044BDR", None): "C2878225", ("L78M05ABDT-TR", None): "C58069", ("16MHz", None): "C13738", ("2.2uF 100V", None): "C5449052",
+    ("ISO1044BD", None): "C2878198", ("L78M05ABDT-TR", None): "C58069", ("16MHz", None): "C13738", ("2.2uF 100V", None): "C5449052",
     ("SS16", None): "C18199176", ("22uH", None): "C83454", ("NTMFS5C628NLT1G", None): "C145537",
-    ("0.5m", None): "C710260", ("10k NTC", None): "C13564", ("DRV8323RHRGZR", None): "C543035",
+    ("1m", None): "C459678",    # 2026-12-03 0.5mΩ RLM25FEGMR50M(C710260) → 1mΩ RLP25FEGR001（3W ±50ppm、同じTA-I、推奨ランドは0.5mΩと同じ3.1×4.0mm・間1.3mm）
+    ("10k NTC", None): "C13564", ("DRV8323RHRGZR", None): "C543035",
     ("1uF 50V", "C_1206_3216"): "C1848", ("SN74LVC1G17", None): "C7394021",    # 2026-11-29 TI純正(DBVT C2862344 $0.42)→UMWのDBVR($0.039、在庫2万)。ピン配置は同じ（1 NC・2 A・3 GND・4 Y・5 VCC）、入力は電源によらず5.5Vまで
     ("2.2", "R_1206_3216"): "C2907376", ("2.2nF 100V", "C_0603_1608"): "C113804",
     ("1uF 100V", "C_0805_2012"): "C5370002", ("0", "R_0603_1608"): "C21189", ("4.7", "R_0603_1608"): "C23164",
@@ -416,7 +417,7 @@ block("ゲートドライバ・5V降圧 (DRV8323RH)")
 drv = {"37": "PWM_AH", "38": "PWM_AL", "39": "PWM_BH", "40": "PWM_BL", "41": "PWM_CH",
        "42": "PWM_CL", "33": "DRV_EN", "34": "DRV_CAL", "28": "DRV_NFAULT",
        "25": "SOA", "24": "SOB", "23": "SOC",
-       "29": "GND", "30": "IDRIVE", "31": "VDS_SET", "32": "DVDD", "36": "DVDD",
+       "29": "GND", "30": "IDRIVE", "31": "VDS_SET", "32": NC, "36": "DVDD",    # 32 GAIN: 2026-12-03 DVDD(40倍)→開放(Hi-Z、20倍)
        "26": "+3V3", "35": "GND", "27": "GND", "2": "GND", "43": "GND", "49": "GND", "46": NC,
        "6": "VBUS", "7": "VDRAIN", "5": "VCP", "4": "CPH", "3": "CPL",
        "47": "VBUS", "48": "BUCK_EN", "45": "SW_5V", "44": "CB_5V", "1": "FB_5V"}
@@ -439,7 +440,7 @@ for net in ("PWM_AH", "PWM_AL", "PWM_BH", "PWM_BL", "PWM_CH", "PWM_CL", "DRV_EN"
     port(B, net, (40, None), "L", "input")
 port(B, "DRV_NFAULT", (40, None), "L", "output")
 R(B, "10k", "+3V3", "DRV_NFAULT", (55.88, ry(0) - 5.08))
-# SOx = 1.65V - 20mV/A (GAIN=40、0.5mΩ)
+# SOx = 1.65V - 20mV/A (GAIN=Hi-Z で20倍、1mΩ。2026-12-03 0.5mΩ・40倍から。moteusと同じゲイン20倍で、信号2倍・CSAの整定が速い)
 for k, ph in enumerate("ABC"):
     R(B, "100", "SO" + ph, "ISENSE_" + ph, (71.12, "SO" + ph), 270)
     C(B, "1nF", "ISENSE_" + ph, "GND", (55.88, ry(13 + 7 * k) + 5.08))
@@ -484,8 +485,8 @@ for k, ph in enumerate("ABC"):
     comp(B, "Q", "Transistor_FET:NTMFS016N06CT1G", "NTMFS5C628NLT1G",
          {"4": "GATE_%sL_FET" % ph, "5": "PHASE_" + ph, "1": "SHUNT_" + ph, "2": "SHUNT_" + ph,
           "3": "SHUNT_" + ph}, (fx, oy + 20.32), txt="right")
-    comp(B, "R", "Device:R", "0.5m", {"1": "SHUNT_" + ph, "2": "GND~" + ph}, (fx + 2.54, oy + 35.56),
-         0, "R2512", "RLM25FEGMR50M")
+    comp(B, "R", "Device:R", "1m", {"1": "SHUNT_" + ph, "2": "GND~" + ph}, (fx + 2.54, oy + 35.56),
+         0, "R2512", "RLP25FEGR001")
     comp(B, "J", "Connector_Generic:Conn_01x01", "モーター%s" % ph,
          {"1": "PHASE_" + ph}, (ox + 106.68, oy + 10.16), txt="right",
          fp="pancake:MotorPad_6x6_moteus", in_bom=False)
@@ -598,7 +599,7 @@ comp(M, "SW", "Switch:SW_Push", "RESET", {"1": "NRST", "2": "GND"}, (114.3, my(4
 block("絶縁CAN: トランシーバ・保護・スプリット終端・RJ45×2の数珠つなぎ (U6の右側はGND_ISOの島)")
 U6_X = 261.62
 U6_Y = my(22) - ic_row(U6_LEFT, U6_RIGHT, 0, 0)
-comp(M, "U", "pancake:ISO1044", "ISO1044BDR",
+comp(M, "U", "pancake:ISO1044", "ISO1044BD",
      {"3": "CAN_RX", "2": "CAN_TX", "1": "+3V3", "4": "GND",
       "6": "CANH", "5": "CANL", "8": "VISO", "7": "GND_ISO"}, (U6_X, U6_Y), fp="SOIC8")
 # 2026-11-29 C38（+5Vの10µF、CA-IS2062AのVDDP用）はISO1044で+5Vを使わなくなったので欠番。C39は+5V→VCC1(+3V3)の100nF

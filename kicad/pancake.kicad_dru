@@ -9,3 +9,10 @@
 (rule "ntc_hv"
 	(constraint clearance (min 0.25mm))
 	(condition "(A.NetName == '/パワー段/NTC_A' || A.NetName == '/パワー段/NTC_B' || A.NetName == '/パワー段/NTC_SENSE') && (B.NetName == 'VBUS' || B.NetName == 'Net-(J?-Pin_1)' || B.NetName == 'Net-(Q?-G)' || B.NetName == 'Net-(D?-K)' || B.NetName == 'Net-(C5?-Pad1)' || B.NetName == 'Net-(C4?-Pad2)')"))
+# 2026-12-03 検出線（SPx・SNx）を裏で対に引き直したとき、A相の対がVBUSの裏のベタの角を0.15mmで通ったので、VBUSからは0.25mm、相（SHx）からは0.3mm離す（ベタはこの分引っ込む）
+(rule "sense_vbus"
+	(constraint clearance (min 0.25mm))
+	(condition "(A.NetName == 'Net-(U2-SP?)' || A.NetName == 'Net-(U2-SN?)') && B.NetName == 'VBUS'"))
+(rule "sense_sh"
+	(constraint clearance (min 0.3mm))
+	(condition "(A.NetName == 'Net-(U2-SP?)' || A.NetName == 'Net-(U2-SN?)') && B.NetName == 'Net-(J?-Pin_1)'"))
