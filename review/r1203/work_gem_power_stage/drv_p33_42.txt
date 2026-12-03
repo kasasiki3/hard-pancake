@@ -1,0 +1,834 @@
+
+================ PAGE 33 ================
+
+Table 8-4. Synchronous 1x PWM Mode (continued)
+LOGIC AND HALL INPUTS
+GATE DRIVE OUTPUTS(1)
+STATE
+INHC = 0
+INHC = 1
+PHASE A
+PHASE B
+PHASE C
+DESCRIPTION
+INLA
+INHB
+INLB
+INLA
+INHB
+INLB
+GHA
+GLA
+GHB
+GLB
+GHC
+GLC
+4
+0
+0
+1
+1
+1
+0
+L
+L
+L
+H
+PWM
+!PWM
+C → B
+5
+0
+1
+1
+1
+0
+0
+L
+H
+L
+L
+PWM
+!PWM
+C → A
+6
+0
+1
+0
+1
+0
+1
+L
+H
+PWM
+!PWM
+L
+L
+B → A
+(1)
+!PWM is the inverse of the PWM signal.
+Table 8-5. Asynchronous 1x PWM Mode 1PWM_COM = 1 (SPI Only)
+LOGIC AND HALL INPUTS
+GATE DRIVE OUTPUTS
+STATE
+INHC = 0
+INHC = 1
+PHASE A
+PHASE B
+PHASE C
+DESCRIPTION
+INLA
+INHB
+INLB
+INLA
+INHB
+INLB
+GHA
+GLA
+GHB
+GLB
+GHC
+GLC
+Stop
+0
+0
+0
+0
+0
+0
+L
+L
+L
+L
+L
+L
+Stop
+Align
+1
+1
+1
+1
+1
+1
+PWM
+L
+L
+H
+L
+H
+Align
+1
+1
+1
+0
+0
+0
+1
+L
+L
+PWM
+L
+L
+H
+B → C
+2
+1
+0
+0
+0
+1
+1
+PWM
+L
+L
+L
+L
+H
+A → C
+3
+1
+0
+1
+0
+1
+0
+PWM
+L
+L
+H
+L
+L
+A → B
+4
+0
+0
+1
+1
+1
+0
+L
+L
+L
+H
+PWM
+L
+C → B
+5
+0
+1
+1
+1
+0
+0
+L
+H
+L
+L
+PWM
+L
+C → A
+6
+0
+1
+0
+1
+0
+1
+L
+H
+PWM
+L
+L
+L
+B → A
+Figure 8-9 and Figure 8-10 show the different possible configurations in 1x PWM mode.
+INHA
+INLA
+INHB
+INLB
+INHC
+INLC
+PWM
+STATE0
+STATE1
+STATE2
+DIR
+nBRAKE
+MCU_PWM
+MCU_GPIO
+MCU_GPIO
+MCU_GPIO
+MCU_GPIO
+MCU_GPIO
+BLDC Motor
+Figure 8-9. 1x PWM—Simple Controller
+INHA
+INLA
+INHB
+INLB
+INHC
+INLC
+PWM
+STATE0
+STATE1
+STATE2
+DIR
+nBRAKE
+MCU_PWM
+MCU_GPIO
+MCU_GPIO
+BLDC Motor
+H
+H
+H
+Figure 8-10. 1x PWM—Hall Effect Sensor
+8.3.1.1.4 Independent PWM Mode (PWM_MODE = 11b or MODE Pin Tied to DVDD)
+In independent PWM mode, the corresponding input pin independently controls each high-side and low-side 
+gate driver. This control mode lets the DRV832x family of devices drive separate high-side and low-side loads 
+with each half-bridge. These types of loads include unidirectional brushed DC motors, solenoids, and low-side 
+and high-side switches. In this mode, if the system is configured in a half-bridge configuration, turning on both 
+the high-side and low-side MOSFETs at the same time causes shoot-through.
+Table 8-6. Independent PWM Mode Truth Table
+INLx
+INHx
+GLx
+GHx
+0
+0
+L
+L
+0
+1
+L
+H
+1
+0
+H
+L
+1
+1
+H
+H
+Because the high-side and low-side VDS overcurrent monitors share the SHx sense line, using the monitors 
+when both the high-side and low-side gate drivers of one half-bridge are split and being used is not possible. 
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+33
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+================ PAGE 35 ================
+
+information. The interface is a four wire interface using the SCLK, SDI, SDO, and nSCS pins which are 
+described as follows:
+•
+The SCLK pin is an input that accepts a clock signal to determine when data is captured and propagated on 
+the SDI and SDO pins.
+•
+The SDI pin is the data input.
+•
+The SDO pin is the data output. The SDO pin uses an open-drain structure and requires an external pullup 
+resistor.
+•
+The nSCS pin is the chip select input. A logic low signal on this pin enables SPI communication with the 
+DRV832x.
+For more information on the SPI, see Section 8.5.1.
+8.3.1.2.2 Hardware Interface
+Hardware interface devices convert the four SPI pins into four resistor-configurable inputs which are GAIN, 
+IDRIVE, MODE, and VDS. This conversion lets the application designer configure the most common device 
+settings by tying the pin logic high or logic low, or with a simple pullup or pulldown resistor. This removes the 
+requirement for an SPI bus from the external controller. General fault information can still be obtained through 
+the nFAULT pin.
+•
+The GAIN pin configures the gain of the current sense amplifier.
+•
+The IDRIVE pin configures the gate drive current strength.
+•
+The MODE pin configures the PWM control mode.
+•
+The VDS pin configures the voltage threshold of the VDS overcurrent monitors.
+For more information on the hardware interface, see Section 8.3.3.
+SDI
+SDO
+SCLK
+SPI
+Interface
+nSCS
+RPU
+VCC
+Figure 8-14. SPI
+IDRIVE
+MODE
+GAIN
+VDS
+RGAIN
+DVDD
+DVDD
+DVDD
+DVDD
+DVDD
+DVDD
+RVDS
+Hardware
+Interface
+Figure 8-15. Hardware Interface
+8.3.1.3 Gate Driver Voltage Supplies
+The voltage supply for the high-side gate driver is created using a doubler charge pump that operates from the 
+VM voltage supply input. The charge pump lets the gate driver correctly bias the high-side MOSFET gate with 
+respect to the source across a wide input supply voltage range. The charge pump is regulated to keep a fixed 
+output voltage of VVM + 11V and supports an average output current of 25mA. When VVM is less than 12V, 
+the charge pump operates in full doubler mode and generates VVCP = 2 × VVM – 1.5V when unloaded. The 
+charge pump is continuously monitored for undervoltage events to prevent under-driven MOSFET conditions. 
+The charge pump requires an X5R or X7R, 1µF, 25V ceramic capacitor between the VM and VCP pins to act 
+as the storage capacitor. Additionally, an X5R or X7R, 47nF, VM-rated ceramic capacitor is required between the 
+CPH and CPL pins to act as the flying capacitor.
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+35
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+================ PAGE 36 ================
+
+VM
+VCP
+1 …F
+VM
+CPH
+Charge 
+Pump 
+Control
+VM
+CPL
+47 nF
+Figure 8-16. Charge Pump Architecture
+The voltage supply of the low-side gate driver is created using a linear regulator that operates from the VM 
+voltage supply input. The linear regulator lets the gate driver correctly bias the low-side MOSFET gate with 
+respect to ground. The linear regulator output is fixed at 11V and supports an output current of 25mA.
+8.3.1.4 Smart Gate Drive Architecture
+The DRV832x gate drivers use an adjustable, complimentary, push-pull topology for both the high-side and 
+low-side drivers. This topology allows for both a strong pullup and pulldown of the external MOSFET gates.
+Additionally, the gate drivers use a Smart Gate Drive architecture to provide additional control of the external 
+power MOSFETs, additional steps to protect the MOSFETs, and optimal tradeoffs between efficiency and 
+robustness. This architecture is implemented through two components called IDRIVE and TDRIVE which are 
+described in Section 8.3.1.4.1 and Section 8.3.1.4.2. Figure 8-17 shows the high-level functional block diagram 
+of the gate driver.
+The IDRIVE gate drive current and TDRIVE gate drive time should be initially selected based on the parameters 
+of the external power MOSFET used in the system and the desired rise and fall times (see Section 9).
+The high-side gate driver also implements a Zener clamp diode to help protect the external MOSFET gate from 
+overvoltage conditions in the case of external short-circuit events on the MOSFET.
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+36
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+================ PAGE 37 ================
+
+INLx
+Control 
+Inputs
+INHx
+Digital 
+Core
+Level 
+Shifters
+VCP
+480 k
+VGS +
+GHx
+SHx
+VM
+Level 
+Shifters
+VGLS
+150 k
+VGS +
+GLx
+PGND
+SLx/SPx
+– 
+– 
+Figure 8-17. Gate Driver Block Diagram
+8.3.1.4.1 IDRIVE: MOSFET Slew-Rate Control
+The IDRIVE component implements adjustable gate drive current to control the MOSFET VDS slew rates. 
+The MOSFET VDS slew rates are a critical factor for optimizing radiated emissions, energy, duration of diode 
+recovery spikes, dV/dt gate turnon resulting in shoot-through, and switching voltage transients related to 
+parasitics in the external half-bridge. The IDRIVE component operates on the principal that the MOSFET VDS 
+slew rates are predominately determined by the rate of gate charge (or gate current) delivered during the 
+MOSFET QGD or Miller charging region. By letting the gate driver adjust the gate current, the gate driver can 
+effectively control the slew rate of the external power MOSFETs.
+The IDRIVE component lets the DRV832x family of devices dynamically switch between gate drive currents 
+either through a register setting on SPI devices or the IDRIVE pin on hardware interface devices. The SPI 
+devices provide 16 IDRIVE settings ranging from 10mA to 1A source and 20mA to 2A sink. Hardware interface 
+devices provide 7 IDRIVE settings within the same ranges. The setting of the gate drive current is delivered to 
+the gate during the turnon and turnoff of the external power MOSFET for the tDRIVE duration. After the MOSFET 
+turnon or turnoff, the gate driver switches to a smaller hold IHOLD current to improve the gate driver efficiency. For 
+additional details on the IDRIVE settings, see Section 8.6 for the SPI devices and Section 8.3.3 for the hardware 
+interface devices.
+8.3.1.4.2 TDRIVE: MOSFET Gate Drive Control
+The TDRIVE component is an integrated gate drive state machine that provides automatic dead time insertion 
+through handshaking between the high-side and low-side gate drivers, parasitic dV/dt gate turnon prevention, 
+and MOSFET gate fault detection.
+The first component of the TDRIVE state machine is automatic dead time insertion. Dead time is the period 
+of time between the switching of the external high-side and low-side MOSFETs to make sure that they do not 
+cross conduct and cause shoot-through. The DRV832x family of devices uses VGS voltage monitors to measure 
+the MOSFET gate-to-source voltage and determine the correct time to switch instead of relying on a fixed time 
+value. This feature lets the dead time of the gate driver adjust for variation in the system such as temperature 
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+37
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+================ PAGE 38 ================
+
+drift and variation in the MOSFET parameters. An additional digital dead time (tDEAD) can be inserted and is 
+adjustable through the registers on SPI devices.
+The second component of the TDRIVE state machine is parasitic dV/dt gate turnon prevention. To implement 
+this component, the TDRIVE state machine enables a strong pulldown current (ISTRONG) on the opposite 
+MOSFET gate whenever a MOSFET is switching. The strong pulldown occurs for the TDRIVE duration. This 
+feature helps remove parasitic charge that couples into the MOSFET gate when the voltage half-bridge switch 
+mode slews rapidly.
+The third component of the TDRIVE state machine implements a scheme for gate fault detection to detect 
+pin-to-pin solder defects, a MOSFET gate failure, or stuck-high or stuck-low voltage condition on a MOSFET 
+gate. This implementation occurs with a pair of VGS gate-to-source voltage monitors for each half-bridge gate 
+driver. When the gate driver receives a command to change the state of the half-bridge, it starts to monitor the 
+gate voltage of the external MOSFET. If the VGS voltage has not reached the correct threshold at the end of the 
+tDRIVE period, the gate driver reports a fault. To make sure that a false fault is not detected, a tDRIVE time should 
+be selected that is longer than the time required to charge or discharge the MOSFET gate. The tDRIVE time does 
+not increase the PWM time and will terminate if another PWM command is received while active. For additional 
+details on the TDRIVE settings, see the Section 8.6 section for SPI devices. The hardware interface devices 
+have a fixed tDRIVE of 4µs.
+Figure 8-18 shows an example of the TDRIVE state machine in operation.
+VGHx
+VINHx
+VINLx
+IGHx
+IDRIVE
+IHOLD
+VGLx
+tDEAD
+IGLx
+IDRIVE
+IHOLD
+tDEAD
+IDRIVE
+ISTRONG
+tDEAD
+tDEAD
+IHOLD
+IHOLD
+IHOLD
+IHOLD
+ISTRONG
+IDRIVE
+IHOLD
+IHOLD
+tDRIVE
+ISTRONG
+tDRIVE
+Figure 8-18. TDRIVE State Machine
+8.3.1.4.3 Propagation Delay
+The propagation delay time (tpd) is measured as the time between an input logic edge to a detected output 
+change. This time has three parts consisting of the digital input deglitcher delay, the digital propagation delay, 
+and the delay through the analog gate drivers.
+The input deglitcher prevents high-frequency noise on the input pins from affecting the output state of the gate 
+drivers. To support multiple control modes and dead time insertion, a small digital delay is added as the input 
+command propagates through the device. Lastly, the analog gate drivers have a small delay that contributes to 
+the overall propagation delay of the device.
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+38
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+================ PAGE 39 ================
+
+8.3.1.4.4 MOSFET VDS Monitors
+The gate drivers implement adjustable VDS voltage monitors to detect overcurrent or short-circuit conditions on 
+the external power MOSFETs. When the monitored voltage is greater than the VDS trip point (VVDS_OCP) for 
+longer than the deglitch time (tOCP), an overcurrent condition is detected and action is taken according to the 
+device VDS fault mode.
+The high-side VDS monitors measure the voltage between the VDRAIN and SHx pins. In devices with three 
+current sense amplifiers (DRV8323 and DRV8323R), the low-side VDS monitors measure the voltage between 
+the SHx and SPx pins. If the current sense amplifier is unused, tie the SP pins to the common ground point of 
+the external half-bridges. On device options without the current sense amplifiers (DRV8320 and DRV8320R) the 
+low-side VDS monitor measures between the SHx and SLx pins.
+For the SPI devices, the reference point of the low-side VDS monitor can be changed between the SPx and SNx 
+pins if desired with the LS_REF register setting.
+The VVDS_OCP threshold is programmable from 0.06V to 1.88V. For additional information on the VDS monitor 
+levels, see Section 8.6 for SPI devices and in Section 8.3.3 for hardware interface devices.
+GHx
+SHx
+GLx
+VM
+VDRAIN
+SLx
++
+VDS
++
+VDS
++
+VDS
+VVDS_OCP
++
+VDS
+PGND
+VVDS_OCP
+± 
+± 
+± 
+± 
+Figure 8-19. DRV8320 and DRV8320R VDS Monitors
+GHx
+SHx
+GLx
+VM
+VDRAIN
+SPx
++
+VDS
++
+VDS
++
+VDS
++
+VDS
+RSENSE
+SNx
+PGND
+LS_REF
+(SPI Only)
+0
+1
+VVDS_OCP
+VVDS_OCP
+± 
+± 
+± 
+± 
+Figure 8-20. DRV8323 and DRV8323R VDS Monitors
+8.3.1.4.5 VDRAIN Sense Pin
+The DRV832x family of devices provides a separate sense pin for the common point of the high-side MOSFET 
+drain. This pin is called VDRAIN. This pin lets the sense line for the overcurrent monitors (VDRAIN) and the 
+power supply (VM) stay separate and prevent noise on the VDRAIN sense line. This separation also lets 
+implementation of a small filter on the gate driver supply (VM) or insertion of a boost converter to support lower 
+voltage operation if desired. Care must still be used when designing the filter or separate supply because VM 
+is still the reference point for the VCP charge pump that supplies the high-side gate drive voltage (VGSH). The 
+VM supply must not drift too far from the VDRAIN supply to avoid violating the VGS voltage specification of the 
+external power MOSFETs.
+8.3.2 DVDD Linear Voltage Regulator
+A 3.3V, 30mA linear regulator is integrated into the DRV832x family of devices and is available for use by 
+external circuitry. This regulator can provide the supply voltage for a low-power MCU or other circuitry supporting 
+low current. The output of the DVDD regulator should be bypassed near the DVDD pin with a X5R or X7R, 1µF, 
+6.3V ceramic capacitor routed directly back to the adjacent AGND ground pin.
+The DVDD nominal, no-load output voltage is 3.3V. When the DVDD load current exceeds 30mA, the regulator 
+functions like a constant-current source. The output voltage drops significantly with a current load greater than 
+30mA.
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+39
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+================ PAGE 40 ================
+
+DVDD
+AGND
++
+0.1 …F
+3.3 V, 30 mA
+VM
+REF
+± 
+Figure 8-21. DVDD Linear Regulator Block Diagram
+Use Equation 1 to calculate the power dissipated in the device by the DVDD linear regulator.
+P = VVM −VDVDD × IDVDD
+(1)
+For example, at a VVM of 24V, drawing 20mA out of DVDD results in a power dissipation as shown in Equation 2.
+P = 24 V −3.3 V × 20 mA = 414 mW
+(2)
+8.3.3 Pin Diagrams
+Figure 8-22 shows the input structure for the logic level pins, INHx, INLx, CAL, ENABLE, nSCS, SCLK, and SDI. 
+The input can be driven with a voltage or external resistor.
+DVDD
+Logic High
+INPUT
+VIH
+STATE
+Tied to DVDD
+RESISTANCE
+VIL
+Tied to AGND
+Logic Low
+100 k
+
+Figure 8-22. Logic-Level Input Pin Structure
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+40
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+================ PAGE 41 ================
+
+Figure 8-23 shows the structure of the four level input pins, MODE and GAIN, on hardware interface devices. 
+The input can be set with an external resistor.
+Independent
+MODE
+40 V/V
+GAIN
+1x PWM
+20V/V
+3x PWM
+10 V/V
+6x PWM
+5 V/V
++
+±
++
+±
++
+±
+DVDD
+VI4
+STATE
+Tied to DVDD
+RESISTANCE
+VI3
+Hi-Z (>500 kŸWR
+AGND) 
+VI2
+47 NŸ“5% 
+to AGND  
+VI1
+Tied to AGND
+DVDD
+50 k
+
+84 k
+
+Figure 8-23. Four Level Input Pin Structure
+Figure 8-24 shows the structure of the seven level input pins, IDRIVE and VDS, on hardware interface devices. 
+The input can be set with an external resistor.
+1/2 A
+IDRIVE
+Disabled
+VDS
+570/1140 mA
+1.88 V
+260/520 mA
+1.13 V
+120/240 mA
+0.60 V
++
+±
++
+±
++
+±
+DVDD
+VI7
+STATE
+Tied to DVDD
+RESISTANCE
+VI6
+18 k
+± 5% 
+to DVDD
+VI5
+75 k
+± 5% 
+to DVDD
+VI4
+Hi-Z (>500 kŸ
+to AGND) 
+DVDD
+VI3
+75 k
+± 5% 
+to AGND
+VI2
+18 NŸ“5% 
+to AGND  
+VI1
+Tied to AGND
++
+±
++
+±
++
+±
+60/120 mA
+0.26 V
+30/60 mA
+0.13 V
+10/20 mA
+0.06 V
+73 k
+
+73 k
+
+Figure 8-24. Seven Level Input Pin Structure
+Figure 8-25 shows the structure of the open-drain output pins, nFAULT and SDO. The open-drain output 
+requires an external pullup resistor to function correctly.
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+41
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+================ PAGE 42 ================
+
+DVDD
+Active
+OUTPUT
+No Fault
+STATE
+Inactive
+STATUS
+Fault
+Active
+Inactive
+RPU
+Figure 8-25. Open-Drain Output Pin Structure
+8.3.4 Low-Side Current Sense Amplifiers (DRV8323 and DRV8323R Only)
+The DRV8323 and DRV8323R integrate three, high-performance low-side current sense amplifiers for current 
+measurements using low-side shunt resistors in the external half-bridges. Low-side current measurements are 
+commonly used to implement overcurrent protection, external torque control, or brushless DC commutation with 
+the external controller. All three amplifiers can be used to sense the current in each of the half-bridge legs or 
+one amplifier can be used to sense the sum of the half-bridge legs. The current sense amplifiers include features 
+such as programmable gain, offset calibration, unidirectional and bidirectional support, and a voltage reference 
+pin (VREF). If any of the three current sense amplifiers are not being used, they can be tied off by shorting the 
+o connect the SPx or SNx pin to the SNx pin to the SPx pin and leaving the SOx pin unconnected. Remember t 
+low-side FET source, so that the overcurrent VDS monitor is still functional.
+8.3.4.1 Bidirectional Current Sense Operation
+The SOx pin on the DRV8323 and DRV8323R outputs an analog voltage equal to the voltage across the SPx 
+and SNx pins multiplied by the gain setting (GCSA). The gain setting is adjustable between four different levels
+(5V/V, 10V/V, 20V/V, and 40V/V). Use Equation 3 to calculate the current through the shunt resistor.
+I =
+VVREF
+2
+−VSOx
+GCSA × RSENSE
+(3)
+SPx
+SNx
+SOx
+VREF
+½
++
+–
++
+–
+I
+0.1 μF
+200k
+100k50k
+  
+400k
+
+10k
+10k
+200k
+100k
+50k
+
+400k
+	
+RSENSE
+VCC
+Figure 8-26. Bidirectional Current Sense Configuration
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+42
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+

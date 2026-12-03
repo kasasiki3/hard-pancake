@@ -1,0 +1,828 @@
+
+=====PAGE 1=====
+©  Semiconductor Components Industries, LLC, 2016
+February, 2016 − Rev. 1
+1
+Publication Order Number:
+NTMFS5C628NL/D
+NTMFS5C628NL
+Power MOSFET
+60 V, 2.4 m, 150 A, Single N−Channel
+Features
+• Small Footprint (5x6 mm) for Compact Design
+• Low RDS(on) to Minimize Conduction Losses
+• Low QG and Capacitance to Minimize Driver Losses
+• These Devices are Pb−Free and are RoHS Compliant
+MAXIMUM RATINGS (TJ = 25°C unless otherwise noted)
+Parameter
+Symbol
+Value
+Unit
+Drain−to−Source Voltage
+VDSS
+60
+V
+Gate−to−Source Voltage
+VGS
+±20
+V
+Continuous Drain 
+Current RJC 
+(Notes 1, 3)
+Steady
+State
+TC = 25°C
+ID
+150
+A
+TC = 100°C
+110
+Power Dissipation
+RJC (Note 1)
+TC = 25°C
+PD
+110
+W
+TC = 100°C
+56
+Continuous Drain 
+Current RJA 
+(Notes 1, 2, 3)
+Steady
+State
+TA = 25°C
+ID
+28
+A
+TA = 100°C
+20
+Power Dissipation
+RJA (Notes 1 & 2)
+TA = 25°C
+PD
+3.7
+W
+TA = 100°C
+1.9
+Pulsed Drain Current
+TA = 25°C, tp = 10 s
+IDM
+900
+A
+Operating Junction and Storage Temperature
+TJ, Tstg
+−55 to
++175
+°C
+Source Current (Body Diode)
+IS
+120
+A
+Single Pulse Drain−to−Source Avalanche 
+Energy (IL(pk) = 9 A)
+EAS
+565
+mJ
+Lead Temperature for Soldering Purposes
+(1/8″ from case for 10 s)
+TL
+260
+°C
+Stresses exceeding those listed in the Maximum Ratings table may damage the
+device. If any of these limits are exceeded, device functionality should not be
+assumed, damage may occur and reliability may be affected.
+THERMAL RESISTANCE MAXIMUM RATINGS
+Parameter
+Symbol
+Value
+Unit
+Junction−to−Case − Steady State
+RJC
+1.3
+°C/W
+Junction−to−Ambient − Steady State (Note 2)
+RJA
+40
+1. The entire application environment impacts the thermal resistance values shown,
+they are not constants and are only valid for the particular conditions noted.
+2. Surface−mounted on FR4 board using a 650 mm2, 2 oz. Cu pad.
+3. Maximum current for pulses as long as 1 second is higher but is dependent
+on pulse duration and duty cycle.
+MARKING
+DIAGRAM
+www.onsemi.com
+5C628L = Specific Device Code
+A
+= Assembly Location
+Y
+= Year
+W
+= Work Week
+ZZ
+= Lot Traceability
+5C628L
+AYWZZ
+V(BR)DSS
+RDS(ON) MAX
+ID MAX
+60 V
+2.4 m @ 10 V
+150 A
+3.3 m @ 4.5 V
+G (4)
+S (1,2,3)
+N−CHANNEL MOSFET
+D (5)
+S
+S
+S
+G
+D
+D
+D
+D
+DFN5
+(SO−8FL)
+CASE 488AA
+STYLE 1
+1
+See detailed ordering, marking and shipping information in the
+package dimensions section on page 5 of this data sheet.
+ORDERING INFORMATION
+
+=====PAGE 2=====
+NTMFS5C628NL
+www.onsemi.com
+2
+ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise specified)
+Parameter
+Symbol
+Test Condition
+Min
+Typ
+Max
+Unit
+OFF CHARACTERISTICS
+Drain−to−Source Breakdown Voltage
+V(BR)DSS
+VGS = 0 V, ID = 250 A
+60
+V
+Drain−to−Source Breakdown Voltage
+Temperature Coefficient
+V(BR)DSS/
+TJ
+26
+mV/°C
+Zero Gate Voltage Drain Current
+IDSS
+VGS = 0 V,
+VDS = 60 V
+TJ = 25 °C
+10
+A
+TJ = 125°C
+250
+Gate−to−Source Leakage Current
+IGSS
+VDS = 0 V, VGS = 20 V
+100
+nA
+ON CHARACTERISTICS (Note 4)
+Gate Threshold Voltage
+VGS(TH)
+VGS = VDS, ID = 135 A
+1.2
+2.0
+V
+Threshold Temperature Coefficient
+VGS(TH)/TJ
+−5.0
+mV/°C
+Drain−to−Source On Resistance
+RDS(on)
+VGS = 10 V
+ID = 50 A
+2.0
+2.4
+m
+VGS = 4.5 V
+ID = 50 A
+2.6
+3.3
+Forward Transconductance
+gFS
+VDS = 15 V, ID = 50 A
+110
+S
+CHARGES AND CAPACITANCES
+Input Capacitance
+CISS
+VGS = 0 V, f = 1 MHz, VDS = 25 V
+3600
+pF
+Output Capacitance
+COSS
+1700
+Reverse Transfer Capacitance
+CRSS
+28
+Total Gate Charge
+QG(TOT)
+VGS = 4.5 V, VDS = 48 V; ID = 50 A
+24
+nC
+Total Gate Charge
+QG(TOT)
+VGS = 10 V, VDS = 48 V; ID = 50 A
+52
+Threshold Gate Charge
+QG(TH)
+VGS = 4.5 V, VDS = 48 V; ID = 50 A
+6.0
+Gate−to−Source Charge
+QGS
+12
+Gate−to−Drain Charge
+QGD
+4.5
+Plateau Voltage
+VGP
+3.0
+V
+SWITCHING CHARACTERISTICS (Note 5)
+Turn−On Delay Time
+td(ON)
+VGS = 4.5 V, VDS = 30 V,
+ID = 50 A, RG = 2.5 
+15
+ns
+Rise Time
+tr
+150
+Turn−Off Delay Time
+td(OFF)
+28
+Fall Time
+tf
+70
+DRAIN−SOURCE DIODE CHARACTERISTICS
+Forward Diode Voltage
+VSD
+VGS = 0 V,
+IS = 50 A
+TJ = 25°C
+0.8
+1.2
+V
+TJ = 125°C
+0.75
+Reverse Recovery Time
+tRR
+VGS = 0 V, dIs/dt = 100 A/s,
+IS = 50 A
+55
+ns
+Charge Time
+ta
+28
+Discharge Time
+tb
+28
+Reverse Recovery Charge
+QRR
+60
+nC
+Product parametric performance is indicated in the Electrical Characteristics for the listed test conditions, unless otherwise noted. Product
+performance may not be indicated by the Electrical Characteristics if operated under different conditions.
+4. Pulse Test: pulse width  300 s, duty cycle  2%.
+5. Switching characteristics are independent of operating junction temperatures.
+
+=====PAGE 3=====
+NTMFS5C628NL
+www.onsemi.com
+3
+TYPICAL CHARACTERISTICS
+0
+50
+100
+250
+0
+1.0
+2.0
+2.5
+3.0
+4.0
+Figure 1. On−Region Characteristics
+Figure 2. Transfer Characteristics
+VDS, DRAIN−TO−SOURCE VOLTAGE (V)
+VGS, GATE−TO−SOURCE VOLTAGE (V)
+Figure 3. On−Resistance vs. Gate−to−Source
+Voltage
+Figure 4. On−Resistance vs. Drain Current and
+Gate Voltage
+VGS, GATE−TO−SOURCE VOLTAGE (V)
+ID, DRAIN CURRENT (A)
+Figure 5. On−Resistance Variation with
+Temperature
+Figure 6. Drain−to−Source Leakage Current
+vs. Voltage
+TJ, JUNCTION TEMPERATURE (°C)
+VDS, DRAIN−TO−SOURCE VOLTAGE (V)
+ID, DRAIN CURRENT (A)
+ID, DRAIN CURRENT (A)
+RDS(on), DRAIN−TO−SOURCE RESISTANCE (m)
+RDS(on), DRAIN−TO−SOURCE RESISTANCE (m)
+RDS(on), NORMALIZED DRAIN−TO−
+SOURCE RESISTANCE
+IDSS, LEAKAGE (nA)
+TJ = 125°C
+TJ = 25°C
+TJ = −55°C
+TJ = 25°C
+ID = 50 A
+TJ = 25°C
+VGS = 4.5 V
+VGS = 10 V
+VGS = 10 V
+ID = 50 A
+TJ = 125°C
+TJ = 85°C
+VDS = 5 V
+TJ = 175°C
+VGS = 4.0 V to 10 V
+2.8 V
+3.2 V
+0
+25
+75
+125
+175
+200
+250
+0
+1.0
+2.0
+3.0
+4.0
+3.6 V
+1
+2
+3
+4
+5
+6
+7
+8
+9
+2
+3
+4
+5
+6
+8
+9
+10
+3.0
+0
+60
+80
+160
+2.4
+2.6
+2.0
+1.8
+1.6
+100
+0.6
+2.0
+−50
+−25
+0
+25
+50
+75
+100
+125
+150
+175
+1.E+01
+5
+15
+35
+55
+50
+100
+150
+225
+200
+150
+7
+2.8
+20
+40
+120
+140
+0.8
+1.0
+1.2
+1.4
+1.6
+1.8
+25
+45
+2.4 V
+3.5
+1.5
+0.5
+2.2
+25
+75
+225
+175
+125
+1.E+02
+1.E+03
+1.E+04
+1.E+05
+1.E+06
+
+=====PAGE 4=====
+NTMFS5C628NL
+www.onsemi.com
+4
+TYPICAL CHARACTERISTICS
+Figure 7. Capacitance Variation
+Figure 8. Gate−to−Source vs. Total Charge
+VDS, DRAIN−TO−SOURCE VOLTAGE (V)
+QG, TOTAL GATE CHARGE (nC)
+Figure 9. Resistive Switching Time Variation
+vs. Gate Resistance
+Figure 10. Diode Forward Voltage vs. Current
+RG, GATE RESISTANCE ()
+VSD, SOURCE−TO−DRAIN VOLTAGE (V)
+Figure 11. Maximum Rated Forward Biased
+Safe Operating Area
+Figure 12. Maximum Drain Current vs. Time in
+Avalanche
+VDS, DRAIN−TO−SOURCE VOLTAGE (V)
+TAV, TIME IN AVALANCHE (s)
+C, CAPACITANCE (pF)
+VGS, GATE−TO−SOURCE VOLTAGE (V)
+t, TIME (ns)
+IS, SOURCE CURRENT (A)
+ID, DRAIN CURRENT (A)
+IPEAK, DRAIN CURRENT (A)
+VGS = 0 V
+TJ = 25°C
+f = 1 MHz
+CISS
+COSS
+CRSS
+VDS = 48 V
+TJ = 25°C
+ID = 50 A
+QGS
+QGD
+VGS = 4.5 V
+VDS = 30 V
+ID = 50 A
+td(off)
+td(on)
+tf
+tr
+TJ = 125°C
+TJ = 25°C
+TJ = −55°C
+TJ (initial)= 25°C
+RDS(on) Limit
+Thermal Limit
+Package Limit
+TC = 25°C
+VGS ≤ 10 V
+Single Pulse
+0.1
+100
+1000
+10000
+0
+10
+20
+30
+60
+0
+2
+4
+6
+8
+10
+0
+20
+40
+50
+10
+100
+1
+10
+100
+10
+0.3
+0.4
+0.6
+0.7
+0.8
+1.0
+1000
+1
+10
+100
+0.1
+100
+10
+1
+0.1
+0.01
+1
+10
+100
+1.E−05
+10
+10
+30
+1
+3
+5
+7
+9
+VGS = 0 V
+100
+1
+0.1
+TJ (initial)= 100°C
+QT
+40
+50
+1
+0.5
+0.9
+1.E−04
+1.E−03
+1.E−02
+500 s
+1 ms
+10 ms
+
+=====PAGE 5=====
+NTMFS5C628NL
+www.onsemi.com
+5
+TYPICAL CHARACTERISTICS
+0.001
+0.1
+1
+10
+100
+0.000001
+0.00001
+0.0001
+0.001
+0.01
+0.1
+1
+10
+100
+1000
+Figure 13. Thermal Characteristics
+PULSE TIME (sec)
+RJA, EFFECTIVE TRANSIENT THERMAL
+RESISTANCE (°C/W)
+Single Pulse
+50% Duty Cycle
+20%
+10%
+5%
+2%
+1%
+0.01
+DEVICE ORDERING INFORMATION
+Device
+Marking
+Package
+Shipping†
+NTMFS5C628NLT1G
+5C628L
+DFN5
+(Pb−Free)
+1500 / Tape & Reel
+NTMFS5C628NLT3G
+5C628L
+DFN5
+(Pb−Free)
+5000 / Tape & Reel
+†For information on tape and reel specifications, including part orientation and tape sizes, please refer to our Tape and Reel Packaging
+Specifications Brochure, BRD8011/D.
+
+=====PAGE 6=====
+NTMFS5C628NL
+www.onsemi.com
+6
+PACKAGE DIMENSIONS
+DFN5 5x6, 1.27P
+(SO−8FL)
+CASE 488AA
+ISSUE L
+STYLE 1:
+PIN 1. SOURCE
+ 2. SOURCE
+ 3. SOURCE
+ 4. GATE
+ 5. DRAIN
+M
+3.00
+3.40
+
+0  
+−−−
+
+3.80
+12   
+NOTES:
+1. DIMENSIONING AND TOLERANCING PER
+ASME Y14.5M, 1994.
+2. CONTROLLING DIMENSION: MILLIMETER.
+3. DIMENSION D1 AND E1 DO NOT INCLUDE
+MOLD FLASH PROTRUSIONS OR GATE
+BURRS.
+1
+2
+3
+4
+TOP VIEW
+SIDE VIEW
+BOTTOM VIEW
+D1
+E1
+
+D
+E
+2
+2
+B
+A
+0.20
+C
+0.20
+C
+2 X
+2 X
+DIM
+MIN
+NOM
+MILLIMETERS
+A
+0.90
+1.00
+A1
+0.00
+−−−
+b
+0.33
+0.41
+c
+0.23
+0.28
+D
+5.15
+D1
+4.70
+4.90
+D2
+3.80
+4.00
+E
+6.15
+E1
+5.70
+5.90
+E2
+3.45
+3.65
+e
+1.27 BSC
+G
+0.51
+0.61
+K
+1.20
+1.35
+L
+0.51
+0.61
+L1
+0.125 REF
+A
+0.10
+C
+0.10
+C
+DETAIL A
+1
+4
+L1
+e/2
+8X
+D2
+G
+E2
+K
+b
+A
+0.10
+B
+C
+0.05
+c
+L
+DETAIL A
+A1
+e
+3 X
+c
+4 X
+C
+SEATING
+PLANE
+MAX
+1.10
+0.05
+0.51
+0.33
+5.10
+4.20
+6.10
+3.85
+0.71
+1.50
+0.71
+M
+*For additional information on our Pb−Free strategy and soldering
+details, please download the ON Semiconductor Soldering and
+Mounting Techniques Reference Manual, SOLDERRM/D.
+SOLDERING FOOTPRINT*
+1.270
+2X
+0.750
+1.000
+0.905
+4.530
+1.530
+4.560
+0.495
+3.200
+1.330
+0.965
+2X
+2X
+4X
+4X
+PIN 5
+(EXPOSED PAD)
+5.00
+5.30
+6.00
+6.30
+PITCH
+DIMENSIONS: MILLIMETERS
+1
+RECOMMENDED
+ON Semiconductor and the         are registered trademarks of Semiconductor Components Industries, LLC (SCILLC) or its subsidiaries in the United States and/or other countries.
+SCILLC owns the rights to a number of patents, trademarks, copyrights, trade secrets, and other intellectual property. A listing of SCILLC’s product/patent coverage may be accessed
+at www.onsemi.com/site/pdf/Patent−Marking.pdf.  SCILLC reserves the right to make changes without further notice to any products herein.  SCILLC makes no warranty, representation
+or guarantee regarding the suitability of its products for any particular purpose, nor does SCILLC assume any liability arising out of the application or use of any product or circuit, and
+specifically disclaims any and all liability, including without limitation special, consequential or incidental damages.  “Typical” parameters which may be provided in SCILLC data sheets
+and/or specifications can and do vary in different applications and actual performance may vary over time.  All operating parameters, including “Typicals” must be validated for each
+customer application by customer’s technical experts.  SCILLC does not convey any license under its patent rights nor the rights of others.  SCILLC products are not designed, intended,
+or authorized for use as components in systems intended for surgical implant into the body, or other applications intended to support or sustain life, or for any other application in which
+the failure of the SCILLC product could create a situation where personal injury or death may occur.  Should Buyer purchase or use SCILLC products for any such unintended or
+unauthorized application, Buyer shall indemnify and hold SCILLC and its officers, employees, subsidiaries, affiliates, and distributors harmless against all claims, costs, damages, and
+expenses, and reasonable attorney fees arising out of, directly or indirectly, any claim of personal injury or death associated with such unintended or unauthorized use, even if such claim
+alleges that SCILLC was negligent regarding the design or manufacture of the part.  SCILLC is an Equal Opportunity/Affirmative Action Employer.  This literature is subject to all applicable
+copyright laws and is not for resale in any manner.
+PUBLICATION ORDERING INFORMATION
+N. American Technical Support: 800−282−9855 Toll Free
+USA/Canada
+Europe, Middle East and Africa Technical Support:
+Phone: 421 33 790 2910
+Japan Customer Focus Center
+Phone: 81−3−5817−1050
+NTMFS5C628NL/D
+LITERATURE FULFILLMENT:
+Literature Distribution Center for ON Semiconductor
+19521 E. 32nd Pkwy, Aurora, Colorado 80011 USA
+Phone: 303−675−2175 or 800−344−3860 Toll Free USA/Canada
+Fax: 303−675−2176 or 800−344−3867 Toll Free USA/Canada
+Email: orderlit@onsemi.com
+ON Semiconductor Website: www.onsemi.com
+Order Literature: http://www.onsemi.com/orderlit
+For additional information, please contact your local
+Sales Representative

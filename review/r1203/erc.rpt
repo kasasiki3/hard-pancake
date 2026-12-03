@@ -1,0 +1,27 @@
+ERC report (2026-12-03T10:19:13, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[lib_symbol_mismatch]: シンボル 'Crystal_GND24' が、ライブラリ 'Device' のコピーと一致しません
+    ; warning
+    @(160.02 mm, 208.28 mm): Symbol Y1 [Crystal_GND24]
+[lib_symbol_mismatch]: シンボル 'Jumper_3_Open' が、ライブラリ 'Jumper' のコピーと一致しません
+    ; warning
+    @(375.92 mm, 193.04 mm): Symbol JP4 [Jumper_3_Open]
+[lib_symbol_mismatch]: シンボル 'Jumper_3_Open' が、ライブラリ 'Jumper' のコピーと一致しません
+    ; warning
+    @(377.19 mm, 154.94 mm): Symbol JP3 [Jumper_3_Open]
+
+***** Sheet /電源/
+
+***** Sheet /制御 (MCU・CAN・エンコーダ)/
+
+***** Sheet /パワー段/
+
+ ** ERC messages: 3  Errors 0  Warnings 3
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

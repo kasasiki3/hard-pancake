@@ -1,0 +1,142 @@
+================ SN74LVC1G17DBVR_UMW(C7394021).pdf ================
+
+--- PAGE 4 ---
+4 of 14
+UTD Semiconductor Co.,Limited
+Jan.2025
+6.Absolute Maximum Ratings
+DC Supply Voltage
+DC Input Voltage
+DC Output Voltage Output in Higher or Low State (Note 1)
+DC Input Diode Current VI<GND
+DC Output Diode Current VO<GND, VO>VCC
+DC Output Sink Current
+DC Supply Current per Supply Pin
+Storage Temperature Range
+Lead Temperature, 1 mm from Case for 10 Seconds
+Junction Temperature Under Bias
+Thermal Resistance
+Power Dissipation in Still Air at 85°C
+Moisture Sensitivity
+Flammability Rating Oxygen Index:28 to 34
+ESD Classification Human
+Latchup Performance Above VCC and Below GND at 125°C (Note 5)
+SC70-5 (Note 1)
+SOT23-5
+DFN6
+SC70-5
+SOT23-5
+DFN6
+Body Model (Note 2)
+Machine Model (Note3)
+Charged Device Model (Note 4)
+Symbol
+Units
+Value
+Parameter
+VCC
+VI
+VO
+IIK
+IOK
+IO
+ICC
+TSTG
+TL
+TJ
+θJA
+PD
+MSL
+FR
+ESD
+ILatchup 
+V
+V
+V
+mA
+mA
+mA
+mA
+°C
+°C
+°C
+°C/W
+°C/W
+°C/W
+mW
+mW
+mW
+V
+V
+V
+mA
+−0.5 to 7
+−0.5≤VI≤7
+−0.5 to VCC + 0.5
+-50
+±50
+±50
+±100
+-65 to 150
+260
+150
+435
+300
+450
+150
+200
+130
+Level 1
+UL94V−0@0.12in
+2000
+200
+N/A
+±100
+www.umw-ic.com
+UMW SN74LVC1G17
+
+
+--- PAGE 5 ---
+UTD Semiconductor Co.,Limited
+Jan.2025
+5 of 14
+Symbol
+VIN
+TA
+VOUT
+0
+VCC
+V
+VCC
+Min
+1.65
+1.5
+0
+-40
+Max
+5.5
+5.5
+5.5
+125
+DC Supply Voltage Operating
+Date Retention
+DC Input Voltage
+DC Output Voltage (High or Low State) 
+(SOT−353/ SOT-23-5L /SOT−553 Packages)
+Operating Temperature Range
+Unit
+Parameter
+V
+V
+V
+°C
+7.Recommended Operating Conditions
+www.umw-ic.com
+UMW SN74LVC1G17
+Stresses exceeding those listed in the Maximum Ratings table may damage the device. If any of these limits are exceeded, 
+device functionality should not be assumed, damage may occur and reliability may be affected.
+1. IO absolute maximum rating must be observed.
+2. Tested to EIA/JESD22—A114—A, rated to EIA/JESD22—A114—B.
+3. Tested to EIA/JESD22—A115—A, rated to EIA/JESD22—A115—A.
+4. Tested to JESD22—C101—A.
+5. Tested to EIA/JESD78.

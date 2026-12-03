@@ -1,0 +1,12 @@
+電源系統の設計査読を完了し、結果を [findings_gem_power_supply.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1203/findings_gem_power_supply.md) に出力しました（計算・PCB解析スクリプトは `review/r1203/work_gem_power_supply/` に格納）。
+
+### 結論（致命・重大なし）
+- **致命 / 重大**: 0件（DRV8323RH内蔵5V降圧、消費電流積み上げ、ISO1044片側電源フェイルセーフ、L78M05安定性、主電源の投入/遮断順序、U3/U2のデカップリングはいずれも良好）。
+- **確認要（2件）**:
+  1. SWD単体給電時（VBUS=0V）の `U2.26 (VREF)` への `+3V3` 直接印加（絶対最大定格内だが、試作ステップ2で浮き電圧・消費電流の実測確認が必要、`sim/swd_power.py` 未反映）。
+  2. 回生遮断（COMP3）未動作・遅延時に 23A 以上が TVS（SMBJ30A）へ流入するとクランプ電圧が 60V を超え FET・SS16・DRV 耐圧を超過（COMP3 正常動作時は 40A/200µH でも 42.8V 以下で安全。C19077584 原本DSは未確認）。
+- **軽微（4件）**: XT60 活線挿抜時の突入電流（204〜561A）の Q7 ボディダイオード通過（単発破壊なし）、RT9013 起動時の BAT54C 瞬間ピーク（I²t は定格の 1/100 以下）、C4/C5 の X5R 選定、U7〜U9 の C48 共有（U8.5 まで 5.0mm）および U4/U5 と C49/C50 の距離（8〜10mm）。
+- **改善案（1件）**: L78M05（U10）周囲および C41/C43 近傍への `GND_ISO` ビア追加（14V バス＋連続ドミナント異常時の放熱余裕向上）。
+
+=== CODEX DONE (exit 0) ===
+=== CODEX DONE (exit 0) model=gemini-4-neon-medium out=review/r1203/gem/log_gem_power_supply.log ===

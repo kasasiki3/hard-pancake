@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1203\work_power_stage\snub_loss.py", line 33, in <module>
+    print("相 VB I T 向き | E_Rsn1(高側)\xb5J E_Rsn2(低側)\xb5J Ipk1 Ipk2 | 20kHz mW(高/低) 40kHz mW | FET損失(Id*Vds積分)\xb5J")
+UnicodeEncodeError: 'cp932' codec can't encode character '\xb5' in position 24: illegal multibyte sequence

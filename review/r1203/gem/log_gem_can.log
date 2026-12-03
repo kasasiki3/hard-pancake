@@ -1,0 +1,16 @@
+申告モデルID: Gemini 4 Neon (Medium)
+
+絶縁CAN-FD・RJ45デイジーチェーン・外部コネクタ全般の設計査読を完了し、結果を [findings_gem_can.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1203/findings_gem_can.md) に出力しました（計算・解析スクリプトは `review/r1203/work_gem_can/` に保存）。
+
+### 主な指摘（抜粋）
+1. **[重大] 12V CANバス入力（U10 入力）の逆接保護なし**: `J8/J9` 4-5番 → `U10.1 (L78M05)` 間に逆接保護ダイオードが無く、机上単体テストや自作ケーブルミスで −12V が印加されると `U10` が即焼損し、`U6 (ISO1044)` の `VCC2`（絶対最大 −0.5V）も連鎖破損する恐れがあります。`J8–J9` 素通しから `U10` へ分岐した先に既存 BOM の `SS16`（Preferred、拡張費 $0）を直列追加する案を記載しました。
+2. **[軽微] 絶縁境界クリアランスが F.Cu で 1.491mm に縮小**: 2026-12-02 の RJ45 配線引き直しにより、`Track(Net-(JP4-B))` と `Zone(GND)` の角が 1.491mm まで接近しています（前回最小の U6 下 1.600mm より縮小。内層・裏面は 3.40〜3.80mm）。機能絶縁としては耐えますが改版時に容易に 3mm 以上へ広げられます。
+3. **[軽微] J7 (SWD) 保護なし / J5–J6 ポート取り違え / J8–J9 シールド浮き / J7.3 ダングリング 2件**: 主電源 OFF 時の SWD ピンずれによる PA13 絶対最大超過リスク、3.3V 専用エンコーダの J6 (5V) 誤挿しリスク、STP ケーブル使用時のシールド不連続、DRC 警告のヒゲ配線を整理しました。
+4. **[改善案] D6 (ESDCAN24-2BLY) の GND_ISO 帰路ビア距離 (4.23mm) / JP1–JP2 の配置間隔 (8.2mm)**: 改版時の改善点を記載しました。
+5. **問題なしを確認した主要項目**: RJ45 `J8/J9` と桔梗の雛形 `J2` の物理穴座標・全 8 信号は **位置差 0.000mm で完全一致**、XT60 極性・フットプリント（`1=VBUS(+)`, `2=BATT-(-)`）、12V=0V 時の ISO1044 保護動作（High-Z / RXD High）、モーター端子・JST XA/PH 穴径・ランドはいずれも問題なしを確認しました。
+
+=== CODEX DONE (exit 0) ===
+`git status --short` の結果を確認し、本査読で作成・更新したファイルが許可範囲（`review/r1203/findings_gem_can.md` および `review/r1203/work_gem_can/`）のみであることを確認しました。
+
+=== CODEX DONE (exit 0) ===
+=== CODEX DONE (exit 0) model=gemini-4-neon-medium out=review/r1203/gem/log_gem_can.log ===

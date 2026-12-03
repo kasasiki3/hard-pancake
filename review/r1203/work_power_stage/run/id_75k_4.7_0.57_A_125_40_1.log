@@ -1,0 +1,41 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1203\work_power_stage\run\id_75k_4.7_0.57_A_125_40_1.cir
+Start Time: Thu Dec  3 10:50:44 2026
+Options:reltol=1e-3 abstol=1e-6 vntol=1e-4 cshunt=1e-15
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+abstol = 1e-06
+volttol = 0.0001
+Early termination of direct N-R iteration.
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+Total elapsed time: 214.349 seconds.
+Total iterations: 122425
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1203\work_power_stage\run\id_75k_4.7_0.57_A_125_40_1.cir
+
+sp_min: MIN(V(t_U2_SP,t_U2_GND))=-0.939691066742 FROM 1e-06 TO 1.2e-05
+sp_max: MAX(V(t_U2_SP,t_U2_GND))=0.686290664598 FROM 1e-06 TO 1.2e-05
+sn_min: MIN(V(t_U2_SN,t_U2_GND))=-0.404738619924 FROM 1e-06 TO 1.2e-05
+sn_max: MAX(V(t_U2_SN,t_U2_GND))=0.323277562857 FROM 1e-06 TO 1.2e-05
+gl_min: MIN(V(gl00,t_U2_GND))=-0.59247481823 FROM 1e-06 TO 1.2e-05
+gl_max: MAX(V(gl00,t_U2_GND))=10.8361179158 FROM 1e-06 TO 1.2e-05
+sh_min: MIN(V(t_U2_SH,t_U2_GND))=-3.83519648015 FROM 1e-06 TO 1.2e-05
+sh_max: MAX(V(t_U2_SH,t_U2_GND))=28.7402844727 FROM 1e-06 TO 1.2e-05
+spsn_min: MIN(V(t_U2_SP,t_U2_SN))=-0.749760001898 FROM 1e-06 TO 1.2e-05
+spsn_max: MAX(V(t_U2_SP,t_U2_SN))=0.592167042196 FROM 1e-06 TO 1.2e-05
+t_sp_lt3v_ns: INTEG(if(V(t_U2_SP,t_U2_GND)<-3.0, 1e9, 0))=0 FROM 1e-06 TO 1.2e-05
+vdsl_pk: MAX(V(dli,sli))=40.2963209152 FROM 1e-06 TO 1.2e-05
+vdsh_pk: MAX(V(dhi,shi))=30.4577479362 FROM 1e-06 TO 1.2e-05
+ghs_min: MIN(V(gh0,t_U2_SH))=-0.948253631592 FROM 1e-06 TO 1.2e-05
+glb: MAX(V(gli,sli))=0.196650341153 FROM 3e-06 TO 4.5e-06
+ghb: MAX(V(ghi,shi))=0.000358372926712 FROM 9e-06 TO 1.05e-05
+pl: INTEG(Id(M1)*V(dhi,shi)+Id(M2)*V(dli,sli))=0.000192167748075 FROM 1e-06 TO 1.2e-05

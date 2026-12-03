@@ -1,0 +1,60 @@
+== 5V buck (DRV8323RH internal LMR16006X) ==
+ Vout min = 4.815 V
+ Vout typ = 5.015 V
+ Vout max = 5.214 V
+ L=22uH nom Vin=12.0  ripple pp=0.189 A  Ipk@0.6A=0.69 A  Ipk@0.15A=0.24 A  D=0.417 ton=595 ns
+ L=22uH nom Vin=25.2  ripple pp=0.260 A  Ipk@0.6A=0.73 A  Ipk@0.15A=0.28 A  D=0.198 ton=283 ns
+ L=22uH nom Vin=30.0  ripple pp=0.271 A  Ipk@0.6A=0.74 A  Ipk@0.15A=0.29 A  D=0.167 ton=238 ns
+ L=22uH nom Vin=48.4  ripple pp=0.291 A  Ipk@0.6A=0.75 A  Ipk@0.15A=0.30 A  D=0.103 ton=148 ns
+ L=-20% Vin=12.0  ripple pp=0.237 A  Ipk@0.6A=0.72 A  Ipk@0.15A=0.27 A  D=0.417 ton=595 ns
+ L=-20% Vin=25.2  ripple pp=0.325 A  Ipk@0.6A=0.76 A  Ipk@0.15A=0.31 A  D=0.198 ton=283 ns
+ L=-20% Vin=30.0  ripple pp=0.338 A  Ipk@0.6A=0.77 A  Ipk@0.15A=0.32 A  D=0.167 ton=238 ns
+ L=-20% Vin=48.4  ripple pp=0.364 A  Ipk@0.6A=0.78 A  Ipk@0.15A=0.33 A  D=0.103 ton=148 ns
+ CCM boundary Iout at 25.2V (22uH): 0.130 A
+ Cout=15uF  Vripple(cap only)=3.2 mV  droop for 0.57A step over 2 clk=109 mV
+ Cout=10uF  Vripple(cap only)=4.8 mV  droop for 0.57A step over 2 clk=163 mV
+ Eq6 min C for 3% overshoot 0.6->0.03A: L*(Ioh^2-Iol^2)/(Vf^2-Vi^2)=5.2 uF
+== 3.3V budget (worst-case, mA) ==
+  STM32G474 170MHz (G431 DS12589 Table 21 max125C 34 + margin)            45.00
+  ISO1044 ICC1 (Table 6.9 max dominant)                                    3.50
+  DRV8323 VREF pin IVREF max (Table 7.5)                                   3.00
+  ENC1 3.3V encoder (assume MT6701-class, UNVERIFIED)                     20.00
+  LED x2 (1k, Vf~2V)                                                       2.60
+  NTC dividers x3 (NTC 1k hot)                                             0.90
+  nFAULT pullup                                                            0.33
+  LVC1G17 x3, SRV05-4 x2 leak                                              0.05
+  total worst = 75.4 mA (typ approx 26+2.7+2+15+2.6+0.9+0.3 = 49.5)
+  I=50mA Vin5=4.82 Vf(worst scaled)=0.57 LDO in=4.25 headroom=0.95 V  Pd=48 mW  dTj(250C/W)=12 C
+  I=50mA Vin5=5.01 Vf(worst scaled)=0.57 LDO in=4.45 headroom=1.15 V  Pd=58 mW  dTj(250C/W)=14 C
+  I=50mA Vin5=5.21 Vf(worst scaled)=0.57 LDO in=4.65 headroom=1.35 V  Pd=68 mW  dTj(250C/W)=17 C
+  I=76mA Vin5=4.82 Vf(worst scaled)=0.70 LDO in=4.12 headroom=0.82 V  Pd=63 mW  dTj(250C/W)=16 C
+  I=76mA Vin5=5.01 Vf(worst scaled)=0.70 LDO in=4.32 headroom=1.02 V  Pd=78 mW  dTj(250C/W)=19 C
+  I=76mA Vin5=5.21 Vf(worst scaled)=0.70 LDO in=4.51 headroom=1.21 V  Pd=93 mW  dTj(250C/W)=23 C
+  I=100mA Vin5=4.82 Vf(worst scaled)=0.80 LDO in=4.02 headroom=0.72 V  Pd=72 mW  dTj(250C/W)=18 C
+  I=100mA Vin5=5.01 Vf(worst scaled)=0.80 LDO in=4.21 headroom=0.92 V  Pd=92 mW  dTj(250C/W)=23 C
+  I=100mA Vin5=5.21 Vf(worst scaled)=0.80 LDO in=4.41 headroom=1.11 V  Pd=112 mW  dTj(250C/W)=28 C
+  I=150mA Vin5=4.82 Vf(worst scaled)=0.90 LDO in=3.92 headroom=0.62 V  Pd=92 mW  dTj(250C/W)=23 C
+  I=150mA Vin5=5.01 Vf(worst scaled)=0.90 LDO in=4.11 headroom=0.81 V  Pd=122 mW  dTj(250C/W)=31 C
+  I=150mA Vin5=5.21 Vf(worst scaled)=0.90 LDO in=4.31 headroom=1.01 V  Pd=152 mW  dTj(250C/W)=38 C
+  BAT54C Pd @76mA,Vf0.5 = 38 mW ; IF util = 38 % of 200mA
+== 5V rail total ==
+  3.3V LDO load 76 + ENC2 20 (assume) + R41-43 1.5 + FB divider 0.04 = 98 mA of 600 mA (16%)
+== L78M05 (U10) thermal ==
+  Vbus=12.0 avg 36mA(typ,60ohm bus,50% dom)  P=0.32 W  dTj(RthJA 100C/W)=32 C  Ta_max(Tj125)=93 C
+  Vbus=12.0 max dominant 70mA+5  P=0.60 W  dTj(RthJA 100C/W)=60 C  Ta_max(Tj125)=65 C
+  Vbus=12.6 avg 36mA(typ,60ohm bus,50% dom)  P=0.35 W  dTj(RthJA 100C/W)=35 C  Ta_max(Tj125)=90 C
+  Vbus=12.6 max dominant 70mA+5  P=0.65 W  dTj(RthJA 100C/W)=65 C  Ta_max(Tj125)=60 C
+  Vbus=14.0 avg 36mA(typ,60ohm bus,50% dom)  P=0.41 W  dTj(RthJA 100C/W)=41 C  Ta_max(Tj125)=84 C
+  Vbus=14.0 max dominant 70mA+5  P=0.76 W  dTj(RthJA 100C/W)=76 C  Ta_max(Tj125)=49 C
+== TVS (generic SMBJ30A: VRWM30 VBR33.3-36.8 Vc48.4@12.4A) ==
+  est dyn R=1.08 ohm ; I at Vc=55V: 19 A ; at 60V: 23 A ; Vc at 30A: 67 V
+  regen cutoff: L=50uH I=30A E=22 mJ  V0=28 -> Vpk=31.0 V
+  regen cutoff: L=50uH I=30A E=22 mJ  V0=30 -> Vpk=32.8 V
+  regen cutoff: L=50uH I=40A E=40 mJ  V0=28 -> Vpk=33.1 V
+  regen cutoff: L=50uH I=40A E=40 mJ  V0=30 -> Vpk=34.8 V
+  regen cutoff: L=100uH I=40A E=80 mJ  V0=28 -> Vpk=37.5 V
+  regen cutoff: L=100uH I=40A E=80 mJ  V0=30 -> Vpk=39.1 V
+  dV/dt at 30A into 256 uF = 0.12 V/us ; time from 30V to 33.3V = 28 us
+== Q7 gate RC ==
+  Vth=1.2: t=18 us after VBUS step to 25.2V (zener 12V not yet conducting) (tau=360 us)
+  Vth=2.0: t=30 us after VBUS step to 25.2V (zener 12V not yet conducting) (tau=360 us)

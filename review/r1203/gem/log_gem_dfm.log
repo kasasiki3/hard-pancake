@@ -1,0 +1,16 @@
+製造性（JLCPCB 4層＋PCBA）および発注ファイル整合の設計査読を完了し、結果を [findings_gem_dfm.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1203/findings_gem_dfm.md) に出力しました（検証スクリプト一式は `review/r1203/work_gem_dfm/` に格納）。
+
+### 結論（重い順）
+1. **【重大】異ネット間パッドの近接（3 箇所）**：コートヤード重なり 6 件は部品本体どうしは `0.30mm` 以上離れているものの、`D9.1–R46.1`（`0.225mm`、JLC 開口拡大後ダム約 `0.125mm`）、`R46.1–R47.1`（`0.250mm`）、大型電解脇の `C1.2–R45.2`（`0.268mm`）の 3 箇所で異ネットパッドが狭く、リフローはんだブリッジのリスクがあります（全 137 部品中で `0.30mm` 未満はこの 3 ペアのみ）。
+2. **【確認要】`C1〜C3`（`C20233763`）の極性**：EasyEDA 未登録のため CPL 回転補正は暫定 `0°` のままです。JLC 発注プレビューでの極性（＋が下＝VBUS 側）と実装可否の目視確認が必須です。
+3. **【軽微】近接ビア 4 本**：パッド内ビアは 0 件ですが、`U4.4`・`R39.1`・`U6.2`・`R21.2` でパッド縁〜ビア銅縁が `0.050〜0.090mm` のビアが 4 本あります。
+4. **【軽微】ドキュメント数値の不整合**：[readme.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/readme.md#L347) の JLC 実装個数が旧版の「131 個」のまま（実数 137 個）、[発注メモ.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/kicad/production/発注メモ.md#L17) の近接ビア本数記載（136 本）も実測（F.Paste パッド縁〜ビア穴縁 < 0.35mm で 90 本）とズレています。
+5. **【軽微】既知 DRC 警告**：D9 シルクの R46.1 パッド掛かり 2 件、J7-Pin3 の切れ残り配線 2 本、フットプリント枠線幅 `0.120mm`。
+
+ガーバー 16 ファイルの現行 `kicad_pcb` との版一致、JLC 4 層製造能力、U2 サーマルパッドの裏面マスク被覆・表面 16 分割ペースト、BOM/XML/`BOM.md` 整合、裏面実装ゼロ、C1〜C3 除く全極性部品（`Q1〜Q7`・`U10` の OFS 補正含む）のパッド位置・向き、基板端距離はすべて問題なしと確認しました。
+
+=== CODEX DONE (exit 0) ===
+`git status -s` の完了を確認しました。当方での出力は指定の `review/r1203/findings_gem_dfm.md` および `review/r1203/work_gem_dfm/` のみで、既存ファイルへの変更はありません。
+
+=== CODEX DONE (exit 0) ===
+=== CODEX DONE (exit 0) model=gemini-4-neon-medium out=review/r1203/gem/log_gem_dfm.log ===

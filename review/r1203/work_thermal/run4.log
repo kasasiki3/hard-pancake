@@ -1,0 +1,22 @@
+REVERSE 735 (PWM on B)
+ D=.8 15.1A 1800s: Q3136 Q4108 Q6108 Q793
+ (forward) D=.8 15.1A 1800s: Q4126 Q5149 Q6112 Q7107
+ reverse D=0.50 cont 14.9A
+ reverse D=0.80 cont 14.1A
+Traceback (most recent call last):
+  File "C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1203\work_thermal\run4.py", line 34, in <module>
+    print(" reverse D=%.2f cont %.1fA"%(D,cont(lambda i,D=D:"r735_%g_%g"%(i,D))),flush=True)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1203\work_thermal\run4.py", line 27, in cont
+    if tmax(keyf(mid),mid)<lim: lo=mid
+       ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1203\work_thermal\run4.py", line 23, in tmax
+    t,T,sc=M.sim(key,I); return T[:,:7].max(axis=1)[-1]
+           ^^^^^^^^^^^^
+  File "C:\Users/naota/Documents/hard pancakes motor driver/固いパンケーキ/sim\thermal_fast.py", line 138, in sim
+    Tall = ta + Tfix + np.fft.irfft(np.einsum("fk,fkj->fj", np.fft.rfft(Pw, n=nf, axis=0), self.H), n=nf, axis=0)[:nt]
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\naota\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\einsumfunc.py", line 1608, in einsum
+    return c_einsum(*operands, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 40.0 MiB for an array with shape (262145, 10) and data type complex128

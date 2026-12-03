@@ -1,0 +1,37 @@
+* Q7 test normal
+.param VB=25.2
+Vb bp 0 {VB}
+Rb bp bp1 0.02
+Lp bp1 plug_p 1000n
+Lm 0 plug_m 500n
+.model SW SW(Ron=1m Roff=100Meg Vt=0.5 Vh=0.01)
+Vsw sw 0 PWL(0 0 99.9u 0 100u 1)
+S1 plug_p vbus sw 0 SW
+S2 plug_m dq sw 0 SW
+M7 dq g bgnd bgnd FET
+.model FET VDMOS(Rg=0 Vto=1.600 Kp=121.0 Rd=1.400m Rs=0.400m Rb=1.500m Cgdmax=0.35n Cgdmin=0.028n A=0.6 Cgs=3.55n Cjo=4.5n M=0.42 VJ=0.8 Is=1e-12 TT=15.00n BV=66.0 Ibv=1m Rds=10Meg)
+R40 vbus g 100k
+Dz bgnd g DZ
+.model DZ D(Is=1e-12 Rs=15 BV=12 IBV=5m N=1 Cjo=60p)
+D1 bgnd vbus TVS
+.model TVS D(Is=1n Rs=0.8 BV=33.3 IBV=1m Cjo=2n N=1.2)
+Lel vbus e1 2n
+Rel e1 e2 7.3m
+Cel e2 bgnd 246u
+Cc vbus bgnd 18u Rser=3m
+Rleak bgnd 0 10Meg
+Rleak2 dq 0 10Meg
+Rload vbus bgnd 400
+.options reltol=1e-3 abstol=1e-9 vntol=1e-5 cshunt=1e-15 gmin=1e-12
+.tran 0 5m 0 200n
+.meas TRAN vbus_pk MAX V(vbus,bgnd) FROM 100u TO 5m
+.meas TRAN vgs_pk MAX V(g,bgnd) FROM 100u TO 5m
+.meas TRAN vgs_min MIN V(g,bgnd) FROM 100u TO 5m
+.meas TRAN id_pk MAX abs(Id(M7)) FROM 100u TO 5m
+.meas TRAN p_q7_pk MAX abs(V(dq,bgnd)*Id(M7)) FROM 100u TO 5m
+.meas TRAN e_q7 INTEG abs(V(dq,bgnd)*Id(M7)) FROM 100u TO 5m
+.meas TRAN t_vgs3 WHEN V(g,bgnd)=3 CROSS=1 TD=100u
+.meas TRAN t_vgs10 WHEN V(g,bgnd)=10 CROSS=1 TD=100u
+.meas TRAN i_tvs MAX abs(I(D1)) FROM 100u TO 5m
+.meas TRAN vgs_end FIND V(g,bgnd) AT=4.9m
+.end

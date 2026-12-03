@@ -1,0 +1,409 @@
+================ ISO1044(絶縁CANトランシーバ).pdf ================
+
+--- PAGE 4 ---
+6 Specifications
+6.1 Absolute Maximum Ratings
+Over operating free-air temperature range (unless otherwise noted)(1) (2)
+MIN
+MAX
+UNIT
+VCC1
+Supply voltage, side 1
+-0.5
+6
+V
+VCC2
+Supply voltage, side 2
+-0.5
+6
+V
+VIO
+Logic input and output voltage range (TXD and
+RXD)
+-0.5
+VCC1+0.5(3)
+V
+IO
+Output current on RXD pin
+-15
+15
+mA
+VBUS
+Voltage on bus pins (CANH, CANL)
+-58
+58
+V
+VBUS_DIFF
+Differential voltage on bus pins (CANH-CANL)
+-45
+45
+V
+TJ
+Junction temperature
+-40
+150
+℃
+TSTG
+Storage temperature
+-65
+150
+℃
+(1)
+Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress ratings
+only, which do not imply functional operation of the device at these or any other conditions beyond those indicated under
+Recommended Operating Conditions. Exposure to absolute-maximum-rated conditions for extended periods may affect device
+reliability.
+(2)
+All voltage values except differential I/O bus voltages are with respect to the local ground terminal (GND1 or GND2) and are peak
+voltage values.
+(3)
+Maximum voltage must not exceed 6 V
+6.2 ESD Ratings
+VALUE
+UNIT
+V(ESD)
+Electrostatic discharge
+Human body model (HBM), per ANSI/
+ESDA/JEDEC JS-001
+All pins(1)
+±4000
+V
+CANH and CANL to GND2(1)
+±10000
+V
+Electrostatic discharge
+Charged device model (CDM), per
+JEDEC specification JESD22-C101
+All pins(2)
+±750
+V(IEC_ESD)
+IEC 61000-4-2 System Level Electrostatic
+discharge (tested directly on device pins
+with no external components on PCB) (3)
+Powered, CANH, CANL to bus side
+ground (GND2)
+±8000
+V
+Unpowered, CANH, CANL to bus side
+ground (GND2)
+±12000
+V
+(1)
+JEDEC document JEP155 states that 500-V HBM allows safe manufacturing with a standard ESD control process.
+(2)
+JEDEC document JEP157 states that 250-V CDM allows safe manufacturing with a standard ESD control process.
+(3)
+External components on bus pins may lead to different results
+6.3 Recommended Operating Conditions
+MIN
+MAX
+UNIT
+VCC1
+Supply Voltage, Side 1, 1.8 V operation
+1.71
+1.89
+V
+Supply Voltage, Side 1, 2.5 V, 3.3 V and 5.5 V operation
+2.25
+5.5
+V
+VCC2
+Supply Voltage, Side 2
+4.5
+5.5
+V
+IOH(RXD)
+High-Level Output current, VCC1 = 5 V
+-4
+mA
+High-Level Output current, VCC1 = 3.3 V
+-2
+mA
+High-Level Output current, VCC1 = 2.5 V, 1.8 V
+-1
+mA
+IOL(RXD)
+Low-level output current, VCC1 = 5 V
+4
+mA
+Low-level output current, VCC1 = 3.3 V
+2
+mA
+Low-level output current, VCC1 = 2.5 V, 1.8 V
+1
+mA
+TA
+Operating ambient temperature
+-40
+125
+°C
+ISO1044
+SLLSFB0A – MARCH 2020 – REVISED JULY 2020
+www.ti.com
+4
+Submit Document Feedback
+Copyright © 2020 Texas Instruments Incorporated
+Product Folder Links: ISO1044
+
+
+--- PAGE 21 ---
+Note
+After an undervoltage condition is cleared and the supplies have returned to valid levels, the device
+typically resumes normal operation in 300 µs.
+8.3.3.4 Floating Pins
+The ISO1044B has internal pull-ups on critical pins which places the device into known states if the pin floats.
+This internal bias should not be relied upon by design though, especially in noisy environments, but instead
+should be considered a failsafe protection feature.
+When a CAN controller supporting open drain outputs is used, an adequate external pull-up resistor must be
+used to ensure that the TXD output of the CAN controller maintains adequate bit timing to the input of the CAN
+transceiver.
+8.3.3.5 Unpowered Device
+The device is designed to be ideal passive or no load to the CAN bus if it is unpowered. The bus pins (CANH,
+CANL) have extremely low leakage currents when the device is unpowered to avoid loading down the bus which
+is critical if some nodes of the network are unpowered while the rest of the of network remains in operation.
+8.3.3.6 CAN Bus Short Circuit Current Limiting
+The device has two protection features that limit the short circuit current when a CAN bus line has a short-circuit
+fault condition. The first protection feature is driver current limiting (both dominant and recessive states) and the
+second feature is TXD dominant state time out to prevent permanent higher short circuit current of the dominant
+state during a system fault. During CAN communication the bus switches between dominant and recessive
+states, therefore the short circuit current may be viewed either as the instantaneous current during each bus
+state or as an average current of the two states. For system current (power supply) and power considerations in
+the termination resistors and common-mode choke ratings, use the average short circuit current. Determine the
+ratio of dominant and recessive bits by the data in the CAN frame plus the following factors of the protocol and
+PHY that force either recessive or dominant at certain times:
+•
+Control fields with set bits
+•
+Bit stuffing
+•
+Interframe space
+•
+TXD dominant time out (fault case limiting)
+These factors ensure a minimum recessive amount of time on the bus even if the data field contains a high
+percentage of dominant bits. The short circuit current of the bus depends on the ratio of recessive to dominant
+bits and their respective short circuit currents. Use Equation 2 to calculate the average short circuit current.
+IOS(AVG) = %Transmit × [(%REC_Bits × IOS(SS)_REC) + (%DOM_Bits × IOS(SS)_DOM)] + [%Receive ×
+IOS(SS)_REC]
+(2)
+where
+•
+IOS(AVG) is the average short circuit current
+•
+%Transmit is the percentage the node is transmitting CAN messages
+•
+%Receive is the percentage the node is receiving CAN messages
+•
+%REC_Bits is the percentage of recessive bits in the transmitted CAN messages
+•
+%DOM_Bits is the percentage of dominant bits in the transmitted CAN messages
+•
+IOS(SS)_REC is the recessive steady state short circuit current
+•
+IOS(SS)_DOM is the dominant steady state short circuit current
+Note
+Consider the short circuit current and possible fault cases of the network when sizing the power
+ratings of the termination resistance and other network components.
+www.ti.com
+ISO1044
+SLLSFB0A – MARCH 2020 – REVISED JULY 2020
+Copyright © 2020 Texas Instruments Incorporated
+Submit Document Feedback
+21
+Product Folder Links: ISO1044
+
+
+--- PAGE 22 ---
+8.4 Device Functional Modes
+Table 8-2 and Table 8-3 list the driver and receiver functions. Table 8-4 lists the functional modes for the
+ISO1044B device.
+Table 8-2. Driver Function Table
+INPUT
+OUTPUTS
+DRIVEN BUS STATE
+TXD(1)
+CANH(1)
+CANL(1)
+L
+H
+L
+Dominant
+H
+Z
+Z
+Recessive
+(1)
+H = high level, L = low level, Z = common mode (recessive) bias to VCC / 2. See Figure 8-1 and
+Figure 8-2 for bus state and common mode bias information.
+Table 8-3. Receiver Function Table
+DEVICE MODE
+CAN DIFFERENTIAL INPUTS
+VID = VCANH – VCANL (3)
+BUS STATE
+RXD PIN(1)
+Normal
+VID ≥ VIT(MAX)
+Dominant
+L
+VIT(MIN) < VID < VIT(MAX)
+Undefined
+Undefined
+VID ≤ VIT(MIN)
+Recessive
+H
+Open (VID ≈ 0 V)
+Open
+H
+(1)
+H = high level, L = low level
+Table 8-4. Function Table
+DRIVER(1)
+RECEIVER
+INPUTS
+OUTPUTS
+BUS STATE
+DIFFERENTIAL INPUTS
+VID = CANH–CANL(3)
+OUTPUT
+RXD
+BUS STATE
+TXD
+CANH
+CANL
+L(2)
+H
+L
+DOMINANT
+VID ≥ VIT(MAX)
+L
+DOMINANT
+H
+Z
+Z
+RECESSIVE
+VIT(MIN) < VID < VIT(MAX)
+Undefined
+Undefined
+Open
+Z
+Z
+RECESSIVE
+VID ≤ VIT(MIN)
+H
+RECESSIVE
+X if VCC1 supply
+< UVVCC1
+Z
+Z
+RECESSIVE
+Open (VID ≈ 0 V)
+H
+RECESSIVE
+(1)
+H = high level; L = low level; X = irrelevant; Z = high impedance
+(2)
+Logic low pulses to prevent dominant time-out.
+(3)
+See Receiver Electrical Characteristics section for input thresholds.
+ISO1044
+SLLSFB0A – MARCH 2020 – REVISED JULY 2020
+www.ti.com
+22
+Submit Document Feedback
+Copyright © 2020 Texas Instruments Incorporated
+Product Folder Links: ISO1044
+
+
+--- PAGE 23 ---
+9 Application and Implementation
+Note
+Information in the following applications sections is not part of the TI component specification, and TI
+does not warrant its accuracy or completeness. TI’s customers are responsible for determining
+suitability of components for their purposes. Customers should validate and test their design
+implementation to confirm system functionality.
+9.1 Application Information
+The ISO1044B device can be used with other components from Texas Instruments such as a microcontroller, a
+transformer driver, and a linear voltage regulator to form a fully isolated CAN interface.
+9.2 Typical Application
+TPS76350
+1
+2
+4
+3
+7
+6
+5
+IN
+EN
+GND
+NC
+OUT
+1
+3
+5
+4
+2
+TXD
+VCC1
+RXD
+GND1
+CANH
+4
+3
+2
+6
+5
+1
+CANL
+7
+8
+8
+VCC2
+MCU
+RXD
+TXD
+VDD
+DGND
+Digital
+Ground
+ISO 
+Ground
+SN6505
+VCC
+D2
+D1
+GND
+CLK
+Galvanic
+Isolation Barrier
+ISO1044
+EN
+3.3 V
+GND2
+3.3 V
+Optional bus 
+protection 
+circuitry
+100 nF
+100 nF
+CANH
+CANL
+CMC
+Optional bus 
+protection 
+circuitry
+Figure 9-1. Application Circuit With ISO1044 in 8-SOIC Package
+ISO1044B is optimized for small solution size and meets 8 kV contact ESD (Electrostatic discharge) per IEC
+61000-4-2 standalone with no external components on bus. If the application requires the usage of Common
+mode choke (CMC) as shown in Figure 9-1, then use of Transient voltage suppressor (TVS) is a must to achieve
+8kV IEC ESD. Test results with CMC Part number: ACT45B-101-2P-TL003 and TVS Part number: CPDT-12V
+show 8 kV IEC ESD (Level 4) pass.
+9.2.1 Design Requirements
+Unlike an optocoupler-based solution, which requires several external components to improve performance,
+provide bias, or limit current, the ISO1044B device only requires external bypass capacitors to operate.
+www.ti.com
+ISO1044
+SLLSFB0A – MARCH 2020 – REVISED JULY 2020
+Copyright © 2020 Texas Instruments Incorporated
+Submit Document Feedback
+23
+Product Folder Links: ISO1044

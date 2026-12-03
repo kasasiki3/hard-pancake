@@ -1,0 +1,12 @@
+STM32G474CBT6 まわりのデジタル設計とピン割当の設計査読を完了し、結果を [findings_gem_mcu.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1203/findings_gem_mcu.md) に出力しました。
+
+### 主な指摘（結論）
+- **[重大] ENC1 (`J5.1=+3V3`)・ENC2 (`J6.1=+5V`) のコネクタ給電に短絡保護なし**: `J5.1` 短絡時に `U1` (`RT9013-33GB`) の電流制限（505〜850mA）が上流の `D2` (`BAT54C`, 連続定格 200mA) を全量通過し、定格の 2.5〜4.2 倍で焼損する恐れがあります。
+- **[軽微] `NRST` の `C37` (100nF) が `U3.7` から直線 7.34mm（実配線約 9.2mm）離れており、SW1/J7 分岐より奥に配置**。
+- **[軽微] `drc.rpt` に SWCLK (`Net-(J7-Pin_3)`) の未接続スタブ警告が 2 件残存**。
+- **[軽微] `readme.md` L241 の TIM1 ピン割当表で `PA10` (`TIM1_CH3` = AF6) が AF4 と誤読されうる表記**。
+- **[軽微] 表面シルクに `ENC1`/`ENC2` の電圧表記（`3V3`/`5V`）がなく、裏面シルクに旧仕様 `OUT: 50A pk / 6A cont` が残存**。
+- **その他**: 全 48 ピンの AF 割当・機能衝突・`TT_a` 5V 混入有無、16MHz 水晶（`Y1` + 10pF×2）、`SW1` フットプリント/CPL 回転、`BOOT0`、MCU 電源デカップリング、ENC2 バッファ（`Ioff` 対応）、DRV8323RH 初期状態、LED・テストポイントは問題ありませんでした。
+
+=== CODEX DONE (exit 0) ===
+=== CODEX DONE (exit 0) model=gemini-4-neon-medium out=review/r1203/gem/log_gem_mcu.log ===

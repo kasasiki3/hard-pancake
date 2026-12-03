@@ -1,0 +1,11 @@
+(version 1)
+# JLCの4層（最小0.1mm前後）に余裕を見た値。0.5mmピッチのピンから引き出すため0.15mm
+(rule "base"
+	(constraint clearance (min 0.15mm)))
+# 信号端子のサーマルは、配線で1本に減ってもよい（ビアでもつながっている）
+(rule "spokes"
+	(constraint min_resolved_spokes 1))
+# 2026-11-28 査読r1128の#7 → 2026-11-29 0.5mm→0.25mm（はんだパッド同士は0.78mm以上離れており、レジスト被覆のSHxベタに対しては0.25mmで十分。Q4の放熱とSHxの銅面積を回復）
+(rule "ntc_hv"
+	(constraint clearance (min 0.25mm))
+	(condition "(A.NetName == '/パワー段/NTC_A' || A.NetName == '/パワー段/NTC_B' || A.NetName == '/パワー段/NTC_SENSE') && (B.NetName == 'VBUS' || B.NetName == 'Net-(J?-Pin_1)' || B.NetName == 'Net-(Q?-G)' || B.NetName == 'Net-(D?-K)' || B.NetName == 'Net-(C5?-Pad1)' || B.NetName == 'Net-(C4?-Pad2)')"))

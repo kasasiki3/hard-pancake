@@ -1,0 +1,16 @@
+査読担当モデル: Gemini 4 Neon (Medium)
+
+パワー段とゲート駆動の回路設計査読を完了し、結果を [findings_gem_power_stage.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1203/findings_gem_power_stage.md) に出力しました（計算スクリプト・LTspice 結果は `review/r1203/work_gem_power_stage/` に格納）。
+
+### 主な結論（重い順）
+1. **【重大】** `sim/loopL/` 共通の FET VDMOS モデルはミラー電荷 `Qgd` がデータシートの約半分（2.4nC vs 4.5nC）で、データシート準拠モデル（`Qgd=4.4nC, Qg=51.1nC`）では 1 周期 FET 損失が **+19.5%**（`195→233 µJ`）、高側ゲート浮きが約 **1.8 倍**（`0.205→0.368 V`、有限 `ISTRONG` 抵抗 2Ω 考慮で `0.409 V`）へ増える。一方、電圧サージ（SHx・GHx-SHx・SPx・VDS）は大幅に改善し、基板の `R44〜R49 = 4.7Ω` 実装判断自体は妥当。ファームの RC 熱モデル・40kHz 損失見積もりの見直しが必要。
+2. **【重大】** VDS 監視（0.26V）は DRV8323R データシートに MIN/MAX 規定がなく、仕様下限の `VM=10V`（`VGSH min=6.3V` で `RDS(on)` 約 +12.5% 増）＋150℃＋銅箔温度上昇が重なると C 相高側が **44.9A**（Vth が -15% ばらつくと **38.2A**）でトリップする恐れがある。ファーム側で低電圧＋高温時の電流制限を絞る対応が必要。
+3. **【軽微】** 逆接保護 `Q7` は正常起動・定常 VGS・電源断・回生ともに問題ないが、電源断後の VBUS 残留中（約 100ms）はゲートが ON のまま残るため直後の逆挿しで短絡する（また空状態逆挿しの LC リンギングで `VDS=61.3V`、アバランシェ耐量内）。ベンチ試験時の放電待ち手順の明記を推奨。
+4. **【確認要】** 低側ゲートクランプ `D7〜D9`（宏嘉诚 `RB160M-30`）はクランプ動作自体は適切だが高温逆リークが未規定。DRV8323RH の保持電流 `IHOLD=10mA` に対し、低側連続 ON 時の GLx 電圧維持を試作で確認要。
+5. **【軽微】** スナバ（2.2Ω＋2.2nF）の実損失は 20kHz 最大 22mW/個・40kHz 最大 43mW/個（30V 時 53mW/個）で 1206 0.25W（125℃ ディレーティング後 88mW）に対し十分余裕あり。[readme.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/readme.md#L308) の「0.12W/個」は誤記。
+6. **【軽微】** `R44〜R49` 周辺のコートヤード重なり 6 件と、`D9` シルクの `R46` Pad 1 被り警告 2 件（[drc.rpt](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/%E5%9B%BA%E3%81%84%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD/review/r1203/drc.rpt#L6-L72)）。
+
+DRV8323RH の設定ピン（MODE/IDRIVE/VDS/GAIN）、チャージポンプ・ブートストラップ・DVDD 容量、および `R44〜R49`（C23164）の品番・tDRIVE 余裕はいずれも問題ありませんでした。
+
+=== CODEX DONE (exit 0) ===
+=== CODEX DONE (exit 0) model=gemini-4-neon-medium out=review/r1203/gem/log_gem_power_stage.log ===

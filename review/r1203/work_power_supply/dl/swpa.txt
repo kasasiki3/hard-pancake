@@ -1,0 +1,2155 @@
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 1 of 19 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+[
+New Released, 
+ Revised]                   SPEC No.:SWPA07160000     
+ 
+ 
+ 
+ 
+ 
+ 
+Shenzhen Sunlord Electronics Co., Ltd. 
+ 
+       
+ 
+ 
+ 
+Customer 
+ 
+Product Name 
+Wire Wound SMD Power Inductor 
+Sunlord Part Number 
+SWPA6045S Series 
+Customer Part Number 
+ 
+Approved By
+Checked By
+Issued By 
+ 
+ 
+ 
+【For Customer approval Only】                     Date:                          
+Qualification Status:         Full         Restricted        Rejected 
+Approved By 
+Verified By 
+Re-checked By 
+Checked By 
+ 
+ 
+ 
+Comments: 
+                                                                                   
+【This SPEC is total 19 pages.】 
+【ROHS Compliant Parts】                              
+Address: Sunlord Industrial Park, Dafuyuan Industrial Zone, Baoan, Shenzhen, China    518110 
+Tel: 0086-755-29832660       Fax: 0086-755-82269029     E-Mail: sunlord@sunlordinc.com 
+SPECIFICATIONS 
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 2 of 19 
+【Version change history】 
+  
+Rev. 
+Effective Date 
+Changed Contents 
+Change Reasons 
+Approved By 
+01 
+/ 
+New released 
+/ 
+Qintian Hou 
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 3 of 19 
+1 
+Scope 
+This specification applies to the SWPA6045S Series of wire wound SMD power inductor. 
+ 
+2 
+Product Description and Identification (Part Number) 
+1） Description: 
+SWPA6045S series of Wire wound SMD power inductor. 
+2） Product Identification (Part Number) 
+SWPA    6045     S    □□□      □      T    □□□ 
+①     ②    ③     ④      ⑤   
+ 
+⑥     ⑦ 
+ 
+ 
+ 
+ 
+ 
+  
+                          
+ 
+   
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+ 
+3 
+Electrical Characteristics   
+     Please refer to Item 12. 
+1)  Operating and storage temperature range (individual chip without packing): -40
+ ~ +
+℃
+125℃（Including Self-heating） 
+2)  Storage temperature range (packaging conditions): -10
+~+40
+ and RH 70% (Max.)
+℃
+℃
+ 
+4 
+Test and Measurement Procedures 
+4.1 Test Conditions 
+4.1.1 Unless otherwise specified, the standard atmospheric conditions for measurement/test as: 
+a. 
+Ambient Temperature: 20±15℃ 
+b. 
+Relative Humidity: 65±20% 
+c. 
+Air Pressure: 86kPa to 106kPa 
+4.1.2 If any doubt on the results, measurements/tests should be made within the following limits: 
+a. 
+Ambient Temperature: 20±2℃ 
+b. 
+Relative Humidity: 65±5% 
+c. 
+Air Pressure: 86kPa to 106kPa 
+4.2 Visual Examination 
+Inspection Equipment: Visual.      
+4.3 Electrical Test 
+4.3.1 Inductance (L) 
+a. 
+Refer to Item 12.Test equipment: WK3260B LCR meter or equivalent. 
+b. 
+Test Frequency and Voltage: refers to Item 12. 
+4.3.2 Direct Current Resistance (DCR) 
+a.   Refer to Item 12. 
+b. 
+Test equipment: HIOKI 3540 or equivalent. 
+4.3.3 Saturation Current (Isat) 
+a. 
+Refer to Item 12. 
+b. 
+Test equipment: WK3260B LCR meter or equivalent. 
+c. 
+Definition of saturation current (Isat): DC current at which the inductance drops approximate 30% from its value without 
+current. 
+4.3.4 Temperature rise current (Irms) 
+a. 
+Refer to Item 12. 
+b. Test equipment (see Fig. 4.3.4-1, Fig. 4.3.4-2): Electric Power, Electric current meter, Thermometer. 
+c. Measurement method 
+1. 
+Set test current to be 0 mA. 
+2. 
+Measure initial temperature of choke surface. 
+3. 
+Gradually increase current and measure choke temperature for corresponding current. 
+4. 
+Definition of Temperature rise current: DC current that causes the temperature rise (
+T
+△ =40°C) from  ambient 
+            Type
+①
+ 
+SWPA 
+Wire wound SMD power 
+inductor 
+④       Nominal  Inductance 
+Example 
+Example 
+1R0 
+1.0uH 
+100 
+10uH 
+101 
+100uH 
+⑥             Packing 
+T 
+Tape Carrier Package 
+⑤        Inductance Tolerance 
+N 
+±30% 
+M 
+±20% 
+③         Feature type 
+S 
+Standard Type 
+②   External Dimensions(L×W×H) [mm] 
+6045 
+6.0X6.0X 4.5 
+⑦            Special Process code 
+□□□ 
+ Special Process code 
+* Standard product is blank 
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 4 of 19 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+4.3.5 Self-resonant frequency (SRF) 
+a. Refer to Item 12. 
+              b.Test equipment: Agilent E4991A+16197or equivalent 
+5 
+Shape and Dimensions 
+Dimensions and recommended PCB pattern for reflow soldering, please see Fig.5-1, Fig. 5-2 and Table 5-1.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig.5-1 
+  
+ 
+Series 
+A 
+B 
+ C. 
+D 
+E 
+F 
+a 
+b. 
+c. 
+SWPA6045S 
+6.0±0.3 
+6.0±0.3 
+4.5Max. 
+4.9±0.3 
+1.55±0.3
+2.9±0.3 
+2.8Typ. 
+1.7Typ. 
+5.7Typ. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Δf: Clearance between terminal and the surface of plate must be 0.2mm max when coil is placed on a flat plate. 
+ 
+6 
+Structure 
+The structure of SWPA6045S product, please refer to Fig.6-1 and Table 6-1. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+7 
+Product Marking 
+Please refer to Fig. 7-1. 
+The content of marking please refers to Item 12. 
+No.
+Components 
+Material 
+① 
+Ferrite Core 
+Ni-Zn Ferrite 
+② 
+Wire 
+Polyurethane system enameled copper wire 
+③ 
+Magnetic Glue 
+Epoxy resin and magnetic powder 
+④ 
+Electrodes 
+Ag/Ni/Sn or FeNiCu + Sn Alloy 
+⑤ 
+Marking 
+Nitrocellulose 
+Fig. 4.3.4-1 
+Electric 
+Power
+Electric 
+Current Meter
+Thermometer
+Fig.5-2 
+[Table 5-1] (Unit: mm) 
+[Table 6-1] 
+Fig. 7-1
+100
+①
+②
+③
+⑤
+④
+⑥
+RT
+RT+ΔT
+0 
+Idc (A) 
+Rated current 
+Fig. 4.3.4-2 
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 5 of 19 
+8 
+ Reliability Test 
+ 
+Items 
+Requirements 
+Test Methods and Remarks 
+No removal or split of the termination or other defects shall 
+occur. 
+8.1 
+Terminal 
+Strength 
+ Fig.8.1-1 
+① 
+Solder the inductor to the testing jig (glass epoxy board 
+shown in Fig.8.1-1) using eutectic solder. Then apply a 
+force in the direction of the arrow. 
+② 
+10N force.     
+③ 
+Keep time: 5s 
+ 
+No visible mechanical damage. 
+8.2 
+Resistance 
+to 
+Flexure  
+                    Fig.8.2-1 
+① 
+Solder the chip to the test jig (glass epoxy board) using 
+eutectic solder. Then apply a force in the direction 
+shown as Fig.8.2-1. 
+② 
+Flexure: 2mm 
+③ 
+Pressurizing Speed: 0.5mm/sec 
+④ 
+Keep time: 30±1s 
+⑤ 
+Test board size: 100X40X1.0 
+⑥ 
+Land dimension:   
+Please see Fig.5-1 
+ 
+8.3 
+Vibration 
+① No visible mechanical damage. 
+② Inductance change: Within ±10% 
+ 
+ 
+① 
+Solder the chip to the testing jig (glass epoxy board 
+shown as the following figure) using eutectic solder. 
+② 
+The chip shall be subjected to a simple harmonic 
+motion having total amplitude of 1.5mm, the frequency 
+being varied uniformly between the approximate limits 
+of 10 and 55 Hz. 
+③ 
+The frequency range from 10 to 55 Hz and return to 10 
+Hz shall be traversed in approximately 1 minute. This 
+motion shall be applied for a period of 2 hours in each 
+3 mutually perpendicular directions (total of 6 hours). 
+ 
+8.4 
+Temperature 
+coefficient 
+Inductance change: Within ±20% 
+① 
+Temperature: -40
+~+
+℃
+125℃ 
+② 
+With a reference value of +20
+, c
+℃
+hange rate shall be 
+calculated 
+ 
+8.5 
+Solderability 
+90% or more of electrode area shall be coated by new 
+solder. 
+① 
+The test samples shall be dipped in flux, and then 
+immersed in molten solder.  
+② 
+Solder temperature: 245±5℃ 
+③ 
+Duration: 5±1 sec.  
+④ 
+Solder: Sn/3.0Ag/0.5Cu 
+⑤ 
+Flux: 25% resin and 75% ethanol in weight 
+⑥ 
+Immersion depth: all sides of mounting terminal shall 
+be immersed 
+8.6 
+Resistance to 
+Soldering Heat 
+ No visible mechanical damage.
+①
+ 
+ Inductance change: Withi
+②
+n ±10%    
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+     
+① 
+Re-flowing Profile: Please refer to Fig. 8.6-1. 
+② 
+Test board thickness: 1.0mm 
+③ 
+Test board material: glass epoxy resin 
+④ 
+The chip shall be stabilized at normal condition for 1~2 
+hours before measuring  
+ 
+ 
+X direct 
+Y direct 
+260℃
+60～90sec. 
+60～120sec.
+150℃
+200℃
+217℃ 
+Max Ramp Up Rate=3℃/sec. 
+Max Ramp Down Rate=6℃/sec. 
+Time 25℃ to Peak =8 min max 
+25℃
+Peak 260℃ max 
+Fig. 8.6-1 
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 6 of 19 
+ 
+9 
+Packaging  
+9.1 Tape and Reel Packaging Dimensions  
+9.1.1 Taping Dimensions (Unit: mm) 
+Please refer to Fig. 9.1.1 and Table 9.1.1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+ 
+8.7 
+Thermal Shock 
+① 
+No visible mechanical damage. 
+② 
+Inductance change: Within ±10% 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+① 
+Temperature and time: -40±3℃ for 30±3 min→125℃ 
+for 30±3min, please refer to Fig. 8.7-1. 
+② 
+Transforming interval: Max. 20 sec 
+③ 
+Tested cycle: 100 cycles  
+④ 
+The chip shall be stabilized at normal condition for 
+1~2 hours before measuring 
+ 
+8.8 
+Resistance to Low 
+Temperature 
+① 
+No visible mechanical damage 
+② 
+Inductance change: Within ±10% 
+ 
+ 
+① Temperature: -40±3℃ 
+② Duration: 1000
+±24 hours 
+③ The chip shall be stabilized at normal condition for 
+1~2 hours before measuring 
+8.9 
+Resistance to High 
+Temperature 
+① 
+No mechanical damage. 
+② 
+Inductance change: Within ±10% 
+ 
+① 
+Temperature:125±2℃ 
+② 
+Duration: 1000
+±24 hours 
+③ 
+The chip shall be stabilized at normal condition for 
+1~2 hours before measuring. 
+8.10 
+Damp Heat 
+① 
+No mechanical damage. 
+② 
+Inductance change: Within ±10%  
+① 
+Temperature: 60±2℃ 
+② 
+Humidity: 90% to 95%RH 
+③ 
+Duration: 1000
+±24 hours 
+④ 
+The chip shall be stabilized at normal condition for 
+1~2 hours before measuring  
+8.11 
+Loading Under 
+Damp Heat 
+① 
+No mechanical damage. 
+② 
+Inductance change: Within ±10%  
+ 
+ 
+① 
+Temperature: 60±2℃ 
+② 
+Humidity: 90% to 95% RH 
+③ 
+Applied current: Rated current 
+④ 
+Duration:1000
+±24 hours 
+⑤ 
+The chip shall be stabilized at normal condition for 
+1~2 hours before measuring 
+8.12 
+Loading at High 
+Temperature   
+① 
+No mechanical damage. 
+② 
+Inductance change: Within ±10% 
+  
+① 
+Temperature: 85±2℃ 
+② 
+Applied current: Rated current 
+③ 
+Duration: 1000
+±24 hours 
+④ 
+The chip shall be stabilized at normal condition for 
+1~2 hours before measuring  
+Series 
+A0 
+B0 
+W 
+E 
+F 
+P0 
+P1 
+P2 
+D0 
+T 
+K0 
+SWPA6045S 
+6.4±0.1 
+6.4±0.1 
+16.0±0.3 
+1.75±0.1
+7.5±0.1
+4.0±0.1
+8.0±0.1
+2.0±0.1 
+1.5+0.1/-0.0 
+0.4±0.03
+4.7±0.1
+Ambient 
+Temperature 
+-40℃ 
+125℃ 
+30 min. 
+30 min. 
+30 min. 
+20sec. (max.) 
+Fig.8.7-1 
+[Table9.1.1] 
+W
+P0
+D0
+F
+P1
+P2
+E
+A0
+B0
+K0
+T
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 7 of 19 
+ 
+9.1.2 Direction of rolling 
+Please refer to Fig. 9.1.2. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+9.1.3 Reel Dimensions (Unit: mm) 
+Please refer to Fig. 9.1.3 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+9.1.4 Top tape strength 
+Peel-off strength: 10~130gf． 
+Peel-off angle: 165°~180°, refers to Fig.9.1.4. 
+Peel-off speed: 300mm/min. 
+9.1.5 The number of components 
+A tape & reel package contains1500 inductors. 
+9.1.6 The allowable number of empty chip cavities 
+Maximum two (2) chip cavities missing product may exist in a reel but they may not be consecutive two cavities. 
+ 
+9.2 Packing Documents and Marking 
+9.2.1 Packing Documents  
+Packing documents include the following:  
+1) 
+Packaging list 
+2) 
+Certificate of compliance (COC)  
+9.2.2 Packing QTY. 
+1) 
+Inner Box: 1 reel in each box. 
+2) 
+Outer Box: 2 or 4 inner boxes in each outer case. 
+3) 
+2 or 4 reels in each outer case. 
+9.2.3 Marking 
+1) Marking label information on reels includes (see Fig.9.2.3-1~2):  
+  Fig.9.2.3-2a: Shipping labels  
+a). 
+ P/O No.  
+b). 
+Customer Part No. 
+c). 
+Sunlord Part No. 
+d). 
+Quantity..  
+e). 
+Lot No. 
+f). 
+Date code 
+g). 
+Inspection stamp 
+h). 
+MFG address as ‘Made In China’. 
+165°~180 °
+Top cover tape
+Fig. 9.1.4 
+ 
+Leader 
+no component   
+160mm min.
+Trailer
+no component
+   400mm min.
+Components
+User direction of feeder
+Trailer
+no component
+100mm min.
+Fig. 9.1.2  
+100
+100
+100
+100
+ 
+Fig. 9.1.3 
+Ø330±0.1
+Ø100±0.5
+Ø13.0+0.2/-0.0
+2.3±0.2
+10.75±0 .2
+16.4+0.2/-0.0
+Max<22.4mm
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 8 of 19 
+Fig.9.2.3-2b: Production label 
+a) . P/O No.  
+b). 
+Quantity..  
+c). 
+Lot No. 
+d). 
+Inspe No 
+e). 
+Inspection stamp 
+f). 
+MFG address as ‘Made In China’. 
+g). 
+sequence number  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2) Marking label information on inner box 
+a). 
+Inner box please refers to Fig.9.2.3-3 and Table 9.2.3-1. 
+b). 
+Marking Label on inner box 
+       N/A. 
+3) Marking on outer case (see Fig.9.2.3-4~6 ): 
+Out case size pleases reefers to Table 9.2.3-2. 
+a). 
+Manufacturer: Sunlord ID: 
+ “Shenzhen Sunlord Electronics Co., Ltd.” 
+b). 
+Packing label include the following: 
+i) 
+  Customer 
+ii) 
+  Manufacturer 
+iii) 
+  Date code 
+iv) 
+  C/No. 
+Example; “1/10” means that this case is the 1st one 
+ Of total 10 cases 
+v) 
+  P/O No. 
+vi) 
+  Customer Part No. 
+vii) 
+  Sunlord Part No. 
+viii)   Quantity. 
+ix) 
+  Inspection Stamp. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Packaging 
+type 
+L(mm) 
+W(mm) 
+H(mm) 
+TYP1 
+380 
+380 
+250 
+TYP2 
+380 
+380 
+190 
+Packaging type 
+A(mm) 
+B(mm) 
+C(mm) 
+Inner box 
+340 
+30 
+340 
+[Table 9.2.3-2] 
+[Table 9.2.3-1] 
+Fig.9.2.3-3 
+Fig.9.2.3-5 
+L 
+H 
+Fig. 9.2.3-4 
+W
+Shenzhen Sunlord Electronics Co., Ltd.
+Outer Case 
+ Fig. 9.2.3-6  
+ Fig. 9.2.3-5 
+Fig.9.2.3-6 
+Customer 
+C/No. 
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 9 of 19 
+10 
+Visual inspection standard of product 
+File No: 
+Effective date: 
+Applied to Wire Wound SMD Power Inductor Series 
+REV:01 
+ 
+No. 
+ 
+Defect Item 
+Graphic 
+Rejection identification 
+Acceptance 
+ 
+1 
+ 
+Core defect 
+ 
+ 
+ 
+ 
+ 
+The defect length/width (l or w) more than L/6 or W/6, NG. 
+AQL=0.65 
+ 
+2 
+ 
+Core crack  
+ 
+ 
+ 
+ 
+ 
+Visual cracks, NG. 
+AQL=0.65 
+ 
+3 
+ 
+ Starvation 
+ 
+ 
+ 
+ 
+ 
+① 
+Resin starved length, l, more than L/2, NG.  
+②  IF W＞2mm, resin starved width, w, more than W/2, NG. 
+③  IF W≤2mm, resin starved width, w, don't control. 
+AQL=0.65 
+ 
+4 
+ 
+Excessive  
+glue 
+ 
+The length, width or height of product beyond specified value, 
+NG. 
+AQL=0.65 
+ 
+5 
+ 
+Cold solder 
+ 
+① 
+Cold solders l more than1mm, NG. 
+AQL=0.65 
+ 
+6 
+ 
+Solder  icicle 
+ 
+ 
+① 
+The height H of product beyond specified value, NG; 
+② 
+The clearance Δf beyond specified value listed in Item 5, 
+NG; 
+AQL=0.65 
+ 
+7 
+ 
+Electrode 
+uneven  
+ 
+The clearance Δf beyond specified value listed in Item 5, NG; 
+AQL=0.65 
+8 
+Marking 
+defect 
+ 
+① The content of marking 1) is indistinct, 2) disagrees with 
+current product P/N requirements, NG; 
+② Intersection angle by L1 and L2 more than 45°, NG. 
+AQL=0.65 
+ 
+ 
+ 
+ 
+ 
+ 
+α 
+L2 
+L1 
+Δf  
+H 
+Δf
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 10 of 19 
+11 
+Recommended Soldering Technologies 
+11.1Re-flowing Profile: 
+△ Preheat condition: 150 ~200
+/60~120
+℃
+sec.  
+△ Allowed time above 217℃: 60~90sec. 
+△ Max temp: 260℃ 
+△ Max time at max temp:, 5sec. 
+Solder paste: Sn/3.0Ag/0.5Cu 
+△ Allowed Reflow time: 2x max 
+        Please refer to Fig. 11.1-1. 
+ 
+ 
+ 
+ 
+Fig. 11.1-1 
+ 
+ 
+11.2 Iron Soldering Profile: 
+△ Iron soldering power: Max. 30W 
+△ Pre-heating: 150
+/60sec. 
+℃
+ 
+△ Soldering Tip temperature: 350
+ Max.
+℃
+ 
+△ Soldering time: 3sec. Max. 
+△ Solder paste: Sn/3.0Ag/0.5Cu 
+△ Max.1 times for iron soldering 
+    Please refer to Fig. 11.2-1. 
+[Note: Take care not to apply the tip of  
+the soldering iron to the terminal electrodes.] 
+Fig. 11.2-1 
+12 
+Electrical Characteristics   
+Inductance 
+DC Resistance 
+Saturation Current 
+Heat Rating 
+Current 
+Customer 
+P/N 
+Part Number 
+100KHz/1V 
+Min.      
+Self-resonant 
+frequency 
+Max. 
+Typ. 
+Max. 
+Typ. 
+Max. 
+Typ. 
+  
+Units 
+μH 
+MHz 
+Ω 
+Ω 
+A 
+A 
+A 
+A 
+Marking
+  
+Symbol 
+L 
+SRF 
+DCR 
+Isat 
+Irms 
+- 
+  
+SWPA6045SR47NT 
+0.47 
+155 
+0.008 
+0.006 
+15.00 
+16.50  
+6.50  
+6.60 
+R47 
+ 
+SWPA6045SR56NT 
+0.56 
+142 
+0.008 
+0.006 
+15.00 
+14.00  
+6.50  
+7.50 
+R56 
+  
+SWPA6045SR68NT 
+0.68 
+99 
+0.008 
+0.006 
+11.00 
+12.00  
+5.70  
+6.50 
+R68 
+ 
+SWPA6045SR82NT 
+0.82 
+140 
+0.010 
+0.008 
+10.35 
+11.00  
+5.90  
+6.50 
+R82 
+  
+SWPA6045S1R0NT 
+1.0 
+100 
+0.014 
+0.011 
+9.85 
+10.00  
+5.14  
+5.60 
+1R0 
+  
+SWPA6045S1R2NT 
+1.2 
+100 
+0.013 
+0.010 
+8.35 
+9.10  
+5.40  
+5.90 
+1R2 
+  
+SWPA6045S1R3NT 
+1.3 
+100 
+0.013 
+0.010 
+8.35 
+9.10  
+5.40  
+5.90 
+1R3 
+  
+SWPA6045S1R5NT 
+1.5 
+65 
+0.016 
+0.012 
+8.80 
+9.70  
+4.95  
+5.40 
+1R5 
+  
+SWPA6045S1R8NT 
+1.8 
+74 
+0.016 
+0.012 
+7.60 
+8.40  
+4.95  
+5.40 
+1R8 
+  
+SWPA6045S2R2NT 
+2.2 
+52 
+0.018 
+0.014 
+6.75 
+7.40  
+4.60  
+5.00 
+2R2 
+  
+SWPA6045S2R3NT 
+2.3 
+60 
+0.027 
+0.021 
+6.00 
+6.60  
+3.50  
+3.80 
+2R3 
+  
+SWPA6045S2R7NT 
+2.7 
+38 
+0.020 
+0.015 
+5.75 
+6.30  
+4.30  
+4.70 
+2R7 
+  
+SWPA6045S3R0NT 
+3 
+35 
+0.026 
+0.020 
+5.60 
+6.20  
+3.80  
+4.20 
+3R0 
+  
+SWPA6045S3R3NT 
+3.3 
+32 
+0.027 
+0.021 
+5.90 
+6.20  
+3.70  
+4.00 
+3R3 
+  
+SWPA6045S3R6NT 
+3.6 
+28 
+0.027 
+0.021 
+5.25 
+5.70  
+3.70  
+4.00 
+3R6 
+  
+SWPA6045S4R3MT 
+4.3 
+23 
+0.030 
+0.023 
+4.45 
+4.90  
+3.50  
+3.80 
+4R3 
+  
+SWPA6045S4R5MT 
+4.5 
+24 
+0.034 
+0.026 
+4.97 
+5.50  
+3.30  
+3.60 
+4R5 
+  
+SWPA6045S4R7MT 
+4.7 
+24 
+0.034 
+0.026 
+4.97 
+5.50  
+3.30  
+3.60 
+4R7 
+  
+SWPA6045S5R1MT 
+5.1 
+23 
+0.034 
+0.026 
+4.40 
+4.80  
+3.30  
+3.60 
+5R1 
+  
+SWPA6045S5R6MT 
+5.6 
+23 
+0.038 
+0.029 
+4.15 
+4.60  
+3.15  
+3.40 
+5R6 
+  
+SWPA6045S6R2MT 
+6.2 
+26 
+0.040 
+0.031 
+4.43 
+4.80  
+3.00  
+3.30 
+6R2 
+260℃
+60～90sec. 
+60～120sec.
+150℃
+200℃
+217℃ 
+Max Ramp Up Rate=3℃/sec. 
+Max Ramp Down Rate=6℃/sec. 
+Time 25℃to Peak =8 min max 
+25℃
+Peak 260℃ max 
+Tc ℃ 
+350℃ 
+3sec. Max. 
+Soldering Iron 
+Power: max. 30W
+Diameter of Soldering 
+Iron 1.0mm max. 
+[Note: The reflow profile in the above table is only for 
+qualification and is not meant to specify board assembly 
+profiles. Actual board assembly profiles must be based 
+on the customer's specific board design, solder paste 
+and process, and should not exceed the parameters as 
+the Reflow profile shows.] 
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 11 of 19 
+  
+SWPA6045S6R3MT 
+6.3 
+26 
+0.040 
+0.031 
+4.43 
+4.70  
+3.00  
+3.30 
+6R3 
+ 
+SWPA6045S6R8MT 
+6.8 
+20 
+0.040 
+0.031 
+3.90 
+4.30  
+3.00  
+3.30 
+6R8 
+  
+SWPA6045S7R5MT 
+7.5 
+18 
+0.044 
+0.034 
+3.50 
+3.80  
+2.90  
+3.20 
+7R5 
+  
+SWPA6045S8R2MT 
+8.2 
+21 
+0.056 
+0.043 
+3.90 
+4.30  
+2.60  
+2.80 
+8R2 
+  
+SWPA6045S9R1MT 
+9.1 
+17 
+0.056 
+0.043 
+3.35 
+3.70  
+2.60  
+2.80 
+9R1 
+  
+SWPA6045S100MT 
+10 
+15 
+0.062 
+0.048 
+3.20 
+3.50  
+2.45  
+2.70 
+100 
+  
+SWPA6045S120MT 
+12 
+13 
+0.075 
+0.058 
+2.80 
+3.00  
+2.20  
+2.40 
+120 
+  
+SWPA6045S150MT 
+15 
+12 
+0.088 
+0.068 
+2.50 
+2.70  
+2.05  
+2.20 
+150 
+  
+SWPA6045S180MT 
+18 
+10 
+0.105 
+0.081 
+2.20 
+2.40  
+1.85  
+2.00 
+180 
+  
+SWPA6045S220MT 
+22 
+10 
+0.116 
+0.089 
+2.05 
+2.20  
+1.80  
+2.00 
+220 
+  
+SWPA6045S270MT 
+27 
+9.2 
+0.133 
+0.102 
+1.90 
+2.10  
+1.65  
+1.80 
+270 
+ 
+SWPA6045S300MT 
+30 
+7.8 
+0.172 
+0.132 
+1.70 
+1.80  
+1.50  
+1.60 
+300 
+  
+SWPA6045S330MT 
+33 
+7.8 
+0.178 
+0.137 
+1.65 
+1.80  
+1.45  
+1.60 
+330 
+ 
+SWPA6045S360MT 
+36 
+7.8 
+0.225 
+0.173 
+1.62 
+1.80  
+1.40  
+1.50 
+360 
+ 
+SWPA6045S390MT 
+39 
+7.8 
+0.234 
+0.180 
+1.50 
+1.60  
+1.25  
+1.40 
+390 
+ 
+SWPA6045S430MT 
+43 
+7.7 
+0.260 
+0.200 
+1.63 
+1.80  
+1.20  
+1.30 
+430 
+ 
+SWPA6045S470MT 
+47 
+6.4 
+0.260 
+0.200 
+1.40 
+1.50  
+1.20  
+1.30 
+470 
+ 
+SWPA6045S510MT 
+51 
+6.4 
+0.269 
+0.207 
+1.35 
+1.50  
+1.15  
+1.20 
+510 
+ 
+SWPA6045S560MT 
+56 
+6.4 
+0.287 
+0.221 
+1.30 
+1.40  
+1.10  
+1.20 
+560 
+ 
+SWPA6045S620MT 
+62 
+6.4 
+0.306 
+0.235 
+1.25 
+1.40  
+1.10  
+1.20 
+620 
+ 
+SWPA6045S680MT 
+68 
+6.4 
+0.376 
+0.289 
+1.20 
+1.30  
+1.00  
+1.10 
+680 
+ 
+SWPA6045S750MT 
+75 
+5 
+0.397 
+0.305 
+1.15 
+1.20  
+0.95  
+1.00 
+750 
+ 
+SWPA6045S820MT 
+82 
+4.9 
+0.443 
+0.341 
+1.05 
+1.10  
+0.90  
+0.99 
+820 
+ 
+SWPA6045S910MT 
+91 
+4.9 
+0.467 
+0.359 
+1.00 
+1.10  
+0.85  
+0.94 
+910 
+ 
+SWPA6045S101MT 
+100 
+4.2 
+0.563 
+0.433 
+0.95 
+1.00  
+0.80  
+0.88 
+101 
+ 
+SWPA6045S121MT 
+120 
+4.2 
+0.629 
+0.484 
+0.85 
+0.94  
+0.77  
+0.85 
+121 
+ 
+SWPA6045S151MT 
+150 
+4.2 
+0.754 
+0.580 
+0.80 
+0.88  
+0.70  
+0.77 
+151 
+ 
+SWPA6045S221MT 
+220 
+3.5 
+1.084 
+0.834 
+0.70 
+0.77  
+0.59  
+0.65 
+221 
+ 
+SWPA6045S331MT 
+330 
+2.8 
+1.651 
+1.270 
+0.57 
+0.63  
+0.57  
+0.63 
+331 
+ 
+SWPA6045S471MT 
+470 
+2.0  
+2.340 
+1.800 
+0.50 
+0.56  
+0.42  
+0.48 
+471 
+ 
+SWPA6045S681MT 
+680 
+1.7 
+3.250 
+2.500 
+0.42 
+0.46  
+0.33  
+0.38 
+681 
+ 
+SWPA6045S102MT 
+1000 
+1.4 
+5.850 
+4.500 
+0.30 
+0.35  
+0.30  
+0.35 
+102 
+ 
+SWPA6045S152MT 
+1500 
+0.8 
+8.450 
+6.500 
+0.24 
+0.27  
+0.21  
+0.24 
+152 
+Note: ※1 Rated current: Isat or Irms, whichever is smaller;  
+※2: Saturation Current: DC current at which the inductance drops approximates 30% from its value without current; 
+:※3 : Irms: DC current that causes the temperature rise (ΔT) from ambient，ΔT is approximate 40℃. 
+      The part temperature (ambient + temp. rise) should not exceed 125 °C under worst case operating conditions. Circuit design, component 
+placement, PCB trace size and thickness, airflow and other cooling provisions all affect the part temperature. Part temperature should be verified 
+in the end application. 
+ 
+13 
+Precautions 
+13.1 Surface mounting 
+z 
+Mounting and soldering condition should be checked beforehand. 
+z 
+Applicable soldering process to this product is reflow soldering only. 
+z 
+Recommended conditions for repair by soldering iron: 
+Preheat the circuit board with product to repair at 150
+ for ab
+℃
+out 1 minute. 
+Put soldering iron on the land-pattern. 
+Soldering iron’s temperature: 350
+ maximum/Duration:
+℃
+ 3 seconds maximum/1 time for each terminal. 
+The soldering iron should not directly touch the inductor. 
+Product once removes from the circuit board may not be used again. 
+13.2 Handing 
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 12 of 19 
+z 
+Keep the products away from all magnets and magnetic objects. 
+z 
+Be careful not to subject the products to excessive mechanical shocks. 
+z 
+Please avoid applying impact to the products after mounted on pc board. 
+z 
+Avoid ultrasonic cleaning. 
+13.3 Storage 
+z 
+To maintain the solderability of terminal electrodes and to keep the packing material in good condition, temperature and 
+humidity in the storage area should be controlled. 
+z 
+Recommended conditions: -10
+~40
+, 70%RH (Max.)
+℃
+℃
+ 
+z 
+Even under ideal storage conditions, solderability of products electrodes may decrease as time passes. For this reason, 
+product should be used with one year from the time of delivery. 
+z 
+In case of storage over 6 months, solderability shall be checked before actual usage. 
+13.4 Regarding Regulations 
+z 
+Any Class-
+or Class
+Ⅰ
+-
+ ozone
+Ⅱ
+-depleting substance (ODS) listed in the Clean Air Act in US for regulation is not included in the 
+products or applied to the products at any stage of whose manufacturing processes. 
+z 
+Certain brominated flame retardants (PBBs,PBDEs) are not used at all. 
+z 
+The products of this specification are not subject to the Export Trade Control Order in China or the Export Administration 
+Regulations in US. 
+13.5 Guarantee               
+z 
+The guaranteed operating conditions of the products are in accordance with the conditions specified in this specification. 
+z 
+Please note that Sunlord takes no responsibility for any failure and/or abnormality which is caused by use under other than the 
+aforesaid operating conditions. 
+ 
+14 
+Supplier Information 
+14.1 Supplier: 
+   Shenzhen Sunlord Electronics Co., Ltd. 
+14.2 Manufacturer: 
+   Shenzhen Sunlord Electronics Co., Ltd. 
+14.3 Manufacturing Address: 
+ Sunlord Industrial Park, Dafuyuan Industrial Zone, Guanlan, Shenzhen, China  
+Zip: 518110 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 13 of 19 
+ 
+Appendix 
+Typical Electrical Characteristics 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 14 of 19 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 15 of 19 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 16 of 19 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 17 of 19 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 18 of 19 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Sunlord                         Specifications for Wire Wound SMD Power Inductor                     Page 19 of 19 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

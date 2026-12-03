@@ -1,0 +1,409 @@
+
+================ PAGE 17 ================
+
+7.5 Electrical Characteristics (continued)
+at TA = –40°C to +125°C, VVM = 6 to 60V (unless otherwise noted)
+PARAMETER
+TEST CONDITIONS
+MIN
+TYP
+MAX
+UNIT
+VOFF
+Input offset error
+VSP = VSN = 0V, CAL = 3.3 , VREF = 3.3V
+–4
+4
+mV
+VDRIFT (1)
+Drift offset
+VSP = VSN = 0V
+10
+µV/°C
+VLINEAR
+SOx output voltage linear range
+0.25
+VVREF 
+– 0.25
+V
+VBIAS
+SOx output voltage 
+bias
+SPI Device
+VSP = VSN = 0V, CAL = 3.3V, VREF_DIV = 0b
+VVREF – 0.3
+V
+VSP = VSN = 0V, CAL = 3.3 , VREF_DIV = 1b
+VVREF / 2
+H/W Device
+VSP = VSN = 0V, CAL = 3.3V
+VVREF / 2
+IBIAS
+SPx/SNx input bias current
+VREF_DIV = 1b
+100
+µA
+VSLEW (1)
+SOx output slew rate
+60pF load
+10
+V/µs
+IVREF
+VREF input current
+VVREF = 5V
+2
+3
+mA
+UGB(1)
+Unity gain bandwidth
+60pF load
+10
+MHz
+PROTECTION CIRCUITS
+VUVLO
+VM undervoltage lockout
+VM falling, UVLO report
+5.4
+5.6
+5.8
+V
+VM rising, UVLO recovery
+5.6
+5.8
+6
+VUVLO_HYS
+VM undervoltage hysteresis
+Rising to falling threshold
+200
+mV
+tUVLO_DEG
+VM undervoltage deglitch time
+VM falling, UVLO report
+10
+µs
+VCPUV
+Charge pump undervoltage 
+lockout
+VCP falling, CPUV report
+VVM + 2.8
+V
+VGS_CLAMP
+High-side gate clamp
+Positive clamping voltage
+15
+16.5
+18
+V
+Negative clamping voltage
+–0.7
+VVDS_OCP
+VDS overcurrent
+trip voltage
+SPI Device
+VDS_LVL = 0000b
+0.06
+V
+VDS_LVL = 0001b
+0.13
+VDS_LVL = 0010b
+0.2
+VDS_LVL = 0011b
+0.26
+VDS_LVL = 0100b
+0.31
+VDS_LVL = 0101b
+0.45
+VDS_LVL = 0110b
+0.53
+VDS_LVL = 0111b
+0.6
+VDS_LVL = 1000b
+0.68
+VDS_LVL = 1001b
+0.75
+VDS_LVL = 1010b
+0.94
+VDS_LVL = 1011b
+1.13
+VDS_LVL = 1100b
+1.3
+VDS_LVL = 1101b
+1.5
+VDS_LVL = 1110b
+1.7
+VDS_LVL = 1111b
+1.88
+H/W Device
+VDS = Tied to AGND
+0.06
+VDS = 18kΩ ± 5% tied to AGND
+0.13
+VDS = 75kΩ ± 5% tied to AGND
+0.26
+VDS = Hi-Z
+0.6
+VDS = 75kΩ ± 5% tied to DVDD
+1.13
+VDS = 18kΩ ± 5% tied to DVDD
+1.88
+VDS = Tied to DVDD
+Disabled
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+17
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+================ PAGE 18 ================
+
+7.5 Electrical Characteristics (continued)
+at TA = –40°C to +125°C, VVM = 6 to 60V (unless otherwise noted)
+PARAMETER
+TEST CONDITIONS
+MIN
+TYP
+MAX
+UNIT
+tOCP_DEG
+VDS and VSENSE 
+overcurrent deglitch 
+time
+SPI Device
+OCP_DEG = 00b
+2
+µs
+OCP_DEG = 01b
+4
+OCP_DEG = 10b
+6
+OCP_DEG = 11b
+8
+H/W Device
+4
+VSEN_OCP
+VSENSE overcurrent 
+trip voltage
+SPI Device
+SEN_LVL = 00b
+0.25
+V
+SEN_LVL = 01b
+0.5
+SEN_LVL = 10b
+0.75
+SEN_LVL = 11b
+1
+H/W Device
+1
+tRETRY
+Overcurrent retry 
+time
+SPI Device
+TRETRY = 0b
+4
+ms
+TRETRY = 1b
+50
+μs
+H/W Device
+4
+ms
+TOTW (1)
+Thermal warning temperature
+Die temperature, TJ
+130
+150
+165
+°C
+TOTSD (1)
+Thermal shutdown temperature
+Die temperature, TJ
+150
+170
+185
+°C
+THYS (1)
+Thermal hysteresis
+Die temperature, TJ
+20
+°C
+BUCK REGULATOR SUPPLY (VIN)
+InSHDN
+Shutdown supply current
+VnSHDN = 0V
+1
+3
+µA
+IQ
+Operating quiescent current
+VVIN = 12V, no load; not switching
+28
+µA
+VVIN_UVLO
+VIN undervoltage lockout 
+threshold
+VIN Rising
+4
+V
+VIN Falling
+3
+BUCK REGULATOR SHUTDOWN (nSHDN)
+VnSHDN_TH
+Rising nSHDN threshold
+1.05
+1.25
+1.38
+V
+InSHDN
+Input current
+VnSHDN = 2.3V
+–4.2
+µA
+VnSHDN = 0.9V
+–1
+InSHDN_HYS
+Hysteresis current
+–3
+µA
+BUCK REGULATOR HIGH-SIDE MOSFET
+RDS_ON
+MOSFET on resistance
+VVIN = 12V, VCB to VSW = 5.8V, TA = 25°C
+900
+mΩ
+BUCK REGULATOR VOLTAGE REFERENCE (FB)
+VFB
+Feedback voltage
+0.747
+0.765
+0.782
+V
+BUCK REGULATOR CURRENT LIMIT
+ILIMIT
+Peak current limit
+VVIN = 12V, TA = 25°C
+1200
+mA
+1700
+BUCK REGULATOR SWITCHING (SW)
+fSW
+Switching frequency
+595
+700
+805
+kHz
+DMAX
+Maximum duty cycle
+96%
+BUCK REGULATOR THERMAL SHUTDOWN
+TSHDN (1)
+Thermal shutdown threshold
+170
+°C
+THYS (1)
+Thermal shutdown hysteresis
+10
+°C
+(1)
+Specified by design and characterization data
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+18
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+================ PAGE 19 ================
+
+7.6 SPI Timing Requirements
+at TA = –40°C to +125°C, VVM = 6 to 60V (unless otherwise noted) (1) 
+MIN
+NOM
+MAX
+UNIT
+SPI (nSCS, SCLK, SDI, SDO)
+tREADY
+SPI ready after enable
+VM > UVLO, ENABLE = 3.3V
+1
+ms
+tCLK
+SCLK minimum period
+100
+ns
+tCLKH
+SCLK minimum high time
+50
+ns
+tCLKL
+SCLK minimum low time
+50
+ns
+tSU_SDI
+SDI input data setup time
+20
+ns
+tH_SDI
+SDI input data hold time
+30
+ns
+tD_SDO
+SDO output data delay time
+SCLK high to SDO valid
+30
+ns
+tSU_nSCS
+nSCS input setup time
+50
+ns
+tH_nSCS
+nSCS input hold time
+50
+ns
+tHI_nSCS
+nSCS minimum high time before active low
+400
+ns
+tDIS_nSCS
+nSCS disable time
+nSCS high to SDO high impedance
+10
+ns
+(1)
+Specified by design and characterization data
+tHI_nSCS
+tSU_nSCS
+tCLK
+tCLKH
+tCLKL
+MSB
+LSB
+tH_SDI
+tSU_SDI
+Z
+Z
+MSB
+LSB
+tH_nSCS
+tDIS_nSCS
+X
+X
+tD_SDO
+nSCS
+SCLK
+SDI
+SDO
+Figure 7-1. SPI Slave Mode Timing Diagram
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+19
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+

@@ -1,0 +1,17 @@
+* gate charge test
+.param VD=25 ID=50
+Vdd vdd 0 {VD}
+Idl vdd d {ID}
+Dfw d vdd DF
+.model DF D(Is=1e-9 Rs=1m)
+M1 d g 0 0 FET
+Ig 0 g PWL(0 0 10n 1m 100u 1m)
+.model FET VDMOS(Rg=0 Vto=1.600 Kp=121.0 Rd=1.400m Rs=0.400m Rb=1.500m Cgdmax=0.35n Cgdmin=0.028n A=0.6 Cgs=3.55n Cjo=4.5n M=0.42 VJ=0.8 Is=1e-12 TT=15.00n BV=66.0 Ibv=1m Rds=10Meg)
+.tran 0 80u 0 20n
+.meas TRAN t_th WHEN V(g)=2.0 CROSS=1
+.meas TRAN t_pl1 WHEN V(d)=24 CROSS=1
+.meas TRAN t_pl2 WHEN V(d)=1.5 CROSS=1
+.meas TRAN t_10 WHEN V(g)=10 CROSS=1
+.meas TRAN t_45 WHEN V(g)=4.5 CROSS=1
+.meas TRAN vgp FIND V(g) AT=(t_pl1+t_pl2)/2
+.end

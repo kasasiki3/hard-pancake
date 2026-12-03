@@ -1,0 +1,282 @@
+=== BOARD BOUNDING BOX ===
+X: -0.05 .. 92.05 (W=92.10 mm)
+Y: -0.05 .. 73.05 (H=73.10 mm)
+
+=== COMPONENT POSITIONS & KEY PADS ===
+C1    (82uF 63V          ) pos=(31.50, 41.70) rot= 90.0 bbox=(26.0,35.0)-(37.0,48.6)
+    pad 1   net=VBUS                     box=(30.25,43.70)-(32.75,48.10) drill=0.00
+    pad 2   net=GND                      box=(30.25,35.30)-(32.75,39.70) drill=0.00
+C2    (82uF 63V          ) pos=(48.90, 42.00) rot= 90.0 bbox=(43.4,35.3)-(54.4,48.9)
+    pad 1   net=VBUS                     box=(47.65,44.00)-(50.15,48.40) drill=0.00
+    pad 2   net=GND                      box=(47.65,35.60)-(50.15,40.00) drill=0.00
+C3    (82uF 63V          ) pos=(66.30, 42.00) rot= 90.0 bbox=(60.8,35.3)-(71.8,48.9)
+    pad 1   net=VBUS                     box=(65.05,44.00)-(67.55,48.40) drill=0.00
+    pad 2   net=GND                      box=(65.05,35.60)-(67.55,40.00) drill=0.00
+D1    (SMBJ30A           ) pos=(22.70, 38.80) rot= 90.0 bbox=(20.4,35.1)-(25.0,42.5)
+D2    (BAT54C            ) pos=(49.40,  3.80) rot=  0.0 bbox=(47.4,2.1)-(51.4,5.5)
+    pad 1   net=+5V                      box=(47.72,2.55)-(49.20,3.15) drill=0.00
+    pad 2   net=/制御 (MCU・CAN・エンコーダ)/SWD_5V box=(47.72,4.45)-(49.20,5.05) drill=0.00
+    pad 3   net=Net-(U1-EN)              box=(49.60,3.50)-(51.07,4.10) drill=0.00
+J1    (XT60PW-M          ) pos=( 7.60, 57.80) rot= 90.0 bbox=(-9.3,45.9)-(10.2,62.5)
+    pad     net=                         box=(0.60,60.50)-(2.60,61.40) drill=0.60
+    pad     net=                         box=(0.60,47.00)-(2.60,47.90) drill=0.60
+    pad 1   net=VBUS                     box=(5.55,48.55)-(9.65,52.65) drill=2.70
+    pad 2   net=Net-(J1-Pin_2)           box=(5.55,55.75)-(9.65,59.85) drill=2.70
+J2    (モーターA             ) pos=(20.80, 66.50) rot=  0.0 bbox=(17.7,63.4)-(23.9,69.6)
+J3    (モーターB             ) pos=(40.20, 66.50) rot=  0.0 bbox=(37.1,63.4)-(43.3,69.6)
+J4    (モーターC             ) pos=(57.60, 66.50) rot=  0.0 bbox=(54.5,63.4)-(60.7,69.6)
+Q1    (NTMFS5C628NLT1G   ) pos=(17.65, 57.70) rot= 90.0 bbox=(14.6,54.2)-(20.7,61.2)
+    pad 1   net=Net-(J2-Pin_1)           box=(15.37,59.95)-(16.12,60.95) drill=0.00
+    pad 2   net=Net-(J2-Pin_1)           box=(16.64,59.95)-(17.39,60.95) drill=0.00
+    pad 3   net=Net-(J2-Pin_1)           box=(17.91,59.95)-(18.66,60.95) drill=0.00
+    pad 5   net=VBUS                     box=(14.88,54.45)-(20.43,58.98) drill=0.00
+Q2    (NTMFS5C628NLT1G   ) pos=(23.95, 57.70) rot=-90.0 bbox=(20.9,54.2)-(27.0,61.2)
+    pad 1   net=Net-(C45-Pad2)           box=(25.48,54.45)-(26.23,55.45) drill=0.00
+    pad 2   net=Net-(C45-Pad2)           box=(24.21,54.45)-(24.96,55.45) drill=0.00
+    pad 3   net=Net-(C45-Pad2)           box=(22.94,54.45)-(23.69,55.45) drill=0.00
+    pad 5   net=Net-(J2-Pin_1)           box=(21.18,56.42)-(26.72,60.95) drill=0.00
+Q3    (NTMFS5C628NLT1G   ) pos=(43.35, 57.70) rot= 90.0 bbox=(40.3,54.2)-(46.4,61.2)
+    pad 1   net=Net-(J3-Pin_1)           box=(41.07,59.95)-(41.82,60.95) drill=0.00
+    pad 2   net=Net-(J3-Pin_1)           box=(42.34,59.95)-(43.09,60.95) drill=0.00
+    pad 3   net=Net-(J3-Pin_1)           box=(43.61,59.95)-(44.36,60.95) drill=0.00
+    pad 5   net=VBUS                     box=(40.57,54.45)-(46.12,58.98) drill=0.00
+Q4    (NTMFS5C628NLT1G   ) pos=(37.05, 57.70) rot=-90.0 bbox=(34.0,54.2)-(40.1,61.2)
+    pad 1   net=Net-(C46-Pad2)           box=(38.58,54.45)-(39.33,55.45) drill=0.00
+    pad 2   net=Net-(C46-Pad2)           box=(37.31,54.45)-(38.06,55.45) drill=0.00
+    pad 3   net=Net-(C46-Pad2)           box=(36.04,54.45)-(36.79,55.45) drill=0.00
+    pad 5   net=Net-(J3-Pin_1)           box=(34.27,56.42)-(39.82,60.95) drill=0.00
+Q5    (NTMFS5C628NLT1G   ) pos=(54.45, 57.70) rot= 90.0 bbox=(51.4,54.2)-(57.5,61.2)
+    pad 1   net=Net-(J4-Pin_1)           box=(52.17,59.95)-(52.92,60.95) drill=0.00
+    pad 2   net=Net-(J4-Pin_1)           box=(53.44,59.95)-(54.19,60.95) drill=0.00
+    pad 3   net=Net-(J4-Pin_1)           box=(54.71,59.95)-(55.46,60.95) drill=0.00
+    pad 5   net=VBUS                     box=(51.67,54.45)-(57.22,58.98) drill=0.00
+Q6    (NTMFS5C628NLT1G   ) pos=(60.75, 57.70) rot=-90.0 bbox=(57.7,54.2)-(63.8,61.2)
+    pad 1   net=Net-(C47-Pad2)           box=(62.28,54.45)-(63.03,55.45) drill=0.00
+    pad 2   net=Net-(C47-Pad2)           box=(61.01,54.45)-(61.76,55.45) drill=0.00
+    pad 3   net=Net-(C47-Pad2)           box=(59.74,54.45)-(60.49,55.45) drill=0.00
+    pad 5   net=Net-(J4-Pin_1)           box=(57.97,56.42)-(63.52,60.95) drill=0.00
+Q7    (NTMFS5C628NLT1G   ) pos=(11.90, 66.10) rot= 90.0 bbox=(8.8,62.6)-(15.0,69.6)
+    pad 1   net=GND                      box=(9.62,68.35)-(10.37,69.35) drill=0.00
+    pad 2   net=GND                      box=(10.89,68.35)-(11.64,69.35) drill=0.00
+    pad 3   net=GND                      box=(12.16,68.35)-(12.91,69.35) drill=0.00
+    pad 5   net=Net-(J1-Pin_2)           box=(9.12,62.85)-(14.67,67.38) drill=0.00
+R11   (0.5m              ) pos=(26.50, 50.80) rot=  0.0 bbox=(22.6,48.6)-(30.4,53.0)
+    pad 1   net=Net-(C45-Pad2)           box=(22.75,48.80)-(25.85,52.80) drill=0.00
+    pad 2   net=GND                      box=(27.15,48.80)-(30.25,52.80) drill=0.00
+R13   (0.5m              ) pos=(34.50, 50.80) rot=180.0 bbox=(30.6,48.6)-(38.4,53.0)
+    pad 1   net=Net-(C46-Pad2)           box=(35.15,48.80)-(38.25,52.80) drill=0.00
+    pad 2   net=GND                      box=(30.75,48.80)-(33.85,52.80) drill=0.00
+R15   (0.5m              ) pos=(63.30, 50.80) rot=  0.0 bbox=(59.4,48.6)-(67.2,53.0)
+    pad 1   net=Net-(C47-Pad2)           box=(59.55,48.80)-(62.65,52.80) drill=0.00
+    pad 2   net=GND                      box=(63.95,48.80)-(67.05,52.80) drill=0.00
+R31   (2.2               ) pos=(13.35, 55.20) rot=-90.0 bbox=(12.2,52.9)-(14.5,57.5)
+R32   (2.2               ) pos=(28.25, 59.30) rot= 90.0 bbox=(27.1,57.0)-(29.4,61.6)
+R33   (2.2               ) pos=(47.65, 55.20) rot=-90.0 bbox=(46.5,52.9)-(48.8,57.5)
+R34   (2.2               ) pos=(32.75, 59.30) rot= 90.0 bbox=(31.6,57.0)-(33.9,61.6)
+R35   (2.2               ) pos=(50.15, 55.20) rot=-90.0 bbox=(49.0,52.9)-(51.3,57.5)
+R36   (2.2               ) pos=(65.05, 59.30) rot= 90.0 bbox=(63.9,57.0)-(66.2,61.6)
+R44   (4.7               ) pos=(32.60, 31.00) rot=180.0 bbox=(31.1,30.2)-(34.1,31.8)
+R45   (4.7               ) pos=(30.60, 33.90) rot=-135.0 bbox=(29.0,32.3)-(32.2,35.5)
+R46   (4.7               ) pos=(45.20, 34.20) rot=-90.0 bbox=(44.4,32.7)-(46.0,35.7)
+R47   (4.7               ) pos=(44.00, 33.40) rot=-90.0 bbox=(43.2,31.9)-(44.8,34.9)
+R48   (4.7               ) pos=(56.20, 39.22) rot=-45.0 bbox=(54.6,37.6)-(57.8,40.8)
+R49   (4.7               ) pos=(46.60, 34.77) rot=-90.0 bbox=(45.8,33.3)-(47.4,36.3)
+TH1   (10k NTC           ) pos=(57.60, 62.20) rot=  0.0 bbox=(56.1,61.4)-(59.1,63.0)
+TH2   (10k NTC           ) pos=(20.80, 62.20) rot=  0.0 bbox=(19.3,61.4)-(22.3,63.0)
+TH3   (10k NTC           ) pos=(40.20, 62.20) rot=  0.0 bbox=(38.7,61.4)-(41.7,63.0)
+U1    (RT9013-33GB       ) pos=(55.80,  3.80) rot=  0.0 bbox=(53.7,1.9)-(57.9,5.5)
+    pad 1   net=Net-(U1-EN)              box=(54.00,2.55)-(55.32,3.15) drill=0.00
+    pad 2   net=GND                      box=(54.00,3.50)-(55.32,4.10) drill=0.00
+    pad 3   net=Net-(U1-EN)              box=(54.00,4.45)-(55.32,5.05) drill=0.00
+    pad 5   net=+3V3                     box=(56.27,2.55)-(57.60,3.15) drill=0.00
+U10   (L78M05ABDT-TR     ) pos=(16.90,  4.40) rot=180.0 bbox=(12.2,0.9)-(23.3,8.1)
+    pad     net=                         box=(15.79,4.55)-(18.84,7.30) drill=0.00
+    pad     net=                         box=(15.79,1.50)-(18.84,4.25) drill=0.00
+    pad     net=                         box=(12.44,4.55)-(15.49,7.30) drill=0.00
+    pad     net=                         box=(12.44,1.50)-(15.49,4.25) drill=0.00
+    pad 1   net=Net-(U10-IN)             box=(20.84,6.08)-(23.04,7.28) drill=0.00
+    pad 2   net=GND_ISO                  box=(12.44,1.50)-(18.84,7.30) drill=0.00
+    pad 3   net=Net-(U10-OUT)            box=(20.84,1.52)-(23.04,2.72) drill=0.00
+U2    (DRV8323RHRGZR     ) pos=(44.05, 24.05) rot=  0.0 bbox=(39.5,19.9)-(48.2,28.2)
+    pad     net=                         box=(41.59,21.59)-(42.63,22.63) drill=0.00
+    pad     net=                         box=(41.59,22.88)-(42.63,23.92) drill=0.00
+    pad     net=                         box=(41.59,24.17)-(42.63,25.21) drill=0.00
+    pad     net=                         box=(41.59,25.46)-(42.63,26.50) drill=0.00
+    pad     net=                         box=(42.88,21.59)-(43.92,22.63) drill=0.00
+    pad     net=                         box=(42.88,22.88)-(43.92,23.92) drill=0.00
+    pad     net=                         box=(42.88,24.17)-(43.92,25.21) drill=0.00
+    pad     net=                         box=(42.88,25.46)-(43.92,26.50) drill=0.00
+    pad     net=                         box=(44.17,21.59)-(45.21,22.63) drill=0.00
+    pad     net=                         box=(44.17,22.88)-(45.21,23.92) drill=0.00
+    pad     net=                         box=(44.17,24.17)-(45.21,25.21) drill=0.00
+    pad     net=                         box=(44.17,25.46)-(45.21,26.50) drill=0.00
+    pad     net=                         box=(45.46,21.59)-(46.50,22.63) drill=0.00
+    pad     net=                         box=(45.46,22.88)-(46.50,23.92) drill=0.00
+    pad     net=                         box=(45.46,24.17)-(46.50,25.21) drill=0.00
+    pad     net=                         box=(45.46,25.46)-(46.50,26.50) drill=0.00
+    pad 1   net=Net-(U2-FB)              box=(40.17,21.18)-(41.05,21.43) drill=0.00
+    pad 2   net=GND                      box=(40.17,21.68)-(41.05,21.93) drill=0.00
+    pad 3   net=Net-(U2-CPL)             box=(40.17,22.18)-(41.05,22.43) drill=0.00
+    pad 5   net=Net-(U2-VCP)             box=(40.17,23.18)-(41.05,23.43) drill=0.00
+    pad 49  net=GND                      box=(41.80,21.80)-(42.30,22.30) drill=0.30
+    pad 49  net=GND                      box=(41.80,22.80)-(42.30,23.30) drill=0.30
+    pad 49  net=GND                      box=(41.80,23.80)-(42.30,24.30) drill=0.30
+    pad 49  net=GND                      box=(41.80,24.80)-(42.30,25.30) drill=0.30
+    pad 49  net=GND                      box=(41.80,25.80)-(42.30,26.30) drill=0.30
+    pad 49  net=GND                      box=(42.80,21.80)-(43.30,22.30) drill=0.30
+    pad 49  net=GND                      box=(42.80,22.80)-(43.30,23.30) drill=0.30
+    pad 49  net=GND                      box=(42.80,23.80)-(43.30,24.30) drill=0.30
+    pad 49  net=GND                      box=(42.80,24.80)-(43.30,25.30) drill=0.30
+    pad 49  net=GND                      box=(42.80,25.80)-(43.30,26.30) drill=0.30
+    pad 49  net=GND                      box=(43.80,21.80)-(44.30,22.30) drill=0.30
+    pad 49  net=GND                      box=(43.80,22.80)-(44.30,23.30) drill=0.30
+    pad 49  net=GND                      box=(43.80,23.80)-(44.30,24.30) drill=0.30
+    pad 49  net=GND                      box=(41.80,21.80)-(46.30,26.30) drill=0.00
+    pad 49  net=GND                      box=(41.48,21.47)-(46.62,26.62) drill=0.00
+    pad 49  net=GND                      box=(43.80,24.80)-(44.30,25.30) drill=0.30
+    pad 49  net=GND                      box=(43.80,25.80)-(44.30,26.30) drill=0.30
+    pad 49  net=GND                      box=(44.80,21.80)-(45.30,22.30) drill=0.30
+    pad 49  net=GND                      box=(44.80,22.80)-(45.30,23.30) drill=0.30
+    pad 49  net=GND                      box=(44.80,23.80)-(45.30,24.30) drill=0.30
+    pad 49  net=GND                      box=(44.80,24.80)-(45.30,25.30) drill=0.30
+    pad 49  net=GND                      box=(44.80,25.80)-(45.30,26.30) drill=0.30
+    pad 49  net=GND                      box=(45.80,21.80)-(46.30,22.30) drill=0.30
+    pad 49  net=GND                      box=(45.80,22.80)-(46.30,23.30) drill=0.30
+    pad 49  net=GND                      box=(45.80,23.80)-(46.30,24.30) drill=0.30
+    pad 49  net=GND                      box=(45.80,24.80)-(46.30,25.30) drill=0.30
+    pad 49  net=GND                      box=(45.80,25.80)-(46.30,26.30) drill=0.30
+U3    (STM32G474CBT6     ) pos=(61.05, 19.05) rot=180.0 bbox=(55.9,13.9)-(66.2,24.2)
+U6    (ISO1044BDR        ) pos=(31.40, 14.00) rot=180.0 bbox=(27.7,11.3)-(35.1,16.9)
+
+=== POWER NET VIAS ===
+  VBUS                : total=111, drills={0.3: 111}, X=[10.9..68.4], Y=[19.9..71.3]
+  GND                 : total=237, drills={0.3: 237}, X=[9.0..82.9], Y=[4.0..72.1]
+  Net-(J1-Pin_2)      : total= 24, drills={0.3: 24}, X=[3.0..12.8], Y=[62.2..67.0]
+  Net-(J2-Pin_1)      : total=  8, drills={0.3: 8}, X=[20.8..39.3], Y=[25.7..62.6]
+  Net-(J3-Pin_1)      : total=  9, drills={0.3: 9}, X=[34.7..44.9], Y=[29.3..62.5]
+  Net-(J4-Pin_1)      : total=  8, drills={0.3: 8}, X=[57.6..63.1], Y=[44.0..62.6]
+  GND_ISO             : total= 10, drills={0.3: 10}, X=[8.6..25.9], Y=[8.0..34.9]
+  +5V                 : total=  3, drills={0.3: 3}, X=[76.0..79.7], Y=[18.9..26.5]
+  +3V3                : total= 29, drills={0.3: 29}, X=[37.0..81.4], Y=[3.0..48.0]
+
+=== THERMAL PAD VIAS AROUND U2, U10, U1, Q7 ===
+  U2 center=(44.05,24.05) vias within ±3.5mm: 0
+  U10 center=(16.90,4.40) vias within ±6.0mm: 5
+    ('GND_ISO', 13.0, 7.95, 0.3)
+    ('GND_ISO', 14.2, 7.95, 0.3)
+    ('GND_ISO', 17.8, 7.95, 0.3)
+    ('GND_ISO', 16.6, 7.95, 0.3)
+    ('GND_ISO', 15.4, 7.95, 0.3)
+  U1 center=(55.80,3.80) vias within ±3.0mm: 2
+    ('GND', 53.6, 4.0, 0.3)
+    ('+3V3', 57.4, 3.6, 0.3)
+  Q7 center=(11.90,66.10) vias within ±5.0mm: 21
+    ('GND', 12.6, 70.25, 0.3)
+    ('GND', 11.2, 70.7, 0.3)
+    ('GND', 9.0, 70.25, 0.3)
+    ('GND', 16.2, 64.15, 0.3)
+    ('GND', 9.9, 70.25, 0.3)
+    ('GND', 10.8, 70.25, 0.3)
+    ('GND', 11.7, 70.25, 0.3)
+    ('/パワー段/NTC_A', 16.9, 70.2, 0.3)
+    ('Net-(J1-Pin_2)', 8.96, 64.0, 0.3)
+    ('Net-(J1-Pin_2)', 11.9, 62.67, 0.3)
+    ('Net-(J1-Pin_2)', 9.0, 62.4, 0.3)
+    ('Net-(J1-Pin_2)', 8.4, 63.44, 0.3)
+    ('Net-(J1-Pin_2)', 7.8, 64.48, 0.3)
+    ('Net-(J1-Pin_2)', 8.45, 66.0, 0.3)
+    ('Net-(J1-Pin_2)', 8.96, 65.0, 0.3)
+    ('Net-(J1-Pin_2)', 7.8, 62.4, 0.3)
+    ('Net-(J1-Pin_2)', 7.2, 63.44, 0.3)
+    ('Net-(J1-Pin_2)', 8.45, 67.0, 0.3)
+    ('Net-(J1-Pin_2)', 11.05, 62.67, 0.3)
+    ('Net-(J1-Pin_2)', 10.0, 62.2, 0.3)
+    ('Net-(J1-Pin_2)', 12.75, 62.67, 0.3)
+
+=== ZONES ON ALL LAYERS (POWER & U10) ===
+  zone VBUS                 layers=['F.Cu'] box=(20.6,39.7)-(24.8,42.2) filled_mm2=10.5
+  zone GND                  layers=['F.Cu'] box=(65.8,52.9)-(68.3,55.0) filled_mm2=5.4
+  zone GND                  layers=['F.Cu'] box=(8.6,68.2)-(13.3,72.6) filled_mm2=20.1
+  zone Net-(J4-Pin_1)       layers=['F.Cu'] box=(58.0,56.2)-(63.9,59.5) filled_mm2=19.5
+  zone VBUS                 layers=['F.Cu'] box=(69.5,48.4)-(70.5,50.4) filled_mm2=2.2
+  zone VBUS                 layers=['F.Cu'] box=(62.9,43.7)-(69.7,46.3) filled_mm2=17.7
+  zone Net-(C46-Pad2)       layers=['F.Cu'] box=(32.2,54.0)-(34.1,55.3) filled_mm2=2.3
+  zone Net-(C45-Pad2)       layers=['F.Cu'] box=(25.7,53.0)-(27.0,55.6) filled_mm2=3.4
+  zone GND                  layers=['F.Cu'] box=(27.1,52.9)-(33.9,56.0) filled_mm2=12.6
+  zone Net-(J3-Pin_1)       layers=['F.Cu'] box=(33.9,59.5)-(46.5,63.6) filled_mm2=42.3
+  zone Net-(J3-Pin_1)       layers=['F.Cu'] box=(31.6,59.9)-(34.1,61.7) filled_mm2=4.5
+  zone Net-(C47-Pad2)       layers=['F.Cu'] box=(58.2,49.6)-(60.6,51.7) filled_mm2=5.0
+  zone VBUS                 layers=['F.Cu'] box=(46.0,54.3)-(47.1,56.0) filled_mm2=1.9
+  zone Net-(C46-Pad2)       layers=['F.Cu'] box=(37.2,49.6)-(39.6,51.7) filled_mm2=5.0
+  zone VBUS                 layers=['F.Cu'] box=(37.7,18.2)-(42.0,20.9) filled_mm2=5.7
+  zone VBUS                 layers=['F.Cu'] box=(0.8,46.0)-(70.6,53.7) filled_mm2=212.9
+  zone Net-(J1-Pin_2)       layers=['F.Cu'] box=(0.8,53.9)-(14.4,67.8) filled_mm2=143.5
+  zone Net-(J4-Pin_1)       layers=['F.Cu'] box=(51.3,59.5)-(63.9,63.6) filled_mm2=43.1
+  zone Net-(C47-Pad2)       layers=['F.Cu'] box=(63.7,54.0)-(65.6,55.3) filled_mm2=2.3
+  zone VBUS                 layers=['F.Cu'] box=(28.1,43.7)-(34.9,46.3) filled_mm2=17.7
+  zone GND                  layers=['F.Cu'] box=(63.9,48.9)-(68.3,53.0) filled_mm2=17.8
+  zone GND                  layers=['F.Cu'] box=(27.1,48.9)-(33.9,53.0) filled_mm2=27.5
+  zone Net-(J3-Pin_1)       layers=['F.Cu'] box=(33.9,56.2)-(39.8,59.5) filled_mm2=19.5
+  zone GND                  layers=['F.Cu'] box=(0.5,0.5)-(91.5,72.5) filled_mm2=2654.7
+  zone Net-(C47-Pad2)       layers=['F.Cu'] box=(58.2,51.6)-(62.6,55.6) filled_mm2=15.7
+  zone VBUS                 layers=['F.Cu'] box=(12.3,48.6)-(20.6,54.6) filled_mm2=49.5
+  zone Net-(C45-Pad2)       layers=['F.Cu'] box=(21.4,49.6)-(23.8,51.7) filled_mm2=5.0
+  zone GND                  layers=['F.Cu'] box=(37.7,14.3)-(43.6,17.1) filled_mm2=16.5
+  zone Net-(J3-Pin_1)       layers=['F.Cu'] box=(33.9,63.0)-(35.8,64.5) filled_mm2=2.8
+  zone Net-(J2-Pin_1)       layers=['F.Cu'] box=(26.9,59.9)-(29.4,61.7) filled_mm2=4.5
+  zone Net-(J4-Pin_1)       layers=['F.Cu'] box=(63.7,59.9)-(66.2,61.7) filled_mm2=4.5
+  zone Net-(J2-Pin_1)       layers=['F.Cu'] box=(21.2,56.2)-(27.1,59.5) filled_mm2=19.5
+  zone Net-(C47-Pad2)       layers=['F.Cu'] box=(62.5,53.0)-(63.8,55.6) filled_mm2=3.4
+  zone Net-(J3-Pin_1)       layers=['F.Cu'] box=(36.8,63.4)-(43.6,69.7) filled_mm2=42.8
+  zone Net-(C45-Pad2)       layers=['F.Cu'] box=(26.9,54.0)-(28.8,55.3) filled_mm2=2.3
+  zone Net-(C46-Pad2)       layers=['F.Cu'] box=(34.0,53.0)-(35.3,55.6) filled_mm2=2.1
+  zone Net-(J2-Pin_1)       layers=['F.Cu'] box=(17.4,63.4)-(24.2,69.7) filled_mm2=42.8
+  zone Net-(J4-Pin_1)       layers=['F.Cu'] box=(49.0,59.5)-(51.5,60.9) filled_mm2=3.5
+  zone GND_ISO              layers=['F.Cu'] box=(0.5,0.5)-(29.5,41.0) filled_mm2=681.2
+  zone VBUS                 layers=['F.Cu'] box=(45.5,43.7)-(52.3,46.3) filled_mm2=17.7
+  zone +5V                  layers=['F.Cu'] box=(49.2,8.2)-(52.8,13.8) filled_mm2=20.1
+  zone Net-(J2-Pin_1)       layers=['F.Cu'] box=(14.5,59.5)-(27.1,63.6) filled_mm2=42.9
+  zone Net-(J3-Pin_1)       layers=['F.Cu'] box=(46.3,59.5)-(48.8,60.9) filled_mm2=3.5
+  zone Net-(C46-Pad2)       layers=['F.Cu'] box=(35.1,51.6)-(39.6,55.6) filled_mm2=16.6
+  zone VBUS                 layers=['F.Cu'] box=(40.4,48.6)-(57.3,54.6) filled_mm2=101.0
+  zone Net-(C45-Pad2)       layers=['F.Cu'] box=(21.4,51.6)-(25.8,55.6) filled_mm2=15.7
+  zone Net-(J2-Pin_1)       layers=['F.Cu'] box=(12.2,59.5)-(14.7,60.9) filled_mm2=3.5
+  zone Net-(J4-Pin_1)       layers=['F.Cu'] box=(54.2,63.4)-(61.0,69.7) filled_mm2=42.8
+  zone Net-(J1-Pin_2)       layers=['B.Cu'] box=(0.8,54.0)-(14.0,67.8) filled_mm2=159.3
+  zone VBUS                 layers=['B.Cu'] box=(29.8,42.2)-(32.2,52.2) filled_mm2=24.0
+  zone Net-(J4-Pin_1)       layers=['B.Cu'] box=(58.0,56.0)-(63.9,61.9) filled_mm2=35.0
+  zone Net-(J3-Pin_1)       layers=['B.Cu'] box=(33.9,61.9)-(38.2,63.6) filled_mm2=5.1
+  zone Net-(J2-Pin_1)       layers=['B.Cu'] box=(22.8,61.9)-(27.1,63.6) filled_mm2=7.0
+  zone VBUS                 layers=['B.Cu'] box=(14.5,52.3)-(18.8,59.4) filled_mm2=30.2
+  zone VBUS                 layers=['B.Cu'] box=(51.3,52.3)-(55.5,59.4) filled_mm2=29.6
+  zone Net-(J4-Pin_1)       layers=['B.Cu'] box=(54.2,63.4)-(61.0,69.7) filled_mm2=42.6
+  zone VBUS                 layers=['B.Cu'] box=(46.0,42.2)-(55.5,53.7) filled_mm2=101.6
+  zone Net-(J3-Pin_1)       layers=['B.Cu'] box=(36.8,63.4)-(43.6,69.7) filled_mm2=42.0
+  zone VBUS                 layers=['B.Cu'] box=(46.0,53.6)-(51.4,59.4) filled_mm2=30.8
+  zone Net-(J3-Pin_1)       layers=['B.Cu'] box=(33.9,56.0)-(39.8,61.9) filled_mm2=35.1
+  zone VBUS                 layers=['B.Cu'] box=(0.8,44.0)-(22.6,53.7) filled_mm2=132.0
+  zone Net-(J3-Pin_1)       layers=['B.Cu'] box=(38.9,61.9)-(41.5,63.6) filled_mm2=4.6
+  zone Net-(J2-Pin_1)       layers=['B.Cu'] box=(21.2,56.0)-(27.1,61.9) filled_mm2=35.0
+  zone Net-(J4-Pin_1)       layers=['B.Cu'] box=(59.6,61.9)-(63.9,63.6) filled_mm2=7.0
+  zone Net-(J2-Pin_1)       layers=['B.Cu'] box=(17.4,63.4)-(24.2,69.7) filled_mm2=42.6
+  zone GND                  layers=['B.Cu'] box=(0.5,0.5)-(91.5,72.5) filled_mm2=3656.4
+  zone GND_ISO              layers=['B.Cu'] box=(0.5,0.5)-(29.5,41.0) filled_mm2=723.2
+  zone GND_ISO              layers=['In1.Cu'] box=(0.5,0.5)-(29.5,41.0) filled_mm2=784.3
+  zone Net-(J2-Pin_1)       layers=['In1.Cu'] box=(17.4,63.4)-(24.2,69.7) filled_mm2=42.8
+  zone Net-(J4-Pin_1)       layers=['In1.Cu'] box=(54.2,63.4)-(61.0,69.7) filled_mm2=42.8
+  zone Net-(J1-Pin_2)       layers=['In1.Cu'] box=(0.8,54.0)-(14.0,67.8) filled_mm2=159.3
+  zone Net-(J3-Pin_1)       layers=['In1.Cu'] box=(36.8,63.4)-(43.6,69.7) filled_mm2=42.8
+  zone GND                  layers=['In1.Cu'] box=(0.5,0.5)-(91.5,72.5) filled_mm2=4594.4
+  zone GND                  layers=['In2.Cu'] box=(19.0,27.2)-(46.1,55.0) filled_mm2=167.5
+  zone GND                  layers=['In2.Cu'] box=(33.9,41.0)-(43.4,52.8) filled_mm2=30.0
+  zone VBUS                 layers=['In2.Cu'] box=(0.8,17.0)-(70.6,54.2) filled_mm2=664.4
+  zone GND                  layers=['In2.Cu'] box=(55.8,41.0)-(64.6,55.0) filled_mm2=71.2
+  zone GND                  layers=['In2.Cu'] box=(41.4,28.0)-(70.8,40.6) filled_mm2=357.5
+  zone Net-(J1-Pin_2)       layers=['In2.Cu'] box=(0.8,54.0)-(14.0,67.8) filled_mm2=156.6
+  zone +3V3                 layers=['In2.Cu'] box=(33.8,1.0)-(91.0,72.0) filled_mm2=2215.9
+  zone Net-(J2-Pin_1)       layers=['In2.Cu'] box=(17.4,63.4)-(24.2,69.7) filled_mm2=42.8
+  zone Net-(J3-Pin_1)       layers=['In2.Cu'] box=(36.8,63.4)-(43.6,69.7) filled_mm2=42.8
+  zone GND_ISO              layers=['In2.Cu'] box=(0.5,0.5)-(29.5,41.0) filled_mm2=784.3
+  zone GND                  layers=['In2.Cu'] box=(36.7,24.0)-(41.8,33.4) filled_mm2=20.0
+  zone Net-(J4-Pin_1)       layers=['In2.Cu'] box=(54.2,63.4)-(61.0,69.7) filled_mm2=42.8
+  zone GND                  layers=['In2.Cu'] box=(0.8,54.0)-(64.0,72.2) filled_mm2=736.5

@@ -1,0 +1,134 @@
+layer net poly# area bbox  #vias  #pads(same layer) #tracks-touching
+F   VBUS             #0 area     10.5 bbox (20.6,39.7)-(24.8,42.2) vias 6 pads 1 trk 0
+F   GND              #0 area      5.4 bbox (65.8,52.9)-(68.3,55.0) vias 3 pads 0 trk 0
+F   GND              #0 area     20.1 bbox (8.6,68.2)-(13.3,72.5) vias 11 pads 3 trk 1
+F   Net-(J4-Pin_1)   #0 area     19.5 bbox (58.0,56.2)-(63.9,59.5) vias 0 pads 1 trk 0  <== few connections
+F   VBUS             #0 area      2.2 bbox (69.5,48.4)-(70.5,50.5) vias 0 pads 1 trk 0  <== few connections
+F   VBUS             #0 area     17.7 bbox (62.9,43.7)-(69.7,46.3) vias 4 pads 1 trk 0
+F   Net-(C46-Pad2)   #0 area      2.3 bbox (32.2,54.0)-(34.0,55.3) vias 0 pads 1 trk 0  <== few connections
+F   Net-(C45-Pad2)   #0 area      3.4 bbox (25.7,53.0)-(27.0,55.6) vias 0 pads 1 trk 0  <== few connections
+F   GND              #0 area     12.6 bbox (27.1,52.9)-(33.9,56.0) vias 17 pads 0 trk 0
+F   Net-(J3-Pin_1)   #0 area     42.3 bbox (33.9,59.5)-(46.5,63.6) vias 7 pads 3 trk 2
+F   Net-(J3-Pin_1)   #0 area      4.5 bbox (31.6,59.9)-(34.1,61.7) vias 0 pads 1 trk 0  <== few connections
+F   Net-(C47-Pad2)   #0 area      5.0 bbox (58.2,49.6)-(60.6,51.7) vias 0 pads 1 trk 0  <== few connections
+F   VBUS             #0 area      1.9 bbox (46.0,54.3)-(47.1,56.0) vias 2 pads 0 trk 0
+F   Net-(C46-Pad2)   #0 area      5.0 bbox (37.2,49.6)-(39.6,51.7) vias 0 pads 1 trk 0  <== few connections
+F   VBUS             #0 area      5.7 bbox (37.7,18.2)-(42.0,20.9) vias 1 pads 3 trk 0
+F   VBUS             #0 area    212.9 bbox (0.8,46.0)-(70.6,53.7) vias 24 pads 8 trk 0
+F   Net-(J1-Pin_2)   #0 area    143.5 bbox (0.8,53.9)-(14.4,67.8) vias 24 pads 2 trk 0
+F   Net-(J4-Pin_1)   #0 area     43.1 bbox (51.3,59.5)-(63.9,63.6) vias 7 pads 4 trk 0
+F   Net-(C47-Pad2)   #0 area      2.3 bbox (63.8,54.0)-(65.6,55.3) vias 0 pads 1 trk 0  <== few connections
+F   VBUS             #0 area     17.7 bbox (28.1,43.7)-(34.9,46.3) vias 6 pads 1 trk 0
+F   GND              #0 area     17.8 bbox (64.0,48.9)-(68.3,53.0) vias 5 pads 2 trk 0
+F   GND              #0 area     27.5 bbox (27.1,48.9)-(33.9,53.0) vias 0 pads 4 trk 0
+F   Net-(J3-Pin_1)   #0 area     19.5 bbox (33.9,56.2)-(39.8,59.5) vias 0 pads 1 trk 0  <== few connections
+F   GND              #0 area   1342.2 bbox (0.5,0.5)-(91.5,72.5) vias 61 pads 13 trk 12
+F   GND              #1 area    105.7 bbox (24.3,55.9)-(36.7,69.9) vias 5 pads 0 trk 0
+F   GND              #2 area     75.9 bbox (43.7,61.0)-(54.1,69.9) vias 5 pads 0 trk 0
+F   GND              #3 area     36.6 bbox (61.1,61.8)-(66.3,69.9) vias 5 pads 0 trk 0
+F   GND              #4 area      0.5 bbox (21.6,62.0)-(22.8,62.4) vias 1 pads 1 trk 1
+F   GND              #5 area      0.5 bbox (41.0,62.0)-(42.2,62.4) vias 1 pads 1 trk 1
+F   GND              #6 area      0.5 bbox (58.4,62.0)-(59.6,62.4) vias 1 pads 1 trk 1
+F   GND              #7 area     14.8 bbox (62.8,48.8)-(69.3,59.8) vias 0 pads 0 trk 0  <== ISOLATED
+F   GND              #8 area      0.0 bbox (65.8,54.1)-(65.8,54.1) vias 0 pads 0 trk 0  <== few connections
+F   GND              #9 area      4.9 bbox (26.0,48.8)-(35.0,53.1) vias 0 pads 0 trk 0  <== ISOLATED
+F   GND              #10 area    212.1 bbox (19.4,25.4)-(39.5,45.9) vias 26 pads 8 trk 16
+F   GND              #11 area    132.8 bbox (28.5,32.4)-(48.6,45.8) vias 14 pads 2 trk 3
+F   GND              #12 area    208.9 bbox (44.6,29.4)-(66.5,45.8) vias 26 pads 7 trk 9
+F   GND              #13 area     48.0 bbox (63.6,32.9)-(70.4,45.8) vias 9 pads 1 trk 3
+F   GND              #14 area      1.2 bbox (79.9,42.9)-(81.4,44.5) vias 1 pads 1 trk 1
+F   GND              #15 area     32.0 bbox (60.1,28.3)-(68.4,35.1) vias 1 pads 1 trk 1
+F   GND              #16 area     26.3 bbox (60.6,20.2)-(70.0,28.9) vias 5 pads 5 trk 8
+F   GND              #17 area     52.4 bbox (39.0,19.7)-(57.3,28.9) vias 2 pads 33 trk 9
+F   GND              #18 area      9.2 bbox (75.4,21.8)-(81.4,27.1) vias 1 pads 1 trk 1
+F   GND              #19 area     13.0 bbox (49.0,20.6)-(58.3,25.8) vias 3 pads 3 trk 3
+F   GND              #20 area     13.4 bbox (33.3,18.4)-(37.8,24.9) vias 1 pads 1 trk 2
+F   GND              #21 area     13.1 bbox (50.5,19.0)-(58.0,24.5) vias 2 pads 2 trk 7
+F   GND              #22 area      7.0 bbox (67.3,14.6)-(70.5,20.3) vias 3 pads 2 trk 4
+F   GND              #23 area    164.2 bbox (33.3,5.4)-(57.3,20.0) vias 8 pads 4 trk 7
+F   GND              #24 area    123.7 bbox (57.3,7.8)-(82.3,19.5) vias 7 pads 7 trk 9
+F   GND              #25 area      5.1 bbox (58.0,15.7)-(60.6,19.3) vias 1 pads 0 trk 1  <== few connections
+F   GND              #26 area      1.0 bbox (57.9,13.0)-(59.2,14.9) vias 1 pads 2 trk 2
+F   GND              #27 area      4.3 bbox (66.7,11.4)-(69.3,14.9) vias 3 pads 3 trk 7
+F   GND              #28 area      4.7 bbox (57.1,8.5)-(58.9,12.8) vias 1 pads 0 trk 1  <== few connections
+F   GND              #29 area      0.9 bbox (61.5,11.2)-(62.6,12.3) vias 1 pads 1 trk 2
+F   Net-(C47-Pad2)   #0 area     15.7 bbox (58.2,51.6)-(62.6,55.6) vias 0 pads 3 trk 0
+F   VBUS             #0 area     49.5 bbox (12.3,48.6)-(20.6,54.6) vias 15 pads 3 trk 0
+F   Net-(C45-Pad2)   #0 area      5.0 bbox (21.4,49.6)-(23.8,51.7) vias 0 pads 1 trk 0  <== few connections
+F   GND              #0 area     16.5 bbox (37.7,14.3)-(43.6,17.1) vias 7 pads 2 trk 1
+F   Net-(J3-Pin_1)   #0 area      2.8 bbox (33.9,63.0)-(35.8,64.5) vias 0 pads 1 trk 0  <== few connections
+F   Net-(J2-Pin_1)   #0 area      4.5 bbox (26.9,59.9)-(29.4,61.7) vias 0 pads 1 trk 0  <== few connections
+F   Net-(J4-Pin_1)   #0 area      4.5 bbox (63.7,59.9)-(66.2,61.7) vias 0 pads 1 trk 0  <== few connections
+F   Net-(J2-Pin_1)   #0 area     19.5 bbox (21.2,56.2)-(27.1,59.5) vias 0 pads 1 trk 0  <== few connections
+F   Net-(C47-Pad2)   #0 area      3.4 bbox (62.5,53.0)-(63.8,55.6) vias 0 pads 1 trk 0  <== few connections
+F   Net-(J3-Pin_1)   #0 area     42.8 bbox (36.8,63.4)-(43.6,69.7) vias 0 pads 25 trk 0
+F   Net-(C45-Pad2)   #0 area      2.3 bbox (27.0,54.0)-(28.8,55.3) vias 0 pads 1 trk 0  <== few connections
+F   Net-(C46-Pad2)   #0 area      2.1 bbox (34.0,53.0)-(35.3,55.6) vias 0 pads 0 trk 0  <== ISOLATED
+F   Net-(J2-Pin_1)   #0 area     42.8 bbox (17.4,63.4)-(24.2,69.7) vias 0 pads 25 trk 0
+F   Net-(D3-K)       #0 area     22.9 bbox (42.4,8.2)-(47.6,20.9) vias 0 pads 4 trk 1
+F   Net-(J4-Pin_1)   #0 area      3.5 bbox (49.0,59.5)-(51.5,60.9) vias 0 pads 1 trk 0  <== few connections
+F   GND_ISO          #0 area    450.0 bbox (0.5,0.5)-(29.5,41.0) vias 7 pads 3 trk 0
+F   GND_ISO          #1 area     70.2 bbox (9.9,18.5)-(17.9,35.3) vias 1 pads 0 trk 0  <== few connections
+F   GND_ISO          #2 area    151.9 bbox (10.4,7.0)-(29.5,27.0) vias 1 pads 2 trk 0
+F   GND_ISO          #3 area      9.0 bbox (25.7,12.1)-(29.5,16.2) vias 1 pads 2 trk 3
+F   VBUS             #0 area     17.7 bbox (45.5,43.7)-(52.3,46.3) vias 4 pads 2 trk 0
+F   +5V              #0 area     20.1 bbox (49.2,8.2)-(52.8,13.8) vias 0 pads 2 trk 1
+F   Net-(J2-Pin_1)   #0 area     42.9 bbox (14.5,59.5)-(27.1,63.6) vias 7 pads 4 trk 0
+F   Net-(J3-Pin_1)   #0 area      3.5 bbox (46.3,59.5)-(48.8,60.9) vias 0 pads 1 trk 0  <== few connections
+F   Net-(C46-Pad2)   #0 area     16.6 bbox (35.1,51.6)-(39.6,55.6) vias 0 pads 4 trk 0
+F   VBUS             #0 area    101.0 bbox (40.5,48.6)-(57.4,54.6) vias 43 pads 6 trk 0
+F   Net-(C45-Pad2)   #0 area     15.7 bbox (21.4,51.6)-(25.9,55.6) vias 0 pads 3 trk 0
+F   Net-(J2-Pin_1)   #0 area      3.5 bbox (12.2,59.5)-(14.7,60.9) vias 0 pads 1 trk 0  <== few connections
+F   Net-(J4-Pin_1)   #0 area     42.8 bbox (54.2,63.4)-(61.0,69.7) vias 0 pads 25 trk 0
+In1 GND_ISO          #0 area    784.3 bbox (0.5,0.5)-(29.5,41.0) vias 10 pads 0 trk 0
+In1 Net-(J2-Pin_1)   #0 area     42.8 bbox (17.4,63.4)-(24.2,69.7) vias 0 pads 25 trk 0
+In1 Net-(J4-Pin_1)   #0 area     42.8 bbox (54.2,63.4)-(61.0,69.7) vias 0 pads 25 trk 0
+In1 Net-(J1-Pin_2)   #0 area    159.3 bbox (0.8,54.0)-(14.0,67.8) vias 24 pads 1 trk 0
+In1 Net-(J3-Pin_1)   #0 area     42.8 bbox (36.8,63.4)-(43.6,69.7) vias 0 pads 25 trk 0
+In1 GND              #0 area   4594.4 bbox (0.5,0.5)-(91.5,72.5) vias 237 pads 25 trk 0
+In2 GND              #0 area    167.5 bbox (19.0,27.4)-(46.1,55.0) vias 11 pads 0 trk 0
+In2 GND              #0 area     30.0 bbox (33.9,41.0)-(43.4,52.3) vias 1 pads 0 trk 0  <== few connections
+In2 VBUS             #0 area    183.3 bbox (0.8,36.0)-(27.3,54.2) vias 25 pads 1 trk 0
+In2 VBUS             #1 area    144.8 bbox (45.9,41.0)-(60.5,54.2) vias 43 pads 0 trk 0
+In2 VBUS             #2 area     66.0 bbox (58.6,41.0)-(70.6,54.2) vias 6 pads 0 trk 0
+In2 VBUS             #3 area    270.3 bbox (21.8,17.0)-(43.5,53.8) vias 34 pads 0 trk 0
+In2 GND              #0 area     71.2 bbox (55.8,41.0)-(64.6,55.0) vias 1 pads 0 trk 0  <== few connections
+In2 GND              #0 area    357.5 bbox (41.4,28.0)-(70.8,40.6) vias 22 pads 0 trk 0
+In2 GND              #1 area      0.0 bbox (41.8,31.2)-(41.8,31.3) vias 0 pads 0 trk 0  <== few connections
+In2 Net-(J1-Pin_2)   #0 area    156.6 bbox (0.8,54.0)-(14.0,67.8) vias 24 pads 1 trk 0
+In2 +3V3             #0 area   2215.9 bbox (33.8,1.0)-(91.0,72.0) vias 29 pads 0 trk 0
+In2 Net-(J2-Pin_1)   #0 area     42.8 bbox (17.4,63.4)-(24.2,69.7) vias 0 pads 25 trk 0
+In2 Net-(J3-Pin_1)   #0 area     42.8 bbox (36.8,63.4)-(43.6,69.7) vias 0 pads 25 trk 0
+In2 GND_ISO          #0 area    784.3 bbox (0.5,0.5)-(29.5,41.0) vias 10 pads 0 trk 0
+In2 GND              #0 area     20.0 bbox (38.1,24.0)-(41.8,33.3) vias 0 pads 0 trk 0  <== ISOLATED
+In2 Net-(J4-Pin_1)   #0 area     42.8 bbox (54.2,63.4)-(61.0,69.7) vias 0 pads 25 trk 0
+In2 GND              #0 area    736.5 bbox (0.8,54.7)-(64.0,72.2) vias 72 pads 0 trk 0
+B   Net-(J1-Pin_2)   #0 area    159.3 bbox (0.8,54.0)-(14.0,67.8) vias 24 pads 1 trk 0
+B   VBUS             #0 area     24.0 bbox (29.8,42.2)-(32.2,52.2) vias 0 pads 0 trk 0  <== ISOLATED
+B   Net-(J4-Pin_1)   #0 area     35.0 bbox (58.0,56.0)-(63.9,62.0) vias 4 pads 0 trk 0
+B   Net-(J3-Pin_1)   #0 area      4.2 bbox (33.9,62.0)-(38.2,63.6) vias 2 pads 0 trk 0
+B   Net-(J3-Pin_1)   #1 area      0.9 bbox (36.7,63.0)-(38.2,63.6) vias 0 pads 0 trk 0  <== ISOLATED
+B   Net-(J2-Pin_1)   #0 area      7.0 bbox (22.8,62.0)-(27.1,63.6) vias 2 pads 0 trk 0
+B   VBUS             #0 area     30.2 bbox (14.5,52.3)-(18.8,59.4) vias 8 pads 0 trk 1
+B   VBUS             #0 area     29.6 bbox (51.3,52.3)-(55.5,59.4) vias 8 pads 0 trk 0
+B   Net-(J4-Pin_1)   #0 area     42.6 bbox (54.2,63.4)-(61.0,69.7) vias 0 pads 25 trk 0
+B   VBUS             #0 area    101.6 bbox (46.0,42.2)-(55.5,53.6) vias 35 pads 0 trk 0
+B   Net-(J3-Pin_1)   #0 area     42.0 bbox (36.8,63.4)-(43.6,69.7) vias 0 pads 25 trk 0
+B   VBUS             #0 area     30.8 bbox (46.0,53.6)-(51.4,59.4) vias 2 pads 0 trk 0
+B   Net-(J3-Pin_1)   #0 area     35.1 bbox (33.9,56.0)-(39.8,62.0) vias 5 pads 0 trk 0
+B   VBUS             #0 area    132.0 bbox (0.8,44.0)-(22.6,53.7) vias 11 pads 1 trk 0
+B   Net-(J3-Pin_1)   #0 area      4.6 bbox (38.9,61.9)-(41.5,63.6) vias 0 pads 0 trk 0  <== ISOLATED
+B   Net-(J2-Pin_1)   #0 area     35.0 bbox (21.2,56.0)-(27.1,62.0) vias 4 pads 0 trk 0
+B   Net-(J4-Pin_1)   #0 area      7.0 bbox (59.6,62.0)-(63.9,63.6) vias 2 pads 0 trk 0
+B   Net-(J2-Pin_1)   #0 area     42.6 bbox (17.4,63.4)-(24.2,69.7) vias 0 pads 25 trk 0
+B   GND              #0 area   3460.6 bbox (0.5,0.5)-(91.5,72.5) vias 206 pads 26 trk 0
+B   GND              #1 area    156.4 bbox (45.2,28.6)-(61.4,51.5) vias 23 pads 0 trk 0
+B   GND              #2 area      8.3 bbox (60.7,19.3)-(67.5,28.8) vias 1 pads 0 trk 0  <== few connections
+B   GND              #3 area      3.3 bbox (62.1,22.4)-(65.4,25.1) vias 1 pads 0 trk 0  <== few connections
+B   GND              #4 area     14.7 bbox (66.9,16.5)-(72.5,24.4) vias 1 pads 0 trk 0  <== few connections
+B   GND              #5 area      7.7 bbox (48.5,19.3)-(58.1,23.5) vias 2 pads 0 trk 0
+B   GND              #6 area      3.5 bbox (48.8,21.4)-(53.4,22.1) vias 1 pads 0 trk 0  <== few connections
+B   GND              #7 area      1.0 bbox (54.0,20.7)-(55.6,22.1) vias 1 pads 0 trk 0  <== few connections
+B   GND              #8 area      0.9 bbox (67.8,21.5)-(69.5,22.0) vias 1 pads 0 trk 0  <== few connections
+B   GND_ISO          #0 area    712.4 bbox (0.5,0.5)-(29.5,41.0) vias 9 pads 0 trk 0
+B   GND_ISO          #1 area     10.8 bbox (9.4,22.3)-(18.5,32.4) vias 1 pads 0 trk 0  <== few connections

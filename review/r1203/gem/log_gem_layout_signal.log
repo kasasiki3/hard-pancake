@@ -1,0 +1,12 @@
+設計査読（信号・GND・ノイズのPCBレイアウト）を完了し、結果を [findings_gem_layout_signal.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1203/findings_gem_layout_signal.md) へ出力しました（解析スクリプト群は `review/r1203/work_gem_layout_signal/` に格納）。
+
+### 主な結論（重大 3 件・軽微 6 件・改善案 1 件）
+
+1. **[重大] A相電流検出線 `SPA`/`SNA` の異層分離・大乖離**: `SPA` が F.Cu（24.8mm）、`SNA` が B.Cu（32.3mm）と別層へ分離し、中心間距離が最大 **13.87mm**（中央値 5.62mm）。さらに `SNA` のみが `In2 VBUS` を 1.75mm（0.36mm²）跨ぎ、`B.Cu VBUS` と 0.30mm 距離で 7.8mm 並走しており、差動対称性が崩れています。
+2. **[重大] 5Mbps CAN-FD 線 `PA11(RX)`/`PA12(TX)` のリターン切れ目跨ぎ・`buckSW` 重なり・絶縁ギャップ食い込み**: `PA11`・`PA12` が `B.Cu` で `In2` の `+3V3`↔`VOID`↔`VBUS` 切れ目を跨ぎ、`PA12` は `In2 VOID` 上を 7.0mm 走行しつつ `F.Cu` の `buckSW (Net-(D3-K))` と **0.24mm²** 重なっています。また `PA11` と絶縁側 `CANH (JP1-A)` が `In1` 絶縁ギャップ（幅 3.80mm の `VOID`）上をそれぞれ 4.3mm / 4.7mm 走行しています。
+3. **[重大] C相電流検出線 `SPC`/`SNC` のループ面積 51.4mm²・`In2 VOID` 走行・`VBUS` 接近**: `SPC` が `In2` スリット (`VOID`) 上を **5.91mm** 走行、`SNC` が `In2 VBUS` を 2.02mm（0.40mm²）跨ぎ・`B.Cu VBUS` と **0.15mm** で 4.0mm 並走しています。
+4. **軽微 6 件・改善案 1 件**: B相検出線下の `In2 GND` 島（30.0mm²）の 1 本ビア片持ち構造、`GND_ISO` 島（`D6.3`/`C44.2`/`C41.2`/`C43.2`）のビア不足、ゲート線 `GH-SH` ループ面積・`In2 VOID` 跨ぎ・`R44-49` 4 ビア化／DRC コートヤード重なり、`SOC`-`SHC` (0.40mm) / `ISENSE_B`-`PA6` (0.19mm) 接近、`U2` デカップリング距離（3.4〜5.1mm）、SWCLK ダングリング 2 件・`U8`-`C48` 距離（5.0mm）。
+5. **問題なしと確認**: `U2` の PGND/AGND/EP（25 サーマルパッド）、`U3` 下の GND・デカップリング、16MHz 水晶 `Y1`、CSA 出力 RC フィルタ位置、完全孤立銅島（0 件）。
+
+=== CODEX DONE (exit 0) ===
+=== CODEX DONE (exit 0) model=gemini-4-neon-medium out=review/r1203/gem/log_gem_layout_signal.log ===

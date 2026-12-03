@@ -1,0 +1,124 @@
+** Drc report for pancake_cli.kicad_pcb **
+** Created on 2026-12-03T10:22:52 **
+** Report includes: Errors, Warnings **
+
+** Found 32 DRC violations **
+[courtyards_overlap]: Courtyards overlap
+    Rule: 基板の設定のコートヤードの制約; error
+    @(45.2000 mm, 34.2000 mm): Footprint R46
+    @(48.0000 mm, 32.4000 mm): Footprint D9
+[courtyards_overlap]: Courtyards overlap
+    Rule: 基板の設定のコートヤードの制約; error
+    @(45.2000 mm, 34.2000 mm): Footprint R46
+    @(46.6000 mm, 34.7750 mm): Footprint R49
+[courtyards_overlap]: Courtyards overlap
+    Rule: 基板の設定のコートヤードの制約; error
+    @(45.2000 mm, 34.2000 mm): Footprint R46
+    @(44.0000 mm, 33.4000 mm): Footprint R47
+[courtyards_overlap]: Courtyards overlap
+    Rule: 基板の設定のコートヤードの制約; error
+    @(30.6000 mm, 33.9000 mm): Footprint R45
+    @(31.5000 mm, 41.7000 mm): Footprint C1
+[courtyards_overlap]: Courtyards overlap
+    Rule: 基板の設定のコートヤードの制約; error
+    @(32.6000 mm, 31.0000 mm): Footprint R44
+    @(35.6000 mm, 32.7000 mm): Footprint D7
+[courtyards_overlap]: Courtyards overlap
+    Rule: 基板の設定のコートヤードの制約; error
+    @(48.0000 mm, 32.4000 mm): Footprint D9
+    @(46.6000 mm, 34.7750 mm): Footprint R49
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(60.8750 mm, 20.1250 mm): Track [Net-(J7-Pin_3)] on F.Cu, length 0.2475 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(63.7500 mm, 16.9450 mm): Track [Net-(J7-Pin_3)] on B.Cu, length 0.0050 mm
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(0.0000 mm, 68.5000 mm): Segment on Edge.Cuts
+    @(-8.8600 mm, 46.3400 mm): Segment of J1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(0.0000 mm, 68.5000 mm): Segment on Edge.Cuts
+    @(-8.8600 mm, 62.0600 mm): Segment of J1 on F.Silkscreen
+[lib_footprint_issues]: 現在の構成にはフットプリント ライブラリ 'pancake' が含まれていません
+    Local override; warning
+    @(4.5000 mm, 68.5000 mm): Footprint H3
+[lib_footprint_issues]: 現在の構成にはフットプリント ライブラリ 'pancake' が含まれていません
+    Local override; warning
+    @(26.5000 mm, 50.8000 mm): Footprint R11
+[lib_footprint_mismatch]: フットプリント 'R_0603_1608Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません
+    Local override; warning
+    @(45.2000 mm, 34.2000 mm): Footprint R46
+[lib_footprint_mismatch]: フットプリント 'R_0603_1608Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません
+    Local override; warning
+    @(30.6000 mm, 33.9000 mm): Footprint R45
+[lib_footprint_issues]: 現在の構成にはフットプリント ライブラリ 'pancake' が含まれていません
+    Local override; warning
+    @(40.2000 mm, 66.5000 mm): Footprint J3
+[lib_footprint_mismatch]: フットプリント 'R_0603_1608Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません
+    Local override; warning
+    @(32.6000 mm, 31.0000 mm): Footprint R44
+[lib_footprint_issues]: 現在の構成にはフットプリント ライブラリ 'pancake' が含まれていません
+    Local override; warning
+    @(87.5000 mm, 4.5000 mm): Footprint H2
+[lib_footprint_issues]: 現在の構成にはフットプリント ライブラリ 'pancake' が含まれていません
+    Local override; warning
+    @(87.5000 mm, 68.5000 mm): Footprint H4
+[lib_footprint_issues]: 現在の構成にはフットプリント ライブラリ 'pancake' が含まれていません
+    Local override; warning
+    @(63.3000 mm, 50.8000 mm): Footprint R15
+[lib_footprint_issues]: 現在の構成にはフットプリント ライブラリ 'pancake' が含まれていません
+    Local override; warning
+    @(4.5000 mm, 4.5000 mm): Footprint H1
+[lib_footprint_mismatch]: フットプリント 'Texas_RGZ0048A_VQFN-48-1EP_7x7mm_P0.5mm_EP5.15x5.15mm_ThermalVias' が、ライブラリ 'Package_DFN_QFN' のコピーと一致しません
+    Local override; warning
+    @(44.0500 mm, 24.0500 mm): Footprint U2
+[lib_footprint_issues]: 現在の構成にはフットプリント ライブラリ 'pancake' が含まれていません
+    Local override; warning
+    @(34.5000 mm, 50.8000 mm): Footprint R13
+[lib_footprint_mismatch]: フットプリント 'R_0603_1608Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません
+    Local override; warning
+    @(46.6000 mm, 34.7750 mm): Footprint R49
+[lib_footprint_issues]: 現在の構成にはフットプリント ライブラリ 'pancake' が含まれていません
+    Local override; warning
+    @(57.6000 mm, 66.5000 mm): Footprint J4
+[lib_footprint_mismatch]: フットプリント 'R_0603_1608Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません
+    Local override; warning
+    @(44.0000 mm, 33.4000 mm): Footprint R47
+[lib_footprint_mismatch]: フットプリント 'R_0603_1608Metric' が、ライブラリ 'Resistor_SMD' のコピーと一致しません
+    Local override; warning
+    @(56.2000 mm, 39.2200 mm): Footprint R48
+[lib_footprint_issues]: 現在の構成にはフットプリント ライブラリ 'pancake' が含まれていません
+    Local override; warning
+    @(8.5000 mm, 16.7000 mm): Footprint J8
+[lib_footprint_issues]: 現在の構成にはフットプリント ライブラリ 'pancake' が含まれていません
+    Local override; warning
+    @(7.6000 mm, 57.8000 mm): Footprint J1
+[lib_footprint_issues]: 現在の構成にはフットプリント ライブラリ 'pancake' が含まれていません
+    Local override; warning
+    @(8.5000 mm, 35.4000 mm): Footprint J9
+[lib_footprint_issues]: 現在の構成にはフットプリント ライブラリ 'pancake' が含まれていません
+    Local override; warning
+    @(20.8000 mm, 66.5000 mm): Footprint J2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(45.6400 mm, 31.4000 mm): Segment of D9 on F.Silkscreen
+    @(45.2000 mm, 33.3750 mm): Pad 1 [Net-(U2-GHB)] of R46 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(45.6400 mm, 33.4000 mm): Segment of D9 on F.Silkscreen
+    @(45.2000 mm, 33.3750 mm): Pad 1 [Net-(U2-GHB)] of R46 on F.Cu
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

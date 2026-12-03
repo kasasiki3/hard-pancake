@@ -1,0 +1,720 @@
+
+--- DRV8323R PAGE 31 ---
+8.3 Feature Description
+Table 8-1 lists the recommended values of the external components for the gate driver and the buck regulator.
+Table 8-1. DRV832x External Components
+COMPONENTS
+PIN 1
+PIN 2
+RECOMMENDED
+GATE DRIVER AND SENSE AMPLIFIER
+CVM1
+VM
+PGND
+X5R or X7R, 0.1µF, VM-rated capacitor
+CVM2
+VM
+PGND
+≥ 10µF, VM-rated capacitor
+CVCP
+VCP
+VM
+X5R or X7R, 25V, 1µF capacitor
+CSW
+CPH
+CPL
+X5R or X7R, 47nF, VM-rated capacitor
+CDVDD
+DVDD
+AGND
+X5R or X7R, 1µF, 6.3V capacitor
+RnFAULT
+VCC(1)
+nFAULT
+Pullup resistor
+RSDO
+VCC(1)
+SDO
+Pullup resistor
+RIDRIVE
+IDRIVE
+AGND or DVDD
+DRV832x hardware interface
+RVDS
+VDS
+AGND or DVDD
+DRV832x hardware interface
+RMODE
+MODE
+AGND or DVDD
+DRV832x hardware interface
+RGAIN
+GAIN
+AGND or DVDD
+DRV832x hardware interface
+CVREF
+VREF
+AGND or DGND
+X5R or X7R, 0.1μF, VREF-rated capacitor
+RASENSE
+SPA
+SNA and PGND
+Sense shunt resistor
+RBSENSE
+SPB
+SNB and PGND
+Sense shunt resistor
+RCSENSE
+SPC
+SNC and PGND
+Sense shunt resistor
+BUCK REGULATOR
+CVIN
+VIN
+BGND
+X5R or X7R, 1 to 10µF, VM-rated capacitor
+CBOOT
+SW
+CB
+X5R or X7R, 0.1µF, 16V capacitor
+DSW
+SW
+BGND
+Schottky diode
+LSW
+SW
+OUT(2)
+Output inductor
+COUT
+OUT(2)
+BGND
+X5R or X7R, OUT rated capacitor
+RFB1
+OUT(2)
+FB
+Resistor divider to set buck output voltage
+RFB2
+FB
+BGND
+(1)
+The VCC pin is not a pin on the DRV832x family of devices, but a VCC supply voltage pullup is required for the open-drain outputs, 
+nFAULT and SDO. These pins can also be pulled up to DVDD.
+(2)
+The OUT pin is not a pin on the DRV8320R and DRV8323R devices, but is the regulated output voltage of the buck regulator after the 
+output inductor.
+8.3.1 Three Phase Smart Gate Drivers
+The DRV832x family of devices integrates three, half-bridge gate drivers, each capable of driving high-side and 
+low-side N-channel power MOSFETs. A doubler charge pump provides the correct gate bias voltage to the 
+high-side MOSFETs across a wide operating voltage range in addition to providing 100% support of the duty 
+cycle. An internal linear regulator provides the gate bias voltage for the low-side MOSFETs. The half-bridge gate 
+drivers can be used in combination to drive a three-phase motor or separately to drive other types of loads.
+The DRV832x family of devices implements a Smart Gate Drive architecture which allows the user to 
+dynamically adjust the gate drive current without requiring external resistors to limit the gate current. Additionally, 
+this architecture provides a variety of protection features for the external MOSFETs including automatic dead 
+time insertion, prevention of parasitic dV/dt gate turnon, and gate fault detection.
+8.3.1.1 PWM Control Modes
+The DRV832x family of devices provides four different PWM control modes to support various commutation 
+and control methods. Texas Instruments does not recommend changing the MODE pin or PWM_MODE register 
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+31
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+--- DRV8323R PAGE 32 ---
+during operation of the power MOSFETs. Instead, set all INHx and INLx pins to logic low before changing the 
+MODE pin or PWM_MODE register.
+8.3.1.1.1 6x PWM Mode (PWM_MODE = 00b or MODE Pin Tied to AGND)
+In 6x PWM mode, each half-bridge supports three output states: low, high, or high-impedance (Hi-Z). The 
+corresponding INHx and INLx signals control the output state as listed in Table 8-2.
+Table 8-2. 6x PWM Mode Truth Table
+INLx
+INHx
+GLx
+GHx
+SHx
+0
+0
+L
+L
+Hi-Z
+0
+1
+L
+H
+H
+1
+0
+H
+L
+L
+1
+1
+L
+L
+Hi-Z
+8.3.1.1.2 3x PWM Mode (PWM_MODE = 01b or MODE Pin = 47kΩ to AGND)
+In 3x PWM mode, the INHx pin controls each half-bridge and supports two output states: low or high. The INLx 
+pin is used to put the half bridge in the Hi-Z state. If the Hi-Z state is not required, tie all INLx pins to logic high. 
+The corresponding INHx and INLx signals control the output state as listed in Table 8-3.
+Table 8-3. 3x PWM Mode Truth Table
+INLx
+INHx
+GLx
+GHx
+SHx
+0
+X
+L
+L
+Hi-Z
+1
+0
+H
+L
+L
+1
+1
+L
+H
+H
+8.3.1.1.3 1x PWM Mode (PWM_MODE = 10b or MODE Pin = Hi-Z)
+In 1x PWM mode, the DRV832x family of devices uses 6-step block commutation tables that are stored 
+internally. This feature allows for a three-phase BLDC motor to be controlled using one PWM sourced from 
+a simple controller. The PWM is applied on the INHA pin and determines the output frequency and duty cycle of 
+the half-bridges.
+The half-bridge output states are managed by the INLA, INHB, and INLB pins which are used as state logic 
+inputs. The state inputs can be controlled by an external controller or connected directly to the digital outputs 
+of the Hall effect sensor from the motor (INLA = HALL_A, INHB = HALL_B, INLB = HALL_C). The 1x PWM 
+mode usually operates with synchronous rectification (low-side MOSFET recirculation); however, the mode 
+can be configured to use asynchronous rectification (MOSFET body diode freewheeling) on SPI devices. This 
+configuration is set using the 1PWM_COM bit in the SPI registers.
+The INHC input controls the direction through the 6-step commutation table which is used to change the 
+direction of the motor when Hall effect sensors are directly controlling the state of the INLA, INHB, and INLB 
+inputs. Tie the INHC pin low if this feature is not required.
+The INLC input brakes the motor by turning off all high-side MOSFETs and turning on all low-side MOSFETs 
+when the INLC pin is pulled low. This brake is independent of the state of the other input pins. Tie the INLC pin 
+high if this feature is not required.
+Table 8-4. Synchronous 1x PWM Mode
+LOGIC AND HALL INPUTS
+GATE DRIVE OUTPUTS(1)
+STATE
+INHC = 0
+INHC = 1
+PHASE A
+PHASE B
+PHASE C
+DESCRIPTION
+INLA
+INHB
+INLB
+INLA
+INHB
+INLB
+GHA
+GLA
+GHB
+GLB
+GHC
+GLC
+Stop
+0
+0
+0
+0
+0
+0
+L
+L
+L
+L
+L
+L
+Stop
+Align
+1
+1
+1
+1
+1
+1
+PWM
+!PWM
+L
+H
+L
+H
+Align
+1
+1
+1
+0
+0
+0
+1
+L
+L
+PWM
+!PWM
+L
+H
+B → C
+2
+1
+0
+0
+0
+1
+1
+PWM
+!PWM
+L
+L
+L
+H
+A → C
+3
+1
+0
+1
+0
+1
+0
+PWM
+!PWM
+L
+H
+L
+L
+A → B
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+32
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+--- DRV8323R PAGE 46 ---
+GHx
+SHx
+GLx
+GND
+VDRAIN
+SNx
+SPx
+AV
+SOx
+0
+1
+CSA_FET = 0
+LS_REF = 0
+(SPI only)
+VM
++
+VDS
+Low-Side
+VDS Monitor
++
+VDS
+High-Side
+VDS Monitor
+10 k
+10 k
+10 k
+± 
+± 
+RSENSE
+Figure 8-32. Resistor Sense Configuration
+GHx
+SHx
+GLx
+GND
+VDRAIN
+SNx
+SPx
+AV
+SOx
+0
+1
+CSA_FET = 1
+LS_REF = X
+(SPI only)
+VM
++
+VDS
+Low-Side
+VDS Monitor
++
+VDS
+High-Side
+VDS Monitor
+10 k
+10 k
+10 k
+± 
+± 
+Figure 8-33. VDS Current Sense Mode
+When operating in MOSFET VDS current sense mode, the amplifier is enabled at the end of the tDRIVE time. 
+At this time, the amplifier input is connected to the SHx pin, and the SOx output is valid. When the low-side 
+MOSFET receives a signal to turn off the amplifier inputs, SPx and SNx, are shorted together internally.
+8.3.5 Step-Down Buck Regulator
+The DRV8320R and DRV8323R have an integrated buck regulator (LMR16006) to supply power for an external 
+controller or system voltage rail. The LMR16006 device is a 60V, 600mA, buck (step-down) regulator.
+The buck regulator has a very-low quiescent current during light loads to prolong battery life. The LMR16006 
+device improves performance during line and load transients by implementing a constant-frequency current-
+mode control scheme which requires less output capacitance and simplifies frequency compensation design. 
+The LMR16006 is the LMR16006X device version that uses a 0.7MHz switching frequency.
+The LMR16006 device decreases the external component count by integrating the bootstrap recharge diode. 
+The bias voltage for the integrated high-side MOSFET is supplied by a capacitor on the CB to SW pin. The 
+bootstrap capacitor voltage is monitored by a UVLO circuit and turns off the high-side MOSFET when the boot 
+voltage falls lower than a preset threshold.
+The LMR16006 device can operate at high duty cycles because of the boot UVLO and then refreshes the wimp 
+MOSFET. The output voltage can be stepped down to as low as the 0.8V reference. The internal soft-start 
+feature minimizes inrush currents.
+For additional details, a block diagram showing the wimp MOSFET, and design information refer to the 
+LMR16006 SIMPLE SWITCHER® 60 V 0.6 A Buck Regulators With High Efficiency Eco-mode datasheet.
+8.3.5.1 Fixed Frequency PWM Control
+The LMR16006 device has a fixed switching frequency and implements peak current-mode control. The output 
+voltage is compared through external resistors on the FB pin to an internal voltage reference by an error 
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+46
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+--- DRV8323R PAGE 47 ---
+amplifier which drives the internal COMP node. An internal oscillator initiates the turnon of the high-side power 
+switch. The error amplifier output is compared to the high-side power switch current. When the power switch 
+current reaches the level set by the internal COMP voltage, the power switch turns off. The internal COMP 
+node voltage increases and decreases as the output current increases and decreases. The device implements a 
+current limit by clamping the COMP node voltage to a maximum level.
+8.3.5.2 Bootstrap Voltage (CB)
+The LMR16006 device has an integrated bootstrap regulator, and requires a small ceramic capacitor between 
+the CB and SW pins to provide the gate drive voltage for the high-side MOSFET. The CB capacitor is refreshed 
+when the high-side MOSFET is off and the low-side diode conducts. To improve dropout, the LMR16006 device 
+is designed to operate at 100% duty cycle as long as the CB to SW pin voltage is greater than 3V. When the 
+voltage from the CB to SW pin drops to less than 3V, the high-side MOSFET turns off using a UVLO circuit which 
+lets the low-side diode conduct and refresh the charge on the CB capacitor. Because the supply current sourced 
+from the CB capacitor is low, the high-side MOSFET can stay on for more switching cycles than are required 
+to refresh the capacitor. Therefore, the effective duty cycle of the switching regulator is high. Attention must be 
+given in maximum duty-cycle applications with a light load. To make sure the SW pin can be pulled to ground 
+to refresh the CB capacitor, an internal circuit charges the CB capacitor when the load is light or the device is 
+working in dropout condition.
+8.3.5.3 Output Voltage Setting
+The output voltage is set using the feedback pin (FB) and a resistor divider connected to the output as shown 
+in Figure 9-1. The voltage of the feedback pin is 0.765V, so the ratio of the feedback resistors sets the output 
+voltage according to Equation 5.
+VO = 0.765 V × 1 + R1
+R2
+(5)
+Typically the starting value of R2 is from 1kΩ to 100kΩ. Use Equation 6 to calculate the value of R1.
+R1 = R2 ×
+VO
+0.765 V −1
+(6)
+8.3.5.4 Enable nSHDN and VIN Undervoltage Lockout
+The nSHDN pin of the LMR16006 device is an input that is tolerant of high voltages with an internal pullup 
+circuit. The device can be enabled even if the nSHDN pin is floating. The regulator can also be turned on using 
+1.23V or higher logic signals. If the use of a higher voltage is desired because of system or other constraints, a 
+100kΩ or larger value resistor is recommended between the applied voltage and the nSHDN pin to help protect 
+the device. When the nSHDN pin is pulled down to 0V, the device turns off and goes to the lowest shutdown 
+current mode. In shutdown mode the supply current decreases to approximately 1µA. If the shutdown function is 
+unused, the nSHDN pin can be tied to the VIN pin with a 100kΩ resistor. The maximum voltage to the nSHDN 
+pin should not exceed 60V. The LMR16006 device has an internal UVLO circuit to shut down the output if the 
+input voltage falls lower than a UVLO threshold level that is internally fixed. Shutting down the output in this 
+way makes sure the regulator is not latched into an unknown state during low input voltage conditions. The 
+regulator powers up when the input voltage exceeds the voltage level. If the UVLO voltage must be higher, use 
+the nSHDN pin to adjust the system UVLO by using external resistors.
+8.3.5.5 Current Limit
+The LMR16006 device implements current-mode control which uses the internal COMP voltage to turn off the 
+high-side MOSFET on a cycle-by-cycle basis. Each cycle, the switch current and internal COMP voltage are 
+compared. When the peak switch current intersects the COMP voltage, the high-side switch turns off. During 
+overcurrent conditions that pull the output voltage low, the error amplifier responds by driving the COMP node 
+high, increasing the switch current. The error amplifier output is clamped internally causing it to function as a 
+switch current limit.
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+47
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+--- DRV8323R PAGE 48 ---
+8.3.5.6 Overvoltage Transient Protection
+The LMR16006 device incorporates an overvoltage transient protection (OVTP) circuit to minimize voltage 
+overshoot when recovering from output fault conditions or strong unloaded transients on power supply designs 
+with low-value output capacitance. For example, when the power supply output is overloaded, the error amplifier 
+compares the actual output voltage to the internal reference voltage. If the voltage of the FB pin is lower than 
+the internal reference voltage for a considerable time, the output of the error amplifier responds by clamping the 
+error amplifier output to a high voltage, therefore requesting the maximum output current. When the condition 
+clears, the regulator output rises and the error amplifier output transitions to the steady-state duty cycle. In 
+some applications, the output voltage of the power supply can respond faster than the error amplifier output can 
+respond which can result in output overshoot. The OVTP feature minimizes the output overshoot when using a 
+low-value output capacitor by implementing a circuit to compare the FB pin voltage to the OVTP threshold which 
+is 108% of the internal voltage reference. If the FB pin voltage is greater than the OVTP threshold, the high-side 
+MOSFET is disabled preventing current from flowing to the output and minimizing output overshoot. When the 
+FB voltage drops lower than the OVTP threshold, the high-side MOSFET can turn on at the next clock cycle.
+8.3.5.7 Thermal Shutdown
+The device implements an internal thermal shutdown to help protect the device if the junction temperature 
+exceeds 170°C (typical). The thermal shutdown forces the device to stop switching when the junction 
+temperature exceeds the thermal trip threshold. When the junction temperature decreases to less than 160°C 
+(typical), the device reinitiates the power-up sequence.
+8.3.6 Gate Driver Protective Circuits
+The DRV832x family of devices is protected against VM undervoltage, charge pump undervoltage, MOSFET 
+VDS overcurrent, gate driver shorts, and overtemperature events.
+Table 8-7. Fault Action and Response (SPI Devices)
+FAULT
+CONDITION
+CONFIGURATION
+REPORT
+GATE DRIVER
+LOGIC
+RECOVERY
+VM undervoltage
+(UVLO)
+VVM < VUVLO
+—
+nFAULT
+Hi-Z
+Disabled
+Automatic:
+VVM > VUVLO
+Charge pump 
+undervoltage
+(CPUV)
+VVCP < VCPUV
+DIS_CPUV = 0b
+nFAULT
+Hi-Z
+Active
+Automatic:
+VVCP > VCPUV
+DIS_CPUV = 1b
+None
+Active
+Active
+VDS overcurrent
+(VDS_OCP)
+VDS > VVDS_OCP
+OCP_MODE = 00b
+nFAULT
+Hi-Z
+Active
+Latched:
+CLR_FLT, ENABLE Pulse
+OCP_MODE = 01b
+nFAULT
+Hi-Z
+Active
+Retry:
+tRETRY
+OCP_MODE = 10b
+nFAULT
+Active
+Active
+No action
+OCP_MODE = 11b
+None
+Active
+Active
+No action
+VSENSE 
+overcurrent
+(SEN_OCP)
+VSP > VSEN_OCP
+OCP_MODE = 00b
+nFAULT
+Hi-Z
+Active
+Latched:
+CLR_FLT, ENABLE Pulse
+OCP_MODE = 01b
+nFAULT
+Hi-Z
+Active
+Retry:
+tRETRY
+OCP_MODE = 10b
+nFAULT
+Active
+Active
+No action
+OCP_MODE = 11b or 
+DIS_SEN = 1b
+None
+Active
+Active
+No action
+Gate driver fault
+(GDF)
+Gate voltage stuck after tDRIVE
+DIS_GDF = 0b
+nFAULT
+Hi-Z
+Active
+Latched:
+CLR_FLT, ENABLE Pulse
+DIS_GDF = 1b
+None
+Active
+Active
+No action
+Thermal warning
+(OTW)
+TJ > TOTW
+OTW_REP = 0b
+None
+Active
+Active
+No action
+OTW_REP = 1b
+nFAULT
+Active
+Active
+Automatic:
+TJ < TOTW – THYS
+Thermal 
+shutdown
+(OTSD)
+TJ > TOTSD
+—
+nFAULT
+Hi-Z
+Active
+Automatic:
+TJ < TOTSD – THYS
+8.3.6.1 VM Supply Undervoltage Lockout (UVLO)
+If at any time the input supply voltage on the VM pin falls lower than the VUVLO threshold, all of the external 
+MOSFETs are disabled, the charge pump is disabled, and the nFAULT pin is driven low. The FAULT and 
+VM_UVLO bits are also latched high in the registers on SPI devices. Normal operation starts again (gate driver 
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+48
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+--- DRV8323R PAGE 49 ---
+operation and the nFAULT pin is released) when the VM undervoltage condition clears. The VM_UVLO bit stays 
+set until cleared through the CLR_FLT bit or an ENABLE pin reset pulse (tRST).
+8.3.6.2 VCP Charge Pump Undervoltage Lockout (CPUV)
+If at any time the voltage on the VCP pin (charge pump) falls lower than the VCPUV threshold voltage of the 
+charge pump, all of the external MOSFETs are disabled and the nFAULT pin is driven low. The FAULT and 
+CPUV bits are also latched high in the registers on SPI devices. Normal operation starts again (gate driver 
+operation and the nFAULT pin is released) when the VCP undervoltage condition clears. The CPUV bit stays set 
+until cleared through the CLR_FLT bit or an ENABLE pin reset pulse (tRST). Setting the DIS_CPUV bit high on 
+the SPI devices disables this protection feature. On hardware interface devices, the CPUV protection is always 
+enabled.
+8.3.6.3 MOSFET VDS Overcurrent Protection (VDS_OCP)
+A MOSFET overcurrent event is sensed by monitoring the VDS voltage drop across the external MOSFET 
+RDS(on). If the voltage across an enabled MOSFET exceeds the VVDS_OCP threshold for longer than the tOCP_DEG 
+deglitch time, a VDS_OCP event is recognized and action is done according to the OCP_MODE bit. On 
+hardware interface devices, the VVDS_OCP threshold is set with the VDS pin, the tOCP_DEG is fixed at 4µs, and 
+the OCP_MODE bit is configured for 4ms automatic retry but can be disabled by tying the VDS pin to DVDD. 
+On SPI devices, the VVDS_OCP threshold is set through the VDS_LVL SPI register, the tOCP_DEG is set through 
+the OCP_DEG SPI register, and the OCP_MODE bit can operate in four different modes: VDS latched shutdown, 
+VDS automatic retry, VDS report only, and VDS disabled.
+8.3.6.3.1 VDS Latched Shutdown (OCP_MODE = 00b)
+After a VDS_OCP event in this mode, all external MOSFETs are disabled and the nFAULT pin is driven low. 
+When the external MOSFETs are disabled in this way, the driver automatically uses a lower setting for the gate 
+drive current instead of the programmed IDRIVE setting. This setting lets any large current that may be present 
+to be switched off slowly to minimize any inductive kickback caused by parasitic inductance in the system. 
+The FAULT, VDS_OCP, and corresponding MOSFET OCP bits are latched high in the SPI registers. Normal 
+operation starts again (gate driver operation and the nFAULT pin is released) when the VDS_OCP condition 
+clears and a clear faults command is issued either through the CLR_FLT bit or an ENABLE reset pulse (tRST).
+8.3.6.3.2 VDS Automatic Retry (OCP_MODE = 01b)
+After a VDS_OCP event in this mode, all the external MOSFETs are disabled and the nFAULT pin is driven 
+low. When the external MOSFETs are disabled in this way, the driver automatically uses a lower setting for 
+the gate drive current instead of the programmed IDRIVE setting. This setting lets any large current that may 
+be present to be switched off slowly to minimize any inductive kickback caused by parasitic inductance in the 
+system. The FAULT, VDS_OCP, and corresponding MOSFET OCP bits are latched high in the SPI registers. 
+Normal operation starts again automatically (gate driver operation and the nFAULT pin is released) after the 
+tRETRY time elapses. The FAULT, VDS_OCP, and MOSFET OCP bits stay latched until the tRETRY period expires.
+8.3.6.3.3 VDS Report Only (OCP_MODE = 10b)
+No protective action occurs after a VDS_OCP event in this mode. The overcurrent event is reported by driving 
+the nFAULT pin low and latching the FAULT, VDS_OCP, and corresponding MOSFET OCP bits high in the SPI 
+registers. The gate drivers continue to operate as usual. The external controller must manage the overcurrent 
+condition by acting appropriately. The reporting clears (nFAULT pin is released) when the VDS_OCP condition 
+clears and a clear faults command is issued either through the CLR_FLT bit or an ENABLE reset pulse (tRST).
+8.3.6.3.4 VDS Disabled (OCP_MODE = 11b)
+No action or reporting occurs after a VDS_OCP event in this mode.
+8.3.6.4 VSENSE Overcurrent Protection (SEN_OCP)
+Half-bridge overcurrent is also monitored by sensing the voltage drop across the external current sense resistor 
+with the SP pin. If at any time the voltage on the SP input of the CSA exceeds the VSEN_OCP threshold for 
+longer than the tOCP_DEG deglitch time, a SEN_OCP event is recognized and action is done according to the 
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+49
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+--- DRV8323R PAGE 50 ---
+OCP_MODE bit. On hardware interface devices, the VSENSE threshold is fixed at 1V, tOCP_DEG is fixed at 4µs, 
+and the OCP_MODE for VSENSE is fixed for 4ms automatic retry. On SPI devices, the VSENSE threshold is set 
+through the SEN_LVL SPI register, the tOCP_DEG is set through the OCP_DEG SPI register, and the OCP_MODE 
+bit can operate in four different modes: VSENSE latched shutdown, VSENSE automatic retry, VSENSE report only, 
+and VSENSE disabled.
+8.3.6.4.1 VSENSE Latched Shutdown (OCP_MODE = 00b)
+After a SEN_OCP event in this mode, all the external MOSFETs are disabled and the nFAULT pin is driven low. 
+The FAULT and SEN_OCP bits are latched high in the SPI registers. Normal operation starts again (gate driver 
+operation and the nFAULT pin is released) when the SEN_OCP condition clears and a clear faults command is 
+issued either through the CLR_FLT bit or an ENABLE reset pulse (tRST).
+8.3.6.4.2 VSENSE Automatic Retry (OCP_MODE = 01b)
+After a SEN_OCP event in this mode, all the external MOSFETs are disabled and the nFAULT pin is driven 
+low. The FAULT, SEN_OCP, and corresponding sense OCP bits are latched high in the SPI registers. Normal 
+operation starts again automatically (gate driver operation and the nFAULT pin is released) after the tRETRY time 
+elapses. The FAULT, SEN_OCP, and sense OCP bits stay latched until the tRETRY period expires.
+8.3.6.4.3 VSENSE Report Only (OCP_MODE = 10b)
+No protective action occurs after a SEN_OCP event in this mode. The overcurrent event is reported by driving 
+the nFAULT pin low and latching the FAULT and SEN_OCP bits high in the SPI registers. The gate drivers 
+continue to operate. The external controller manages the overcurrent condition by acting appropriately. The 
+reporting clears (nFAULT released) when the SEN_OCP condition clears and a clear faults command is issued 
+either through the CLR_FLT bit or an ENABLE reset pulse (tRST).
+8.3.6.4.4 VSENSE Disabled (OCP_MODE = 11b or DIS_SEN = 1b)
+No action occurs after a SEN_OCP event in this mode. The SEN_OCP bit can be disabled independently of the 
+VDS_OCP bit by using the DIS_SEN SPI register.
+8.3.6.5 Gate Driver Fault (GDF)
+The GHx and GLx pins are monitored such that if the voltage on the external MOSFET gate does not increase 
+or decrease after the tDRIVE time, a gate driver fault is detected. This fault may be encountered if the GHx or 
+GLx pins are shorted to the PGND, SHx, or VM pins. Additionally, a gate driver fault may be encountered if the 
+selected IDRIVE setting is not sufficient to turn on the external MOSFET within the tDRIVE period. After a gate 
+drive fault is detected, all external MOSFETs are disabled and the nFAULT pin driven low. In addition, the FAULT, 
+GDF, and corresponding VGS bits are latched high in the SPI registers. Normal operation starts again (gate 
+driver operation and the nFAULT pin is released) when the gate driver fault condition clears and a clear faults 
+command is issued either through the CLR_FLT bit or an ENABLE reset pulse (tRST). On SPI devices, setting the 
+DIS_GDF bit high disables this protection feature.
+Gate driver faults can indicate that the selected IDRIVE or tDRIVE settings are too low to slew the external 
+MOSFET in the desired time. Increasing either the IDRIVE or tDRIVE setting can resolve gate driver faults in these 
+cases. Alternatively, if a gate-to-source short occurs on the external MOSFET, a gate driver fault is reported 
+because of the MOSFET gate not turning on.
+8.3.6.6 Thermal Warning (OTP) (SPI only)
+If the die temperature exceeds the trip point of the thermal warning (TOTW), the OTW bit is set in the registers of 
+SPI devices. The device performs no additional action and continues to function. When the die temperature falls 
+lower than the hysteresis point of the thermal warning, the OTW bit clears automatically. The OTW bit can also 
+be configured to report on the nFAULT pin by setting the OTW_REP bit to 1 through the SPI registers.
+8.3.6.7 Thermal Shutdown (OTSD)
+If the die temperature exceeds the trip point of the thermal shutdown limit (TOTSD), all the external MOSFETs are 
+disabled, the charge pump is shut down, and the nFAULT pin is driven low. In addition, the FAULT and TSD bits 
+are latched high. Normal operation starts again (gate driver operation and the nFAULT pin is released) when the 
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+50
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R

@@ -1,0 +1,21 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1203\work_gem_power_stage\run_gate\verify_qg.cir
+Start Time: Thu Dec  3 12:19:51 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+WARNING: Node g is floating.
+
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.042 seconds.
+Total iterations: 7054
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1203\work_gem_power_stage\run_gate\verify_qg.cir
+
+t_45: V(g)=4.5 AT 2.48357300707e-05
+t_10: V(g)=10 AT 5.10842501756e-05
+t_pl1: V(d)=47 AT 1.29888022829e-05
+t_pl2: V(d)=1.5 AT 1.74015030549e-05

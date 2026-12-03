@@ -1,0 +1,22 @@
+設計査読（機械・組立・手はんだ・試作立ち上げ担当）を完了し、成果物を [findings_gem_mech.md](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/review/r1203/findings_gem_mech.md) に出力しました。
+
+### 主な指摘（重大 4 件・軽微 3 件・改善案 1 件）
+
+1. **【重大】裏面ヒートシンクの熱計算前提と実基板 THT 足・Q7・裏面 TP の矛盾**  
+   [thermal_fast.py](file:///C:/Users/naota/Documents/hard%20pancakes%20motor%20driver/固いパンケーキ/sim/thermal_fast.py#L63-L64) の放熱板前提（70×25mm・`x=8..68, y=51..71`）は `J1` (XT60) および `J2〜J4` (モーターパッド) の THT 足と干渉する。安全な貼付帯 `y=50..62mm`（約 51×12mm）では面積が約 1/3 かつ逆接保護 `Q7` を覆えず、さらに裏面ゲート TP 6 点（`TP1,2,4,5,7,8`）が塞がれる。
+2. **【重大】手はんだモーターパッド（J2〜J4）と極小 SMD の近接・4 層ベタ直結**  
+   `J2〜J4`（4 層 `FULL` 直結）の `0.65〜0.83mm` 隣に `D10`（SOD-123）・`TH1〜TH3`（0603 NTC）があり、太いモーター線の手はんだ時に破損・ブリッジリスクが高い。
+3. **【重大】GND テストポイント（TP19・TP20）のワニ口不可と Step 5「U2 ピン直当て」の危険性**  
+   `TP19・TP20` は穴なし Ø1.0mm 平パッドでクリップを挟めない。また Step 5 の 30〜40A 波形測定対象である `U2`（0.5mm ピッチ VQFN-48）近傍に GND テストポイントがなく（最寄り露出 GND は 6.8mm 離れた 0402 抵抗 `R10.2`）、手持ち直当てはショート焼損リスクが高い。
+4. **【重大】J8（上側 RJ45）と U10（L78M05）の近接**  
+   `J8` シールド固定パッドと `U10` タブ（`GND_ISO`）の間が `0.42mm`（本体間 `0.60mm`）で、手はんだブリッジ・物理干渉の恐れがある。
+5. **【軽微】** ゲート抵抗 `R44〜R49` 周辺の DRC コートヤード重なり 6 件・パッド間最小 `0.225mm`（`R46`–`D9`）・シルク被り、裏面シルクの古い定格表記 `OUT: 50A pk / 6A cont`、および表裏シルクのパッド・外形被り（`IB`, `IC`, `VCP`, `C14`, `TERM ON = bus end`, 裏面 `4-5:12V 7-8:GND`）。
+6. **【改善案】** `J1`（XT60PW-M）前側樹脂固定爪スロット（アニュラーリング 0.15mm、基板端 0.60mm）の NPTH 化。
+
+基板外形・取付穴（H1〜H4）・コネクタ向き・RJ45 ピン 1 と JP1〜JP4 シルク整合・裏面ビアテンティング・シルク文字サイズは問題なしを確認しました。
+
+=== CODEX DONE (exit 0) ===
+`git status` にて、`review/r1203/findings_gem_mech.md` と `review/r1203/work_gem_mech/` 以外のファイルへ変更を行っていないことを確認済みです。
+
+=== CODEX DONE (exit 0) ===
+=== CODEX DONE (exit 0) model=gemini-4-neon-medium out=review/r1203/gem/log_gem_mech.log ===

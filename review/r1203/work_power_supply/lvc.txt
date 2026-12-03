@@ -1,0 +1,806 @@
+
+=====PAGE 1=====
+UTD Semiconductor Co.,Limited
+Jan.2025
+1 of 14
+www.umw-ic.com
+UMW SN74LVC1G17
+1.Description
+2.Features
+Tiny SC70-5, SOT23-5 and 
+DFN6-1.0mm*1.5mm Packages
+Source/Sink 24mA at 3.0V
+Chip Complexity: FETs = 20
+Designed for 1.65V to 5.5V VCC Operation
+These Devices are Pb−Free, Halogen Free/BFR 
+ Free and are RoHS Compliant
+The UMW SN74LVC1G17 is a single 
+Non−inverting Schmitt Trigger Buffer 
+in three tiny footprint packages.
+3.Pinning information
+SOT23-5/SC70-5
+DFN6
+Figure1. Pinouts (Top View)
+1
+2
+3
+1
+2
+3
+6
+5
+4
+5
+4
+NC
+INA
+GND
+NC
+INA
+GND
+VCC
+OUTY
+VCC
+NC
+OUTY
+
+=====PAGE 2=====
+2 of 14
+UTD Semiconductor Co.,Limited
+Jan.2025
+www.umw-ic.com
+UMW SN74LVC1G17
+SC70-5/ SOT23-5
+4.Pin Function
+1
+2
+3
+4
+5
+NC
+INA
+GND
+OUT
+VCC
+Function
+Pin
+1
+2
+3
+4
+5
+6
+NC
+INA
+GND
+OUT
+NC
+VCC
+Function
+Pin
+DFN6
+
+=====PAGE 3=====
+UTD Semiconductor Co.,Limited
+Jan.2025
+3 of 14
+5.Block Diagram
+Figure2. Logic Symbol
+www.umw-ic.com
+UMW SN74LVC1G17
+A
+L
+H
+Input
+Y
+L
+H
+Output
+Function Table
+INA
+OUTY
+
+=====PAGE 4=====
+4 of 14
+UTD Semiconductor Co.,Limited
+Jan.2025
+6.Absolute Maximum Ratings
+DC Supply Voltage
+DC Input Voltage
+DC Output Voltage Output in Higher or Low State (Note 1)
+DC Input Diode Current VI<GND
+DC Output Diode Current VO<GND, VO>VCC
+DC Output Sink Current
+DC Supply Current per Supply Pin
+Storage Temperature Range
+Lead Temperature, 1 mm from Case for 10 Seconds
+Junction Temperature Under Bias
+Thermal Resistance
+Power Dissipation in Still Air at 85°C
+Moisture Sensitivity
+Flammability Rating Oxygen Index:28 to 34
+ESD Classification Human
+Latchup Performance Above VCC and Below GND at 125°C (Note 5)
+SC70-5 (Note 1)
+SOT23-5
+DFN6
+SC70-5
+SOT23-5
+DFN6
+Body Model (Note 2)
+Machine Model (Note3)
+Charged Device Model (Note 4)
+Symbol
+Units
+Value
+Parameter
+VCC
+VI
+VO
+IIK
+IOK
+IO
+ICC
+TSTG
+TL
+TJ
+θJA
+PD
+MSL
+FR
+ESD
+ILatchup 
+V
+V
+V
+mA
+mA
+mA
+mA
+°C
+°C
+°C
+°C/W
+°C/W
+°C/W
+mW
+mW
+mW
+V
+V
+V
+mA
+−0.5 to 7
+−0.5≤VI≤7
+−0.5 to VCC + 0.5
+-50
+±50
+±50
+±100
+-65 to 150
+260
+150
+435
+300
+450
+150
+200
+130
+Level 1
+UL94V−0@0.12in
+2000
+200
+N/A
+±100
+www.umw-ic.com
+UMW SN74LVC1G17
+
+=====PAGE 5=====
+UTD Semiconductor Co.,Limited
+Jan.2025
+5 of 14
+Symbol
+VIN
+TA
+VOUT
+0
+VCC
+V
+VCC
+Min
+1.65
+1.5
+0
+-40
+Max
+5.5
+5.5
+5.5
+125
+DC Supply Voltage Operating
+Date Retention
+DC Input Voltage
+DC Output Voltage (High or Low State) 
+(SOT−353/ SOT-23-5L /SOT−553 Packages)
+Operating Temperature Range
+Unit
+Parameter
+V
+V
+V
+°C
+7.Recommended Operating Conditions
+www.umw-ic.com
+UMW SN74LVC1G17
+Stresses exceeding those listed in the Maximum Ratings table may damage the device. If any of these limits are exceeded, 
+device functionality should not be assumed, damage may occur and reliability may be affected.
+1. IO absolute maximum rating must be observed.
+2. Tested to EIA/JESD22—A114—A, rated to EIA/JESD22—A114—B.
+3. Tested to EIA/JESD22—A115—A, rated to EIA/JESD22—A115—A.
+4. Tested to JESD22—C101—A.
+5. Tested to EIA/JESD78.
+
+=====PAGE 6=====
+6 of 14
+UTD Semiconductor Co.,Limited
+Jan.2025
+8.Electrical Characteristics
+DC Electrical Characteristics
+TA=25°C
+−40°C≤TA≤125°C
+VCC(V)
+Min
+Typ
+1.65
+2.3
+3
+4.5
+5.5
+1.65
+2.3
+3
+4.5
+5.5
+1.65
+2.3
+3
+4.5
+5.5
+1.65 to 5.5
+1.65
+2.3
+2.7
+3
+3
+4.5
+Forward Input 
+Threshold Voltage
+Negative Input 
+Threshold Voltage
+High−Level Output 
+Voltage VIN=VIL
+Lagging (VT+ - VT-)
+Symbol
+Units
+Parameter
+Condition
+VT+
+VT-
+ΔVT
+VOH
+V
+V
+V
+V
+Max
+Min
+Max
+0.76
+1.08
+1.48
+2.19
+2.65
+0.35
+0.56
+0.89
+1.51
+1.88
+0.36
+0.45
+0.51
+0.58
+0.69
+0.76
+1.08
+1.48
+2.19
+2.65
+0.35
+0.56
+0.89
+1.51
+1.88
+0.36
+0.45
+0.51
+0.58
+0.69
+1.13
+1.56
+1.92
+2.74
+3.33
+0.59
+0.88
+1.2
+1.97
+2.4
+0.64
+0.78
+0.83
+0.93
+1.04
+1.13
+1.56
+1.92
+2.74
+3.33
+0.59
+0.88
+1.2
+1.97
+2.4
+0.64
+0.78
+0.83
+0.93
+1.04
+www.umw-ic.com
+UMW SN74LVC1G17
+VCC-0.1
+1.29
+1.9
+2.2
+2.4
+2.3
+3.8
+VCC
+1.52
+2.1
+2.4
+2.7
+2.5
+4
+IOH=−100μA
+IOH=−3mA
+IOH=−8mA
+IOH=−12mA
+IOH=−16mA
+IOH=−24mA
+IOH=−32mA
+VCC-0.1
+1.29
+1.9
+2.2
+2.4
+2.3
+3.8
+
+=====PAGE 7=====
+www.umw-ic.com
+UMW SN74LVC1G17
+UTD Semiconductor Co.,Limited
+Jan.2025
+7 of 14
+Product parametric performance is indicated in the Electrical Characteristics for the listed test conditions, unless otherwise noted. 
+Product performance may not be indicated by the Electrical Characteristics if operated under different conditions.
+TA=25°C
+−40°C≤TA≤125°C
+VCC(V)
+Min
+Typ
+1.65 to 5.5
+1.65
+2.3
+2.7
+3
+3
+4.5
+0 to 5.5
+0
+5.5
+0.0
+0.08
+0.2
+0.22
+0.28
+0.38
+0.42
+±0.1
+Input Leakage Current
+Power Off 
+Leakage Current
+Quiescent Supply 
+Current
+Low−Level Output 
+Voltage VIN=VIH
+IOH=100μA
+IOL=3mA
+IOL=8mA
+IOL=12mA
+IOL=16mA
+IOL=24mA
+IOL=32mA
+VIN=5.5V or GND
+VIN=5.5V or 
+VOUT=5.5V
+VIN=5.5V or
+GND
+Symbol
+Units
+Parameter
+Condition
+IOFF
+ICC
+VOL
+IIN
+V
+µA
+Max
+Min
+Max
+0.1
+0.24
+0.3
+0.4
+0.4
+0.55
+0.55
+1
+1
+10
+10
+0.1
+0.24
+0.3
+0.4
+0.4
+0.55
+0.55
+±1
+
+=====PAGE 8=====
+8 of 14
+UTD Semiconductor Co.,Limited
+Jan.2025
+www.umw-ic.com
+UMW SN74LVC1G17
+9.AC Electrical Characteristics
+TA=25°C
+−55°C≤TA≤125°C
+VCC(V)
+Min
+Typ
+2
+2
+0.2
+0.8
+1.2
+0.5
+0.8
+1.65
+1.8
+2.5±0.2
+3.3±0.3
+3.3±0.3
+5.0±0.5
+5.0±0.5
+5.3
+4.4
+3.5
+2.1
+2.9
+1.8
+2.4
+Propagation Delay
+(Figure 3 and 4)
+RL=1MΩ, CL=15pF
+RL=500Ω, CL=15pF
+RL=1MΩ, CL=15pF
+RL=500Ω, CL=50pF
+Symbol
+Units
+Parameter
+Condition
+tPLH,tPHL
+ns
+Max
+Min
+Max
+2
+2
+0.8
+0.5
+1.5
+0.5
+0.8
+11.4
+9.5
+6.5
+4.5
+5.5
+3.9
+4.3
+12
+10
+7
+4.7
+5.2
+4.1
+4.5
+Notes 6:
+CPD is defined as the value of the internal equivalent capacitance which is calculated from the operating current consumption 
+without load. Average operating current can be obtained by the equation: ICC(OPR)=CPD*VCC*fin+ICC*CPD is used to determine the 
+no−load dynamic power consumption; PD=CPD*VCC2*fin+ICC*VCC*Fig.
+10.Capacitance Characteristics
+Symbol
+Condition
+Typ
+Units
+Parameter
+Input Capacitance
+Power Dissipation Capacitance (6)
+>2.5
+9
+11
+VCC=5.5V, VI= 0V or VCC
+10MHz,VCC=3.3V, VI=0V or VCC
+10MHz,VCC=5.5V, VI=0V or VCC
+pF
+pF
+pF(Note6)
+CIN
+CPD
+
+=====PAGE 9=====
+www.umw-ic.com
+UMW SN74LVC1G17
+UTD Semiconductor Co.,Limited
+Jan.2025
+9 of 14
+Figure 3. Switch Waveform
+Figure4. Test Circuit
+
+=====PAGE 10=====
+10 of 14
+UTD Semiconductor Co.,Limited
+Jan.2025
+www.umw-ic.com
+UMW SN74LVC1G17
+11.1 SC70-5 Package Outline Dimensions
+D
+e1
+e
+E1
+θ
+L
+E
+c
+A1
+A2 A
+L1
+b
+0.20
+DIMENSIONS (mm are the original dimensions)
+Min
+Max
+0.00
+0.90
+0.15
+0.08
+1.80
+1.15
+2.15
+0.65
+0.26
+1.10
+0.90
+0.10
+1.00
+0.35
+0.15
+2.25
+1.35
+2.45
+TYP
+0.46
+1.40
+1.20
+Symbol
+A
+A1
+A2
+b
+c
+D
+E
+E1
+e
+e1
+L
+7°
+REF.
+θ
+
+=====PAGE 11=====
+11.2 SOT23-5 Package Outline Dimensions
+D
+b
+E
+E1
+e
+e1
+θ
+0.2
+L
+c
+A2
+A
+A1
+DIMENSIONS (mm are the original dimensions)
+Min
+Max
+1.050
+0.000
+1.050
+0.300
+0.100
+2.820
+3.020
+1.500
+0.950
+1.800
+0°
+1.250
+0.100
+1.150
+0.500
+0.200
+1.700
+BSC
+2.650
+2.950
+0.600
+0.300
+2.000
+8°
+Symbol
+A
+A1
+A2
+b
+c
+D
+E1
+E
+e
+e1
+L
+θ
+www.umw-ic.com
+UMW SN74LVC1G17
+UTD Semiconductor Co.,Limited
+Jan.2025
+11 of 14
+
+=====PAGE 12=====
+12 of 14
+UTD Semiconductor Co.,Limited
+Jan.2025
+www.umw-ic.com
+UMW SN74LVC1G17
+11.3 DFN6 Package Outline Dimensions
+E
+A3
+D
+A
+A1
+H
+L1
+e
+b
+L
+DIMENSIONS (mm are the original dimensions)
+Min
+Max
+0.10
+0.15
+0.90
+0.25
+1.10
+1.40
+0.30
+0.50
+0
+0.05
+0.60
+REF
+1.60
+0.40
+0.60
+0.10
+REF
+0.40
+0.35
+0.45
+Symbol
+A
+A1
+A3
+b
+D
+E
+e
+H
+L
+L1
+
+=====PAGE 13=====
+www.umw-ic.com
+UMW SN74LVC1G17
+UTD Semiconductor Co.,Limited
+Jan.2025
+13 of 14
+12.Ordering information
+Package
+Base QTY 
+Delivery Mode
+Marking
+Order Code
+UMW SN74LVC1G17DBVR
+UMW SN74LVC1G17DCKR
+UMW SN74LVC1G17DRYR
+UMW SN74LVC1G17DSFR
+C17J
+C75
+C7
+C7
+SOT23-5
+SC70-5
+DFN6(1*1.5)
+DFN-6(1*1)
+3000
+3000
+5000
+10000
+Tape and reel
+Tape and reel
+Tape and reel
+Tape and reel
+yww: Batch Code
+C17J
+UMW yww
+
+=====PAGE 14=====
+UMW reserves the right to make changes to all products, specifications. Customers should obtain the latest version 
+of product documentation and verify the completeness and currency of the information before placing an order.
+This document and any actions by UMW do not grant any intellectual property rights, whether express or implied, 
+by estoppel or otherwise. The product names and marks mentioned herein may be trademarks of their respective 
+owners.
+When reselling, applying, or exporting, please comply with export control laws and regulations of China, the United 
+States, the United Kingdom, the European Union, and other relevant countries, regions, and international 
+organizations.
+Unless explicitly stated in writing, UMW products are not intended for use in medical, life-saving, or life-sustaining 
+applications, nor for any other applications where product failure could result in personal injury or death. If customers 
+use or sell the product for such applications without explicit authorization, they assume all associated risks.
+When applying our products, please do not exceed the maximum rated values, as this may affect the reliability of the 
+entire system. Under certain conditions, any semiconductor product may experience faults or failures. Buyers are 
+responsible for adhering to safety standards and implementing safety measures during system design, prototyping, 
+and manufacturing when using our products to prevent potential failure risks that could lead to personal injury or 
+property damage.
+13.Disclaimer
+14 of 14
+UTD Semiconductor Co.,Limited
+Jan.2025
+www.umw-ic.com
+UMW SN74LVC1G17

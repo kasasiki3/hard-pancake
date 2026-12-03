@@ -1,0 +1,43 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1203\work_gem_power_stage\run_gate\g_cur_4.7_0.57_B_125_40_1.cir
+Start Time: Thu Dec  3 12:19:52 2026
+Options:reltol=1e-3 abstol=1e-6 vntol=1e-4 cshunt=1e-15
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+abstol = 1e-06
+volttol = 0.0001
+Early termination of direct N-R iteration.
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+Total elapsed time: 77.089 seconds.
+Total iterations: 122799
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1203\work_gem_power_stage\run_gate\g_cur_4.7_0.57_B_125_40_1.cir
+
+sp_min: MIN(V(t_U2_SP,t_U2_GND))=-0.544341742992 FROM 1e-06 TO 1.2e-05
+sp_max: MAX(V(t_U2_SP,t_U2_GND))=0.584305882454 FROM 1e-06 TO 1.2e-05
+sn_min: MIN(V(t_U2_SN,t_U2_GND))=-0.542836658657 FROM 1e-06 TO 1.2e-05
+sn_max: MAX(V(t_U2_SN,t_U2_GND))=0.64460670948 FROM 1e-06 TO 1.2e-05
+gl_min: MIN(V(gl00,t_U2_GND))=-0.726070433855 FROM 1e-06 TO 1.2e-05
+gl_max: MAX(V(gl00,t_U2_GND))=10.6123140263 FROM 1e-06 TO 1.2e-05
+sh_min: MIN(V(t_U2_SH,t_U2_GND))=-4.23568439484 FROM 1e-06 TO 1.2e-05
+sh_max: MAX(V(t_U2_SH,t_U2_GND))=28.6094363332 FROM 1e-06 TO 1.2e-05
+spsn_min: MIN(V(t_U2_SP,t_U2_SN))=-0.943623781204 FROM 1e-06 TO 1.2e-05
+spsn_max: MAX(V(t_U2_SP,t_U2_SN))=0.745029779151 FROM 1e-06 TO 1.2e-05
+t_sp_lt3v_ns: INTEG(if(V(t_U2_SP,t_U2_GND)<-3.0, 1e9, 0))=0 FROM 1e-06 TO 1.2e-05
+vdsl_pk: MAX(V(dli,sli))=38.0256481171 FROM 1e-06 TO 1.2e-05
+vdsh_pk: MAX(V(dhi,shi))=30.5169053078 FROM 1e-06 TO 1.2e-05
+ghs_min: MIN(V(gh0,t_U2_SH))=-0.786573410034 FROM 1e-06 TO 1.2e-05
+glb: MAX(V(gli,sli))=0.244804047048 FROM 3e-06 TO 4.5e-06
+ghb: MAX(V(ghi,shi))=0.00354444980621 FROM 9e-06 TO 1.05e-05
+t_on_90: V(ghi,shi)=9.0 AT 3.60154649661e-06
+t_off_10: V(ghi,shi)=1.0 AT 7.33114414836e-06
+pl: INTEG(Id(M1)*V(dhi,shi)+Id(M2)*V(dli,sli))=0.000190159435558 FROM 1e-06 TO 1.2e-05

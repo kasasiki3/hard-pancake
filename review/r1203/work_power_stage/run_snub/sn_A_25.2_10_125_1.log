@@ -1,0 +1,44 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1203\work_power_stage\run_snub\sn_A_25.2_10_125_1.cir
+Start Time: Thu Dec  3 11:04:30 2026
+Options:reltol=1e-3 abstol=1e-6 vntol=1e-4 cshunt=1e-15
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+abstol = 1e-06
+volttol = 0.0001
+WARNING: Node g1 is floating.
+
+Early termination of direct N-R iteration.
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+Total elapsed time: 361.893 seconds.
+Total iterations: 122739
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1203\work_power_stage\run_snub\sn_A_25.2_10_125_1.cir
+
+sp_min: MIN(V(t_U2_SP,t_U2_GND))=-0.409159123898 FROM 1e-06 TO 1.2e-05
+sp_max: MAX(V(t_U2_SP,t_U2_GND))=0.286264643073 FROM 1e-06 TO 1.2e-05
+sn_min: MIN(V(t_U2_SN,t_U2_GND))=-0.158182172687 FROM 1e-06 TO 1.2e-05
+sn_max: MAX(V(t_U2_SN,t_U2_GND))=0.0949986577034 FROM 1e-06 TO 1.2e-05
+gl_min: MIN(V(gl00,t_U2_GND))=-0.26419534348 FROM 1e-06 TO 1.2e-05
+gl_max: MAX(V(gl00,t_U2_GND))=10.8063460141 FROM 1e-06 TO 1.2e-05
+sh_min: MIN(V(t_U2_SH,t_U2_GND))=-1.86836257938 FROM 1e-06 TO 1.2e-05
+sh_max: MAX(V(t_U2_SH,t_U2_GND))=26.6300883982 FROM 1e-06 TO 1.2e-05
+spsn_min: MIN(V(t_U2_SP,t_U2_SN))=-0.395839229226 FROM 1e-06 TO 1.2e-05
+spsn_max: MAX(V(t_U2_SP,t_U2_SN))=0.284838028252 FROM 1e-06 TO 1.2e-05
+t_sp_lt3v_ns: INTEG(if(V(t_U2_SP,t_U2_GND)<-3.0, 1e9, 0))=0 FROM 1e-06 TO 1.2e-05
+vdsl_pk: MAX(V(dli,sli))=26.1465489864 FROM 1e-06 TO 1.2e-05
+vdsh_pk: MAX(V(dhi,shi))=27.4899120331 FROM 1e-06 TO 1.2e-05
+e_sn1: INTEG(I(Rsn1)*I(Rsn1)*2.2)=5.03410808904e-07 FROM 1e-06 TO 1.2e-05
+e_sn2: INTEG(I(Rsn2)*I(Rsn2)*2.2)=5.14722246785e-07 FROM 1e-06 TO 1.2e-05
+ipk1: MAX(abs(I(Rsn1)))=3.96290969849 FROM 1e-06 TO 1.2e-05
+ipk2: MAX(abs(I(Rsn2)))=4.41263914108 FROM 1e-06 TO 1.2e-05
+e_fet: INTEG(Id(M1)*V(dhi,shi)+Id(M2)*V(dli,sli))=3.22550056917e-05 FROM 1e-06 TO 1.2e-05

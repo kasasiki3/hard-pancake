@@ -1,0 +1,146 @@
+NTMFS5C628NL
+www.onsemi.com
+2
+ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise specified)
+Parameter
+Symbol
+Test Condition
+Min
+Typ
+Max
+Unit
+OFF CHARACTERISTICS
+Drain−to−Source Breakdown Voltage
+V(BR)DSS
+VGS = 0 V, ID = 250 A
+60
+V
+Drain−to−Source Breakdown Voltage
+Temperature Coefficient
+V(BR)DSS/
+TJ
+26
+mV/°C
+Zero Gate Voltage Drain Current
+IDSS
+VGS = 0 V,
+VDS = 60 V
+TJ = 25 °C
+10
+A
+TJ = 125°C
+250
+Gate−to−Source Leakage Current
+IGSS
+VDS = 0 V, VGS = 20 V
+100
+nA
+ON CHARACTERISTICS (Note 4)
+Gate Threshold Voltage
+VGS(TH)
+VGS = VDS, ID = 135 A
+1.2
+2.0
+V
+Threshold Temperature Coefficient
+VGS(TH)/TJ
+−5.0
+mV/°C
+Drain−to−Source On Resistance
+RDS(on)
+VGS = 10 V
+ID = 50 A
+2.0
+2.4
+m
+VGS = 4.5 V
+ID = 50 A
+2.6
+3.3
+Forward Transconductance
+gFS
+VDS = 15 V, ID = 50 A
+110
+S
+CHARGES AND CAPACITANCES
+Input Capacitance
+CISS
+VGS = 0 V, f = 1 MHz, VDS = 25 V
+3600
+pF
+Output Capacitance
+COSS
+1700
+Reverse Transfer Capacitance
+CRSS
+28
+Total Gate Charge
+QG(TOT)
+VGS = 4.5 V, VDS = 48 V; ID = 50 A
+24
+nC
+Total Gate Charge
+QG(TOT)
+VGS = 10 V, VDS = 48 V; ID = 50 A
+52
+Threshold Gate Charge
+QG(TH)
+VGS = 4.5 V, VDS = 48 V; ID = 50 A
+6.0
+Gate−to−Source Charge
+QGS
+12
+Gate−to−Drain Charge
+QGD
+4.5
+Plateau Voltage
+VGP
+3.0
+V
+SWITCHING CHARACTERISTICS (Note 5)
+Turn−On Delay Time
+td(ON)
+VGS = 4.5 V, VDS = 30 V,
+ID = 50 A, RG = 2.5 
+15
+ns
+Rise Time
+tr
+150
+Turn−Off Delay Time
+td(OFF)
+28
+Fall Time
+tf
+70
+DRAIN−SOURCE DIODE CHARACTERISTICS
+Forward Diode Voltage
+VSD
+VGS = 0 V,
+IS = 50 A
+TJ = 25°C
+0.8
+1.2
+V
+TJ = 125°C
+0.75
+Reverse Recovery Time
+tRR
+VGS = 0 V, dIs/dt = 100 A/s,
+IS = 50 A
+55
+ns
+Charge Time
+ta
+28
+Discharge Time
+tb
+28
+Reverse Recovery Charge
+QRR
+60
+nC
+Product parametric performance is indicated in the Electrical Characteristics for the listed test conditions, unless otherwise noted. Product
+performance may not be indicated by the Electrical Characteristics if operated under different conditions.
+4. Pulse Test: pulse width  300 s, duty cycle  2%.
+5. Switching characteristics are independent of operating junction temperatures.

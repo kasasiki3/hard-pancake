@@ -1,0 +1,39 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1203\work_power_stage\run\id_75k_4.7_0.57_A_25_50_-1.cir
+Start Time: Thu Dec  3 10:51:54 2026
+Options:reltol=1e-3 abstol=1e-6 vntol=1e-4 cshunt=1e-15
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+abstol = 1e-06
+volttol = 0.0001
+Early termination of direct N-R iteration.
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+Total elapsed time: 4.662 seconds.
+Total iterations: 122090
+
+Files loaded:
+C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1203\work_power_stage\run\id_75k_4.7_0.57_A_25_50_-1.cir
+
+sp_min: MIN(V(t_U2_SP,t_U2_GND))=-0.962035447359 FROM 1e-06 TO 1.2e-05
+sp_max: MAX(V(t_U2_SP,t_U2_GND))=0.955007895827 FROM 1e-06 TO 1.2e-05
+sn_min: MIN(V(t_U2_SN,t_U2_GND))=-0.415616512299 FROM 1e-06 TO 1.2e-05
+sn_max: MAX(V(t_U2_SN,t_U2_GND))=0.30695605278 FROM 1e-06 TO 1.2e-05
+gl_min: MIN(V(gl00,t_U2_GND))=-0.39098623395 FROM 1e-06 TO 1.2e-05
+gl_max: MAX(V(gl00,t_U2_GND))=10.8350332007 FROM 1e-06 TO 1.2e-05
+sh_min: MIN(V(t_U2_SH,t_U2_GND))=-2.73159231246 FROM 1e-06 TO 1.2e-05
+sh_max: MAX(V(t_U2_SH,t_U2_GND))=30.3435633481 FROM 1e-06 TO 1.2e-05
+spsn_min: MIN(V(t_U2_SP,t_U2_SN))=-0.719341546297 FROM 1e-06 TO 1.2e-05
+spsn_max: MAX(V(t_U2_SP,t_U2_SN))=0.731728427112 FROM 1e-06 TO 1.2e-05
+t_sp_lt3v_ns: INTEG(if(V(t_U2_SP,t_U2_GND)<-3.0, 1e9, 0))=0 FROM 1e-06 TO 1.2e-05
+vdsl_pk: MAX(V(dli,sli))=33.1889266968 FROM 1e-06 TO 1.2e-05
+vdsh_pk: MAX(V(dhi,shi))=38.3074827194 FROM 1e-06 TO 1.2e-05
+ghs_min: MIN(V(gh0,t_U2_SH))=-1.10133516788 FROM 1e-06 TO 1.2e-05
+glb: MAX(V(gli,sli))=0.0398379380931 FROM 3e-06 TO 4.5e-06
+ghb: MAX(V(ghi,shi))=0.0508098602295 FROM 9e-06 TO 1.05e-05
+pl: INTEG(Id(M1)*V(dhi,shi)+Id(M2)*V(dli,sli))=0.000268955005507 FROM 1e-06 TO 1.2e-05

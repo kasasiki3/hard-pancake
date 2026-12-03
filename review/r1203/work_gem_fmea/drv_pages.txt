@@ -1,0 +1,1078 @@
+
+--- DRV8323R PAGE 12 ---
+7 Specifications
+7.1 Absolute Maximum Ratings
+at TA = –40°C to +125°C (unless otherwise noted)(1)
+MIN
+MAX
+UNIT
+GATE DRIVER
+Power supply pin voltage (VM)
+–0.3
+65
+V
+Voltage differential between ground pins (AGND, BGND, DGND, PGND)
+–0.3
+0.3
+V
+MOSFET drain sense pin voltage (VDRAIN)
+–0.3
+65
+V
+Charge pump pin voltage (CPH, VCP)
+–0.3
+VVM + 15.5
+V
+Continuous charge pump negative-switching pin voltage (CPL)
+–0.3
+VVM + 1
+V
+Transient 1-us charge pump negative-switching pin voltage (CPL)
+–1
+V
+Internal logic regulator pin voltage (DVDD)
+–0.3
+3.8
+V
+Digital pin voltage (CAL, ENABLE, GAIN, IDRIVE, INHx, INLx, MODE, nFAULT, nSCS, 
+SCLK, SDI, SDO, VDS)
+–0.3
+5.75
+V
+Continuous high-side gate driver output pin voltage (GHx)
+–5(2)
+VVCP +
+1
+V
+Transient 200ns high-side gate driver output pin voltage (GHx)
+–7
+VVCP +
+1
+V
+High-side gate driver output pin voltage with respect to SHx (GHx)
+–1.6
+18
+V
+Continuous high-side source pin voltage (SHx)
+–5(2)
+VVM + 5
+V
+Transient 200ns high-side source pin voltage (SHx)
+–7
+VVM + 7
+V
+Transient 1-us high-side source pin voltage (SHx)
+VVCP - 2
+V
+Continuous low-side gate driver output pin voltage (GLx)
+–0.5
+18
+V
+Transient 200ns low-side gate driver output pin voltage (GLx)
+–1.5
+V
+Gate driver output pin source current (GHx, GLx)
+Internally limited
+A
+Gate driver output pin sink current (GHx, GLx)
+Internally limited
+A
+Continuous voltage at low-side source pin (SLx) and current sense amplifier input pin 
+(SPx, SNx)
+–1
+1
+V
+Transient 200ns voltage at low-side source pin (SLx) and current sense amplifier input pin 
+(SPx, SNx)
+–3
+3
+V
+Current sense amplifier power supply input and reference pin voltage (VREF)
+–0.3
+5.75
+V
+Current sense amplifier output pin voltage (SOx)
+–0.3
+VVREF + 0.3
+V
+BUCK REGULATOR
+Power supply pin voltage (VIN)
+–0.3
+65
+V
+Shutdown control pin voltage (nSHDN)
+–0.3
+VVIN
+V
+Voltage feedback pin voltage (FB)
+–0.3
+7
+V
+Bootstrap pin voltage with respect to SW (CB)
+–0.3
+7
+V
+Switching node pin voltage (SW)
+–0.3
+VVIN
+V
+Switching node pin voltage less than 30ns transients (SW)
+–2
+VVIN
+V
+DRV832x
+Operating junction temperature, TJ
+–40
+150
+°C
+Storage temperature, Tstg
+–65
+150
+°C
+(1)
+Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress 
+ratings only, which do not imply functional operation of the device at these or any other conditions beyond those indicated under 
+Recommended Operating Conditions. Exposure to absolute-maximum-rated conditions for extended periods may affect device 
+reliability.
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+12
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+--- DRV8323R PAGE 13 ---
+(2)
+Continuous high-side gate driver output pin (GHx) and high-side source pin voltage (SHx) should be limited to –2V minimum for an 
+absolute maximum of 65V on VM or VDRAIN. At 60V and lower, the full specification of –5V continuous on GHx and SHx is allowable.
+7.2 ESD Ratings
+VALUE
+UNIT
+V(ESD)
+Electrostatic 
+discharge
+Human-body model (HBM), per ANSI/ESDA/JEDEC JS-001(1)
+±3000
+V
+Charged-device model (CDM), per JEDEC specification JESD22-C101(2)
+±1000
+(1)
+JEDEC document JEP155 states that 500V HBM allows safe manufacturing with a standard ESD control process. Pins listed as 
+±2000V may actually have higher performance.
+(2)
+JEDEC document JEP157 states that 250V CDM allows safe manufacturing with a standard ESD control process. Pins listed as 
+±500V may actually have higher performance.
+7.3 Recommended Operating Conditions
+at TA = –40°C to +125°C (unless otherwise noted)
+MIN
+MAX
+UNIT
+GATE DRIVER
+VVM
+Power supply voltage (VM)
+6
+60
+V
+VI
+Input voltage (CAL, ENABLE, GAIN, IDRIVE, INHx, INLx, MODE, nSCS, 
+SCLK, SDI, VDS)
+0
+5.5
+V
+fPWM
+Applied PWM signal (INHx, INLx)
+0
+200(1)
+kHz
+IGATE_HS
+High-side average gate drive current (GHx)
+0
+25(1)
+mA
+IGATE_LS
+Low-side average gate drive current (GLx)
+0
+25(1)
+mA
+IDVDD
+External load current (DVDD)
+0
+30(1)
+mA
+VVREF
+Current sense amplifier power supply input and reference (VREF)
+3
+5.5
+V
+ISO
+Current sense amplifier output current (SOx)
+0
+5
+mA
+VOD
+Open drain pin pullup voltage (nFAULT, SDO)
+0
+5.5
+V
+IOD
+Open drain pin output current (nFAULT, SDO)
+0
+5
+mA
+BUCK REGULATOR
+VVIN
+Power supply voltage (VIN)
+4
+60
+V
+VnSHDN
+Shutdown control input voltage (nSHDN)
+0
+60
+V
+DRV832x
+TA
+Operating ambient temperature
+–40
+125
+°C
+(1)
+Power dissipation and thermal limits must be observed
+7.4 Thermal Information
+THERMAL METRIC(1)
+DRV832x
+UNIT
+RTV 
+(WQFN)
+RHA 
+(VQFN)
+RTA 
+(WQFN)
+RGZ 
+(VQFN)
+32 PINS
+40 PINS
+40 PINS
+48 PINS
+RθJA
+Junction-to-ambient thermal resistance
+32.9
+30.1
+32.1
+26.6
+°C/W
+RθJC(top)
+Junction-to-case (top) thermal resistance
+15.8
+16.7
+11
+13.9
+°C/W
+RθJB
+Junction-to-board thermal resistance
+6.8
+9.9
+7.1
+9.2
+°C/W
+ψJT
+Junction-to-top characterization parameter
+0.2
+0.5
+0.1
+0.3
+°C/W
+ψJB
+Junction-to-board characterization parameter
+6.8
+9.9
+7.1
+9.1
+°C/W
+RθJC(bot)
+Junction-to-case (bottom) thermal resistance
+2.1
+2.2
+2.1
+2
+°C/W
+(1)
+For more information about traditional and new thermal metrics, see the Semiconductor and IC Package Thermal Metrics application 
+report.
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+13
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+--- DRV8323R PAGE 18 ---
+7.5 Electrical Characteristics (continued)
+at TA = –40°C to +125°C, VVM = 6 to 60V (unless otherwise noted)
+PARAMETER
+TEST CONDITIONS
+MIN
+TYP
+MAX
+UNIT
+tOCP_DEG
+VDS and VSENSE 
+overcurrent deglitch 
+time
+SPI Device
+OCP_DEG = 00b
+2
+µs
+OCP_DEG = 01b
+4
+OCP_DEG = 10b
+6
+OCP_DEG = 11b
+8
+H/W Device
+4
+VSEN_OCP
+VSENSE overcurrent 
+trip voltage
+SPI Device
+SEN_LVL = 00b
+0.25
+V
+SEN_LVL = 01b
+0.5
+SEN_LVL = 10b
+0.75
+SEN_LVL = 11b
+1
+H/W Device
+1
+tRETRY
+Overcurrent retry 
+time
+SPI Device
+TRETRY = 0b
+4
+ms
+TRETRY = 1b
+50
+μs
+H/W Device
+4
+ms
+TOTW (1)
+Thermal warning temperature
+Die temperature, TJ
+130
+150
+165
+°C
+TOTSD (1)
+Thermal shutdown temperature
+Die temperature, TJ
+150
+170
+185
+°C
+THYS (1)
+Thermal hysteresis
+Die temperature, TJ
+20
+°C
+BUCK REGULATOR SUPPLY (VIN)
+InSHDN
+Shutdown supply current
+VnSHDN = 0V
+1
+3
+µA
+IQ
+Operating quiescent current
+VVIN = 12V, no load; not switching
+28
+µA
+VVIN_UVLO
+VIN undervoltage lockout 
+threshold
+VIN Rising
+4
+V
+VIN Falling
+3
+BUCK REGULATOR SHUTDOWN (nSHDN)
+VnSHDN_TH
+Rising nSHDN threshold
+1.05
+1.25
+1.38
+V
+InSHDN
+Input current
+VnSHDN = 2.3V
+–4.2
+µA
+VnSHDN = 0.9V
+–1
+InSHDN_HYS
+Hysteresis current
+–3
+µA
+BUCK REGULATOR HIGH-SIDE MOSFET
+RDS_ON
+MOSFET on resistance
+VVIN = 12V, VCB to VSW = 5.8V, TA = 25°C
+900
+mΩ
+BUCK REGULATOR VOLTAGE REFERENCE (FB)
+VFB
+Feedback voltage
+0.747
+0.765
+0.782
+V
+BUCK REGULATOR CURRENT LIMIT
+ILIMIT
+Peak current limit
+VVIN = 12V, TA = 25°C
+1200
+mA
+1700
+BUCK REGULATOR SWITCHING (SW)
+fSW
+Switching frequency
+595
+700
+805
+kHz
+DMAX
+Maximum duty cycle
+96%
+BUCK REGULATOR THERMAL SHUTDOWN
+TSHDN (1)
+Thermal shutdown threshold
+170
+°C
+THYS (1)
+Thermal shutdown hysteresis
+10
+°C
+(1)
+Specified by design and characterization data
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+18
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+--- DRV8323R PAGE 19 ---
+7.6 SPI Timing Requirements
+at TA = –40°C to +125°C, VVM = 6 to 60V (unless otherwise noted) (1) 
+MIN
+NOM
+MAX
+UNIT
+SPI (nSCS, SCLK, SDI, SDO)
+tREADY
+SPI ready after enable
+VM > UVLO, ENABLE = 3.3V
+1
+ms
+tCLK
+SCLK minimum period
+100
+ns
+tCLKH
+SCLK minimum high time
+50
+ns
+tCLKL
+SCLK minimum low time
+50
+ns
+tSU_SDI
+SDI input data setup time
+20
+ns
+tH_SDI
+SDI input data hold time
+30
+ns
+tD_SDO
+SDO output data delay time
+SCLK high to SDO valid
+30
+ns
+tSU_nSCS
+nSCS input setup time
+50
+ns
+tH_nSCS
+nSCS input hold time
+50
+ns
+tHI_nSCS
+nSCS minimum high time before active low
+400
+ns
+tDIS_nSCS
+nSCS disable time
+nSCS high to SDO high impedance
+10
+ns
+(1)
+Specified by design and characterization data
+tHI_nSCS
+tSU_nSCS
+tCLK
+tCLKH
+tCLKL
+MSB
+LSB
+tH_SDI
+tSU_SDI
+Z
+Z
+MSB
+LSB
+tH_nSCS
+tDIS_nSCS
+X
+X
+tD_SDO
+nSCS
+SCLK
+SDI
+SDO
+Figure 7-1. SPI Slave Mode Timing Diagram
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+19
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+--- DRV8323R PAGE 30 ---
+Gate Driver
+Gate Driver
+Gate Driver
+Fault Output
+Digital 
+Core
+Control
+Inputs
+Protection
+Smart Gate 
+Drive
+SPI
+Output
+Offset
+Bias
+Buck Regulator
+(LMR16006X)
+Power
+VCP
+Charge 
+Pump
+DVDD 
+Linear 
+Regulator
+VGLS
+Linear 
+Regulator
+GHA
+HS
+VCP
+SHA
+GLA
+LS
+VGLS
+VM
+GHB
+HS
+VCP
+SHB
+GLB
+LS
+VGLS
+VM
+GHC
+HS
+VCP
+SHC
+GLC
+LS
+VGLS
+VM
+nFAULT
+VDRAIN
+INHA
+INLA
+INHB
+INLB
+INHC
+INLC
+ENABLE
+SDI
+SDO
+SCLK
+nSCS
+AV
+AV
+AV
+RSEN
+RSEN
+RSEN
+SPC
+SNC
+SPB
+SNB
+SPA
+SNA
+VIN
+nSHDN
+BGND
+CIN
+CB
+SW
+FB
+600 mA
+DOUT
+LOUT
+SOC
+SOB
+SOA
+VREF
+0.1 …F
+CAL
+VIN
+VM
+0.1 …F
+VM
+VCP
+1 …F
+>10 …F
+CPH
+CPL
+47 nF
+VGLS
+DGND
+DVDD
+AGND
+1 …F
+30 mA
+PGND
+Copyright © 2017, Texas Instruments Incorporated
+RPU
+VCC
+RFB1
+COUT
+0.1 µF
+RFB2
+RPU
+VCC
+VCC
+Figure 8-8. Block Diagram for DRV8323RS
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+30
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+--- DRV8323R PAGE 31 ---
+8.3 Feature Description
+Table 8-1 lists the recommended values of the external components for the gate driver and the buck regulator.
+Table 8-1. DRV832x External Components
+COMPONENTS
+PIN 1
+PIN 2
+RECOMMENDED
+GATE DRIVER AND SENSE AMPLIFIER
+CVM1
+VM
+PGND
+X5R or X7R, 0.1µF, VM-rated capacitor
+CVM2
+VM
+PGND
+≥ 10µF, VM-rated capacitor
+CVCP
+VCP
+VM
+X5R or X7R, 25V, 1µF capacitor
+CSW
+CPH
+CPL
+X5R or X7R, 47nF, VM-rated capacitor
+CDVDD
+DVDD
+AGND
+X5R or X7R, 1µF, 6.3V capacitor
+RnFAULT
+VCC(1)
+nFAULT
+Pullup resistor
+RSDO
+VCC(1)
+SDO
+Pullup resistor
+RIDRIVE
+IDRIVE
+AGND or DVDD
+DRV832x hardware interface
+RVDS
+VDS
+AGND or DVDD
+DRV832x hardware interface
+RMODE
+MODE
+AGND or DVDD
+DRV832x hardware interface
+RGAIN
+GAIN
+AGND or DVDD
+DRV832x hardware interface
+CVREF
+VREF
+AGND or DGND
+X5R or X7R, 0.1μF, VREF-rated capacitor
+RASENSE
+SPA
+SNA and PGND
+Sense shunt resistor
+RBSENSE
+SPB
+SNB and PGND
+Sense shunt resistor
+RCSENSE
+SPC
+SNC and PGND
+Sense shunt resistor
+BUCK REGULATOR
+CVIN
+VIN
+BGND
+X5R or X7R, 1 to 10µF, VM-rated capacitor
+CBOOT
+SW
+CB
+X5R or X7R, 0.1µF, 16V capacitor
+DSW
+SW
+BGND
+Schottky diode
+LSW
+SW
+OUT(2)
+Output inductor
+COUT
+OUT(2)
+BGND
+X5R or X7R, OUT rated capacitor
+RFB1
+OUT(2)
+FB
+Resistor divider to set buck output voltage
+RFB2
+FB
+BGND
+(1)
+The VCC pin is not a pin on the DRV832x family of devices, but a VCC supply voltage pullup is required for the open-drain outputs, 
+nFAULT and SDO. These pins can also be pulled up to DVDD.
+(2)
+The OUT pin is not a pin on the DRV8320R and DRV8323R devices, but is the regulated output voltage of the buck regulator after the 
+output inductor.
+8.3.1 Three Phase Smart Gate Drivers
+The DRV832x family of devices integrates three, half-bridge gate drivers, each capable of driving high-side and 
+low-side N-channel power MOSFETs. A doubler charge pump provides the correct gate bias voltage to the 
+high-side MOSFETs across a wide operating voltage range in addition to providing 100% support of the duty 
+cycle. An internal linear regulator provides the gate bias voltage for the low-side MOSFETs. The half-bridge gate 
+drivers can be used in combination to drive a three-phase motor or separately to drive other types of loads.
+The DRV832x family of devices implements a Smart Gate Drive architecture which allows the user to 
+dynamically adjust the gate drive current without requiring external resistors to limit the gate current. Additionally, 
+this architecture provides a variety of protection features for the external MOSFETs including automatic dead 
+time insertion, prevention of parasitic dV/dt gate turnon, and gate fault detection.
+8.3.1.1 PWM Control Modes
+The DRV832x family of devices provides four different PWM control modes to support various commutation 
+and control methods. Texas Instruments does not recommend changing the MODE pin or PWM_MODE register 
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+31
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+--- DRV8323R PAGE 41 ---
+Figure 8-23 shows the structure of the four level input pins, MODE and GAIN, on hardware interface devices. 
+The input can be set with an external resistor.
+Independent
+MODE
+40 V/V
+GAIN
+1x PWM
+20V/V
+3x PWM
+10 V/V
+6x PWM
+5 V/V
++
+±
++
+±
++
+±
+DVDD
+VI4
+STATE
+Tied to DVDD
+RESISTANCE
+VI3
+Hi-Z (>500 kŸWR
+AGND) 
+VI2
+47 NŸ“5% 
+to AGND  
+VI1
+Tied to AGND
+DVDD
+50 k
+84 k
+Figure 8-23. Four Level Input Pin Structure
+Figure 8-24 shows the structure of the seven level input pins, IDRIVE and VDS, on hardware interface devices. 
+The input can be set with an external resistor.
+1/2 A
+IDRIVE
+Disabled
+VDS
+570/1140 mA
+1.88 V
+260/520 mA
+1.13 V
+120/240 mA
+0.60 V
++
+±
++
+±
++
+±
+DVDD
+VI7
+STATE
+Tied to DVDD
+RESISTANCE
+VI6
+18 k± 5% 
+to DVDD
+VI5
+75 k± 5% 
+to DVDD
+VI4
+Hi-Z (>500 kŸ
+to AGND) 
+DVDD
+VI3
+75 k± 5% 
+to AGND
+VI2
+18 NŸ“5% 
+to AGND  
+VI1
+Tied to AGND
++
+±
++
+±
++
+±
+60/120 mA
+0.26 V
+30/60 mA
+0.13 V
+10/20 mA
+0.06 V
+73 k
+73 k
+Figure 8-24. Seven Level Input Pin Structure
+Figure 8-25 shows the structure of the open-drain output pins, nFAULT and SDO. The open-drain output 
+requires an external pullup resistor to function correctly.
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+41
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+--- DRV8323R PAGE 42 ---
+DVDD
+Active
+OUTPUT
+No Fault
+STATE
+Inactive
+STATUS
+Fault
+Active
+Inactive
+RPU
+Figure 8-25. Open-Drain Output Pin Structure
+8.3.4 Low-Side Current Sense Amplifiers (DRV8323 and DRV8323R Only)
+The DRV8323 and DRV8323R integrate three, high-performance low-side current sense amplifiers for current 
+measurements using low-side shunt resistors in the external half-bridges. Low-side current measurements are 
+commonly used to implement overcurrent protection, external torque control, or brushless DC commutation with 
+the external controller. All three amplifiers can be used to sense the current in each of the half-bridge legs or 
+one amplifier can be used to sense the sum of the half-bridge legs. The current sense amplifiers include features 
+such as programmable gain, offset calibration, unidirectional and bidirectional support, and a voltage reference 
+pin (VREF). If any of the three current sense amplifiers are not being used, they can be tied off by shorting the 
+o connect the SPx or SNx pin to the SNx pin to the SPx pin and leaving the SOx pin unconnected. Remember t 
+low-side FET source, so that the overcurrent VDS monitor is still functional.
+8.3.4.1 Bidirectional Current Sense Operation
+The SOx pin on the DRV8323 and DRV8323R outputs an analog voltage equal to the voltage across the SPx 
+and SNx pins multiplied by the gain setting (GCSA). The gain setting is adjustable between four different levels
+(5V/V, 10V/V, 20V/V, and 40V/V). Use Equation 3 to calculate the current through the shunt resistor.
+I =
+VVREF
+2
+−VSOx
+GCSA × RSENSE
+(3)
+SPx
+SNx
+SOx
+VREF
+½
++
+–
++
+–
+I
+0.1 μF
+200k
+100k50k
+  
+400k
+
+10k
+10k
+200k
+100k
+50k
+
+400k
+	
+RSENSE
+VCC
+Figure 8-26. Bidirectional Current Sense Configuration
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+42
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+--- DRV8323R PAGE 43 ---
+SO (V)
+SP ± SN (V)
+VREF
+VVREF / 2
+VLINEAR
+Figure 8-27. Bidirectional Current Sense Output
+0 V
+VVREF / 2
+VSO(off)max
+VSO(off)min
+VREF
+VVREF ± 0.25 V
+0.25 V
+0 V
+±I × R
+I × R
+SO
+SP ± SN
+SO
+VOFF, 
+VDRIFT
+0.3 V
+±0.3 V
+VSO(range±)
+VSO(range+)
+SP
+SN
+R
+I
+AV
+Figure 8-28. Bidirectional Current Sense Regions
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+43
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+--- DRV8323R PAGE 44 ---
+8.3.4.2 Unidirectional Current Sense Operation (SPI only)
+On the DRV8323 and DRV8323R SPI devices, use the VREF_DIV bit to remove the VREF divider. In this case 
+the current sense amplifier operates unidirectionally and the SOx pin outputs an analog voltage equal to the 
+voltage across the SPx and SNx pins multiplied by the gain setting (GCSA). Use Equation 4 to calculate the 
+current through the shunt resistor.
+7I =
+VVREF −0.3 −VSOx
+GCSA × RSENSE
+(4)
+SPx
+SNx
+SOx
+VREF
++
+–
++
+–
+I
+0.1 μF
+200k  
+100k  
+50k
+    
+400k
+  
+10k
+10k
+200k  
+100k  
+50k  
+400k
+  
+RSENSE
+VCC
+Figure 8-29. Unidirectional Current-Sense Configuration
+SO (V)
+SP ± SN (V)
+VREF
+VVREF ± 0.3 V
+VLINEAR
+Figure 8-30. Unidirectional Current-Sense Output
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+44
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R

@@ -1,0 +1,965 @@
+
+================ PAGE 12 ================
+
+7 Specifications
+7.1 Absolute Maximum Ratings
+at TA = –40°C to +125°C (unless otherwise noted)(1)
+MIN
+MAX
+UNIT
+GATE DRIVER
+Power supply pin voltage (VM)
+–0.3
+65
+V
+Voltage differential between ground pins (AGND, BGND, DGND, PGND)
+–0.3
+0.3
+V
+MOSFET drain sense pin voltage (VDRAIN)
+–0.3
+65
+V
+Charge pump pin voltage (CPH, VCP)
+–0.3
+VVM + 15.5
+V
+Continuous charge pump negative-switching pin voltage (CPL)
+–0.3
+VVM + 1
+V
+Transient 1-us charge pump negative-switching pin voltage (CPL)
+–1
+V
+Internal logic regulator pin voltage (DVDD)
+–0.3
+3.8
+V
+Digital pin voltage (CAL, ENABLE, GAIN, IDRIVE, INHx, INLx, MODE, nFAULT, nSCS, 
+SCLK, SDI, SDO, VDS)
+–0.3
+5.75
+V
+Continuous high-side gate driver output pin voltage (GHx)
+–5(2)
+VVCP +
+1
+V
+Transient 200ns high-side gate driver output pin voltage (GHx)
+–7
+VVCP +
+1
+V
+High-side gate driver output pin voltage with respect to SHx (GHx)
+–1.6
+18
+V
+Continuous high-side source pin voltage (SHx)
+–5(2)
+VVM + 5
+V
+Transient 200ns high-side source pin voltage (SHx)
+–7
+VVM + 7
+V
+Transient 1-us high-side source pin voltage (SHx)
+VVCP - 2
+V
+Continuous low-side gate driver output pin voltage (GLx)
+–0.5
+18
+V
+Transient 200ns low-side gate driver output pin voltage (GLx)
+–1.5
+V
+Gate driver output pin source current (GHx, GLx)
+Internally limited
+A
+Gate driver output pin sink current (GHx, GLx)
+Internally limited
+A
+Continuous voltage at low-side source pin (SLx) and current sense amplifier input pin 
+(SPx, SNx)
+–1
+1
+V
+Transient 200ns voltage at low-side source pin (SLx) and current sense amplifier input pin 
+(SPx, SNx)
+–3
+3
+V
+Current sense amplifier power supply input and reference pin voltage (VREF)
+–0.3
+5.75
+V
+Current sense amplifier output pin voltage (SOx)
+–0.3
+VVREF + 0.3
+V
+BUCK REGULATOR
+Power supply pin voltage (VIN)
+–0.3
+65
+V
+Shutdown control pin voltage (nSHDN)
+–0.3
+VVIN
+V
+Voltage feedback pin voltage (FB)
+–0.3
+7
+V
+Bootstrap pin voltage with respect to SW (CB)
+–0.3
+7
+V
+Switching node pin voltage (SW)
+–0.3
+VVIN
+V
+Switching node pin voltage less than 30ns transients (SW)
+–2
+VVIN
+V
+DRV832x
+Operating junction temperature, TJ
+–40
+150
+°C
+Storage temperature, Tstg
+–65
+150
+°C
+(1)
+Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress 
+ratings only, which do not imply functional operation of the device at these or any other conditions beyond those indicated under 
+Recommended Operating Conditions. Exposure to absolute-maximum-rated conditions for extended periods may affect device 
+reliability.
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+12
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+================ PAGE 13 ================
+
+(2)
+Continuous high-side gate driver output pin (GHx) and high-side source pin voltage (SHx) should be limited to –2V minimum for an 
+absolute maximum of 65V on VM or VDRAIN. At 60V and lower, the full specification of –5V continuous on GHx and SHx is allowable.
+7.2 ESD Ratings
+VALUE
+UNIT
+V(ESD)
+Electrostatic 
+discharge
+Human-body model (HBM), per ANSI/ESDA/JEDEC JS-001(1)
+±3000
+V
+Charged-device model (CDM), per JEDEC specification JESD22-C101(2)
+±1000
+(1)
+JEDEC document JEP155 states that 500V HBM allows safe manufacturing with a standard ESD control process. Pins listed as 
+±2000V may actually have higher performance.
+(2)
+JEDEC document JEP157 states that 250V CDM allows safe manufacturing with a standard ESD control process. Pins listed as 
+±500V may actually have higher performance.
+7.3 Recommended Operating Conditions
+at TA = –40°C to +125°C (unless otherwise noted)
+MIN
+MAX
+UNIT
+GATE DRIVER
+VVM
+Power supply voltage (VM)
+6
+60
+V
+VI
+Input voltage (CAL, ENABLE, GAIN, IDRIVE, INHx, INLx, MODE, nSCS, 
+SCLK, SDI, VDS)
+0
+5.5
+V
+fPWM
+Applied PWM signal (INHx, INLx)
+0
+200(1)
+kHz
+IGATE_HS
+High-side average gate drive current (GHx)
+0
+25(1)
+mA
+IGATE_LS
+Low-side average gate drive current (GLx)
+0
+25(1)
+mA
+IDVDD
+External load current (DVDD)
+0
+30(1)
+mA
+VVREF
+Current sense amplifier power supply input and reference (VREF)
+3
+5.5
+V
+ISO
+Current sense amplifier output current (SOx)
+0
+5
+mA
+VOD
+Open drain pin pullup voltage (nFAULT, SDO)
+0
+5.5
+V
+IOD
+Open drain pin output current (nFAULT, SDO)
+0
+5
+mA
+BUCK REGULATOR
+VVIN
+Power supply voltage (VIN)
+4
+60
+V
+VnSHDN
+Shutdown control input voltage (nSHDN)
+0
+60
+V
+DRV832x
+TA
+Operating ambient temperature
+–40
+125
+°C
+(1)
+Power dissipation and thermal limits must be observed
+7.4 Thermal Information
+THERMAL METRIC(1)
+DRV832x
+UNIT
+RTV 
+(WQFN)
+RHA 
+(VQFN)
+RTA 
+(WQFN)
+RGZ 
+(VQFN)
+32 PINS
+40 PINS
+40 PINS
+48 PINS
+RθJA
+Junction-to-ambient thermal resistance
+32.9
+30.1
+32.1
+26.6
+°C/W
+RθJC(top)
+Junction-to-case (top) thermal resistance
+15.8
+16.7
+11
+13.9
+°C/W
+RθJB
+Junction-to-board thermal resistance
+6.8
+9.9
+7.1
+9.2
+°C/W
+ψJT
+Junction-to-top characterization parameter
+0.2
+0.5
+0.1
+0.3
+°C/W
+ψJB
+Junction-to-board characterization parameter
+6.8
+9.9
+7.1
+9.1
+°C/W
+RθJC(bot)
+Junction-to-case (bottom) thermal resistance
+2.1
+2.2
+2.1
+2
+°C/W
+(1)
+For more information about traditional and new thermal metrics, see the Semiconductor and IC Package Thermal Metrics application 
+report.
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+13
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+================ PAGE 14 ================
+
+7.5 Electrical Characteristics
+at TA = –40°C to +125°C, VVM = 6 to 60V (unless otherwise noted)
+PARAMETER
+TEST CONDITIONS
+MIN
+TYP
+MAX
+UNIT
+POWER SUPPLIES (DVDD, VCP, VM)
+IVM
+VM operating supply current
+VVM = 24V, ENABLE = 3.3V, INHx/INLx = 0
+10.5
+14
+mA
+IVMQ
+VM sleep mode supply current
+ENABLE = 0V, VVM = 24V, TA = 25°C
+12
+20
+µA
+ENABLE = 0V, VVM = 24V, TA = 125°C(1)
+50
+tRST (1)
+Reset pulse time
+ENABLE = low period to reset faults
+8
+40
+µs
+tWAKE
+Wake up time
+VVM > VUVLO, ENABLE = 3.3V to outputs ready
+1
+ms
+tSLEEP
+Sleep time
+ENABLE = 0V to device sleep mode
+1
+ms
+VDVDD
+DVDD regulator voltage
+IDVDD = 0 to 30mA
+3
+3.3
+3.6
+V
+VVCP
+VCP operating voltage
+with respect to VM
+VVM = 13V, IVCP = 0 to 25mA
+8.4
+11
+12.5
+V
+VVM = 10V, IVCP = 0 to 20mA
+6.3
+9
+10
+VVM = 8V, IVCP = 0 to 15mA
+5.4
+7
+8
+VVM = 6V, IVCP = 0 to 10mA
+4
+5
+6
+LOGIC-LEVEL INPUTS (CAL, ENABLE, INHx, INLx, nSCS, SCLK, SDI)
+VIL
+Input logic low voltage
+0
+0.8
+V
+VIH
+Input logic high voltage
+1.5
+5.5
+V
+VHYS
+Input logic hysteresis
+100
+mV
+IIL
+Input logic low current
+VVIN = 0V
+–5
+5
+µA
+IIH
+Input logic high current
+VVIN = 5V
+50
+70
+µA
+RPD
+Pulldown resistance
+To AGND
+100
+kΩ
+tPD
+Propagation delay
+INHx/INLx transition to GHx/GLx transition
+150
+ns
+FOUR-LEVEL H/W INPUTS (GAIN, MODE)
+VI1
+Input mode 1 voltage
+Tied to AGND
+0
+V
+VI2
+Input mode 2 voltage
+45kΩ ± 5% tied to AGND
+1.2
+V
+VI3
+Input mode 3 voltage
+Hi-Z
+2
+V
+VI4
+Input mode 4 voltage
+Tied to DVDD
+3.3
+V
+RPU
+Pullup resistance
+Internal pullup to DVDD
+50
+kΩ
+RPD
+Pulldown resistance
+Internal pulldown to AGND
+84
+kΩ
+SEVEN-LEVEL H/W INPUTS (IDRIVE, VDS)
+VI1
+Input mode 1 voltage
+Tied to AGND
+0
+V
+VI2
+Input mode 2 voltage
+18kΩ ± 5% tied to AGND
+0.5
+V
+VI3
+Input mode 3 voltage
+75kΩ ± 5% tied to AGND
+1.1
+V
+VI4
+Input mode 4 voltage
+Hi-Z
+1.65
+V
+VI5
+Input mode 5 voltage
+75kΩ ± 5% tied to DVDD
+2.2
+V
+VI6
+Input mode 6 voltage
+18kΩ ± 5% tied to DVDD
+2.8
+V
+VI7
+Input mode 7 voltage
+Tied to DVDD
+3.3
+V
+RPU
+Pullup resistance
+Internal pullup to DVDD
+73
+kΩ
+RPD
+Pulldown resistance
+Internal pulldown to AGND
+73
+kΩ
+OPEN DRAIN OUTPUTS (nFAULT, SDO)
+VOL
+Output logic low voltage
+IO = 5mA
+0.1
+V
+IOZ
+Output high impedance leakage
+VO = 5V
+–2
+2
+µA
+GATE DRIVERS (GHx, GLx)
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+14
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+================ PAGE 15 ================
+
+7.5 Electrical Characteristics (continued)
+at TA = –40°C to +125°C, VVM = 6 to 60V (unless otherwise noted)
+PARAMETER
+TEST CONDITIONS
+MIN
+TYP
+MAX
+UNIT
+VGSH (1)
+High-side gate drive voltage
+with respect to SHx
+VVM = 13V, IVCP = 0 to 25mA
+8.4
+11
+12.5
+V
+VVM = 10V, IVCP = 0 to 20mA
+6.3
+9
+10
+VVM = 8V, IVCP = 0 to 15mA
+5.4
+7
+8
+VVM = 6V, IVCP = 0 to 10mA
+4
+5
+6
+VGSL (1)
+Low-side gate drive voltage
+with respect to PGND
+VVM = 12V, IVGLS = 0 to 25mA
+9
+11
+12
+V
+VVM = 10V, IVGLS = 0 to 20mA
+7.5
+9
+10
+VVM = 8V, IVGLS = 0 to 15mA
+5.5
+7
+8
+VVM = 6V, IVGLS = 0 to 10mA
+4
+5
+6
+tDEAD
+Gate drive
+dead time
+SPI Device
+DEAD_TIME = 00b
+50
+ns
+DEAD_TIME = 01b
+100
+DEAD_TIME = 10b
+200
+DEAD_TIME = 11b
+400
+H/W Device
+100
+tDRIVE
+Peak current
+gate drive time
+SPI Device
+TDRIVE = 00b
+500
+ns
+TDRIVE = 01b
+1000
+TDRIVE = 10b
+2000
+TDRIVE = 11b
+4000
+H/W Device
+4000
+IDRIVEP
+Peak source
+gate current
+SPI Device
+IDRIVEP_HS or IDRIVEP_LS = 0000b
+10
+mA
+IDRIVEP_HS or IDRIVEP_LS = 0001b
+30
+IDRIVEP_HS or IDRIVEP_LS = 0010b
+60
+IDRIVEP_HS or IDRIVEP_LS = 0011b
+80
+IDRIVEP_HS or IDRIVEP_LS = 0100b
+120
+IDRIVEP_HS or IDRIVEP_LS = 0101b
+140
+IDRIVEP_HS or IDRIVEP_LS = 0110b
+170
+IDRIVEP_HS or IDRIVEP_LS = 0111b
+190
+IDRIVEP_HS or IDRIVEP_LS = 1000b
+260
+IDRIVEP_HS or IDRIVEP_LS = 1001b
+330
+IDRIVEP_HS or IDRIVEP_LS = 1010b
+370
+IDRIVEP_HS or IDRIVEP_LS = 1011b
+440
+IDRIVEP_HS or IDRIVEP_LS = 1100b
+570
+IDRIVEP_HS or IDRIVEP_LS = 1101b
+680
+IDRIVEP_HS or IDRIVEP_LS = 1110b
+820
+IDRIVEP_HS or IDRIVEP_LS = 1111b
+1000
+H/W Device
+IDRIVE = Tied to AGND
+10
+IDRIVE = 18kΩ ± 5% tied to AGND
+30
+IDRIVE = 75kΩ ± 5% tied to AGND
+60
+IDRIVE = Hi-Z
+120
+IDRIVE = 75kΩ ± 5% tied to DVDD
+260
+IDRIVE = 18kΩ ± 5% tied to DVDD
+570
+IDRIVE = Tied to DVDD
+1000
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+15
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+================ PAGE 16 ================
+
+7.5 Electrical Characteristics (continued)
+at TA = –40°C to +125°C, VVM = 6 to 60V (unless otherwise noted)
+PARAMETER
+TEST CONDITIONS
+MIN
+TYP
+MAX
+UNIT
+IDRIVEN
+Peak sink
+gate current
+SPI Device
+IDRIVEN_HS or IDRIVEN_LS = 0000b
+20
+mA
+IDRIVEN_HS or IDRIVEN_LS = 0001b
+60
+IDRIVEN_HS or IDRIVEN_LS = 0010b
+120
+IDRIVEN_HS or IDRIVEN_LS = 0011b
+160
+IDRIVEN_HS or IDRIVEN_LS = 0100b
+240
+IDRIVEN_HS or IDRIVEN_LS = 0101b
+280
+IDRIVEN_HS or IDRIVEN_LS = 0110b
+340
+IDRIVEN_HS or IDRIVEN_LS = 0111b
+380
+IDRIVEN_HS or IDRIVEN_LS = 1000b
+520
+IDRIVEN_HS or IDRIVEN_LS = 1001b
+660
+IDRIVEN_HS or IDRIVEN_LS = 1010b
+740
+IDRIVEN_HS or IDRIVEN_LS = 1011b
+880
+IDRIVEN_HS or IDRIVEN_LS = 1100b
+1140
+IDRIVEN_HS or IDRIVEN_LS = 1101b
+1360
+IDRIVEN_HS or IDRIVEN_LS = 1110b
+1640
+IDRIVEN_HS or IDRIVEN_LS = 1111b
+2000
+H/W Device
+IDRIVE = Tied to AGND
+20
+IDRIVE = 18kΩ ± 5% tied to AGND
+60
+IDRIVE = 75kΩ ± 5% tied to AGND
+120
+IDRIVE = Hi-Z
+240
+IDRIVE = 75kΩ ± 5% tied to DVDD
+520
+IDRIVE = 18kΩ ± 5% tied to DVDD
+1140
+IDRIVE = Tied to DVDD
+2000
+IHOLD
+Gate holding current
+Source current after tDRIVE
+10
+mA
+Sink current after tDRIVE
+50
+ISTRONG
+Gate strong pulldown current
+GHx to SHx and GLx to PGND
+2
+A
+ROFF
+Gate hold off resistor
+GHx to SHx
+480
+kΩ
+GLx to PGND
+150
+CURRENT SENSE AMPLIFIER (SNx, SOx, SPx, VREF)
+GCSA
+Amplifier gain
+SPI Device
+CSA_GAIN = 00b
+4.85
+5
+5.15
+V/V
+CSA_GAIN = 01b
+9.7
+10
+10.3
+CSA_GAIN = 10b
+19.4
+20
+20.6
+CSA_GAIN = 11b
+38.8
+40
+41.2
+H/W Device
+GAIN = Tied to AGND
+4.85
+5
+5.15
+GAIN = 47kΩ ± 5% tied to AGND
+9.7
+10
+10.3
+GAIN = Hi-Z
+19.4
+20
+20.6
+GAIN = Tied to DVDD
+38.8
+40
+41.2
+tSET (1)
+Settling time to ±1%
+VO_STEP = 0.5V, GCSA = 5V/V
+150
+ns
+VO_STEP = 0.5V, GCSA = 10V/V
+300
+VO_STEP = 0.5V, GCSA = 20V/V
+600
+VO_STEP = 0.5V, GCSA = 40V/V
+1200
+VCOM
+Common mode input range
+–0.15
+0.15
+V
+VDIFF
+Differential mode input range
+–0.3
+0.3
+V
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+www.ti.com
+16
+Submit Document Feedback
+Copyright © 2026 Texas Instruments Incorporated
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+
+
+================ PAGE 17 ================
+
+7.5 Electrical Characteristics (continued)
+at TA = –40°C to +125°C, VVM = 6 to 60V (unless otherwise noted)
+PARAMETER
+TEST CONDITIONS
+MIN
+TYP
+MAX
+UNIT
+VOFF
+Input offset error
+VSP = VSN = 0V, CAL = 3.3 , VREF = 3.3V
+–4
+4
+mV
+VDRIFT (1)
+Drift offset
+VSP = VSN = 0V
+10
+µV/°C
+VLINEAR
+SOx output voltage linear range
+0.25
+VVREF 
+– 0.25
+V
+VBIAS
+SOx output voltage 
+bias
+SPI Device
+VSP = VSN = 0V, CAL = 3.3V, VREF_DIV = 0b
+VVREF – 0.3
+V
+VSP = VSN = 0V, CAL = 3.3 , VREF_DIV = 1b
+VVREF / 2
+H/W Device
+VSP = VSN = 0V, CAL = 3.3V
+VVREF / 2
+IBIAS
+SPx/SNx input bias current
+VREF_DIV = 1b
+100
+µA
+VSLEW (1)
+SOx output slew rate
+60pF load
+10
+V/µs
+IVREF
+VREF input current
+VVREF = 5V
+2
+3
+mA
+UGB(1)
+Unity gain bandwidth
+60pF load
+10
+MHz
+PROTECTION CIRCUITS
+VUVLO
+VM undervoltage lockout
+VM falling, UVLO report
+5.4
+5.6
+5.8
+V
+VM rising, UVLO recovery
+5.6
+5.8
+6
+VUVLO_HYS
+VM undervoltage hysteresis
+Rising to falling threshold
+200
+mV
+tUVLO_DEG
+VM undervoltage deglitch time
+VM falling, UVLO report
+10
+µs
+VCPUV
+Charge pump undervoltage 
+lockout
+VCP falling, CPUV report
+VVM + 2.8
+V
+VGS_CLAMP
+High-side gate clamp
+Positive clamping voltage
+15
+16.5
+18
+V
+Negative clamping voltage
+–0.7
+VVDS_OCP
+VDS overcurrent
+trip voltage
+SPI Device
+VDS_LVL = 0000b
+0.06
+V
+VDS_LVL = 0001b
+0.13
+VDS_LVL = 0010b
+0.2
+VDS_LVL = 0011b
+0.26
+VDS_LVL = 0100b
+0.31
+VDS_LVL = 0101b
+0.45
+VDS_LVL = 0110b
+0.53
+VDS_LVL = 0111b
+0.6
+VDS_LVL = 1000b
+0.68
+VDS_LVL = 1001b
+0.75
+VDS_LVL = 1010b
+0.94
+VDS_LVL = 1011b
+1.13
+VDS_LVL = 1100b
+1.3
+VDS_LVL = 1101b
+1.5
+VDS_LVL = 1110b
+1.7
+VDS_LVL = 1111b
+1.88
+H/W Device
+VDS = Tied to AGND
+0.06
+VDS = 18kΩ ± 5% tied to AGND
+0.13
+VDS = 75kΩ ± 5% tied to AGND
+0.26
+VDS = Hi-Z
+0.6
+VDS = 75kΩ ± 5% tied to DVDD
+1.13
+VDS = 18kΩ ± 5% tied to DVDD
+1.88
+VDS = Tied to DVDD
+Disabled
+www.ti.com
+DRV8320, DRV8320R, DRV8323, DRV8323R
+SLVSDJ3D – FEBRUARY 2017 – REVISED MARCH 2022
+Copyright © 2026 Texas Instruments Incorporated
+Submit Document Feedback
+17
+Product Folder Links: DRV8320 DRV8320R DRV8323 DRV8323R
+

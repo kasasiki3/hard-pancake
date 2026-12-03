@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1203\work_layout_power\th\thermal_cu.py", line 249, in <module>
+    sc, labels, rec, cw = run(key, ta, tend)
+                          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\naota\Documents\hard pancakes motor driver\固いパンケーキ\review\r1203\work_layout_power\th\thermal_cu.py", line 241, in run
+    rec = T5.transient(bd, power, t_end, probes, dts=((1e-4, 1e-3), (1e-3, .05), (.01, 1), (.05, 10), (.5, 120), (5, 1e9)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users/naota/Documents/hard pancakes motor driver/固いパンケーキ\sim\thermal_50A.py", line 155, in transient
+    lu = spl.splu((bd.G + sp.diags(bd.C / dt)).tocsc(), permc_spec="MMD_AT_PLUS_A", options=dict(SymmetricMode=True))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\naota\AppData\Local\Programs\Python\Python312\Lib\site-packages\scipy\sparse\linalg\_dsolve\linsolve.py", line 444, in splu
+    return _superlu.gstrf(N, A.nnz, A.data, indices, indptr,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: SUPERLU_MALLOC fails for buf in intCalloc() at line 173 in file ../scipy/sparse/linalg/_dsolve/SuperLU/SRC/memory.c
+
