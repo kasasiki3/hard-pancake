@@ -48,7 +48,7 @@
 | **マイコン**    | STM32G474CBT6（LQFP-48、Flash 128KB）                                                    | Cortex-M4F 170MHz、FDCAN、ADC×5、OPAMP、COMP、DAC。外部水晶 **16MHz**                        |
 | **ゲートドライバ** | DRV8323RHRGZR                                                                         | 6x PWM、IDRIVE 60/120mA（R7=75kΩ）、VDS 監視 0.26V（R8=75kΩ）、CSA 20 倍（GAIN 開放）、5V 0.6A 降圧内蔵                |
 | **パワー FET** | NTMFS5C628NLT1G × 7（onsemi 純正指定）                                                      | 60V / RDS(on) max 2.4mΩ。相用 6 個（Q1〜Q6）＋ 逆接保護 1 個（Q7）                                        |
-| **通信**      | 絶縁 CAN-FD 1ch（ISO1044BD、最大 5Mbps）                                                    | RJ45 × 2 デイジーチェーン。**バス側（マザボ）から 4-5 番へ 12V 供給必須**                                           |
+| **通信**      | 絶縁 CAN-FD 1ch（3PEAK TPT71044-SOAR、最大 5Mbps）                                                    | RJ45 × 2 デイジーチェーン。**バス側（マザボ）から 4-5 番へ 12V 供給必須**                                           |
 | **電流検出**    | 3 相ローサイドシャント 1mΩ ＋ 内蔵 CSA（20 倍）                                                       | 出力 `1.65V - 20mV/A`（±約 70A）。ゼロ点は CAL（PB1）で較正                                               |
 | **電圧検出**    | VBUS 分圧（100kΩ / 5.6kΩ、約 62V FS、1nF）                                                   | ADC ＋ COMP3（PA0）→ TIM1 ブレークで過電圧遮断（28〜30V 目安）                                               |
 | **温度検出**    | 各相 10kΩ NTC（TH1〜TH3）＋ 100nF                                                           | 各相の高側・低側 FET 間に配置（TH1=C 相 PB11、TH2=A 相 PA2、TH3=B 相 PA3）                                    |
@@ -147,7 +147,7 @@ flowchart LR
 
     subgraph ISO["絶縁 CAN 島 (GND_ISO)"]
         RJ45["RJ45 x2 (J8/J9): 1-2 CAN1 / 3-6 CAN2 / 4-5 12V / 7-8 GND_ISO"] -->|"12V"| L78["L78M05 (U10): CAN側 5V生成"]
-        RJ45 <-->|"JP3/JP4切替 / JP1/JP2終端"| ISO1044["ISO1044BD (U6): 絶縁 CAN-FD 5Mbps"]
+        RJ45 <-->|"JP3/JP4切替 / JP1/JP2終端"| ISO1044["TPT71044 (U6): 絶縁 CAN-FD 5Mbps"]
         L78 -->|"+5V_ISO"| ISO1044
     end
 
@@ -225,7 +225,7 @@ ST-Link V2 互換品（10 ピンの側面に `1 RST / 2 SWDIO / 3・4 GND / 5 SW
 
 > [!IMPORTANT]
 > 4. **CAN を動かすには RJ45 の 4-5 番に 12V が必要**  
->    ISO1044BD は絶縁電源を持たないため、マザボ側から 12V を流さないと CAN が通信できません。机上で USB-CAN アダプタと単体テストする際も 12V 給電が必要です。
+>    TPT71044 は絶縁電源を持たないため、マザボ側から 12V を流さないと CAN が通信できません。机上で USB-CAN アダプタと単体テストする際も 12V 給電が必要です。
 > 5. **裏面に放熱シートを貼る場合は必ず絶縁品を使う**  
 >    裏面には部品がありませんが、パワー段の銅箔は VBUS / 相 / GND / BATT- に分かれています。また下端（y=63〜70mm）にモーターパッドのリードが出るため、ヒートシンクは **y=50〜62mm の帯（約 51 × 12 mm）** に収めてください。
 
@@ -251,7 +251,7 @@ ST-Link V2 互換品（10 ピンの側面に `1 RST / 2 SWDIO / 3・4 GND / 5 SW
 | **温度検出 (NTC)**     | PA2           | `NTC_A`（TH2・A 相）      | ADC1\_IN3（10kΩ 分圧 + 100nF）                 |
 |                    | PA3           | `NTC_B`（TH3・B 相）      | ADC1\_IN4（同上）                              |
 |                    | PB11          | `NTC_SENSE`（TH1・C 相）  | ADC12\_IN14（Slow・同上、G474 は TT\_a）          |
-| **CAN-FD**         | PA11 / PA12   | `FDCAN1_RX` / `TX`    | AF9 → ISO1044BD (U6)                      |
+| **CAN-FD**         | PA11 / PA12   | `FDCAN1_RX` / `TX`    | AF9 → TPT71044 (U6)                       |
 | **エンコーダ 1 (3.3V)** | PB6 & PB4     | ENC1 A / DO           | TIM4\_CH1 (AF2) & SPI3\_MISO (AF6) ※`UCPD1_DBDIS=1`・未使用側 Analog 必須 |
 |                    | PB7 & PB3     | ENC1 B / CLK          | TIM4\_CH2 (AF2) & SPI3\_SCK (AF6) ※SWO 無効・未使用側 Analog 必須 |
 |                    | PB5           | ENC1 Z / CSN          | GPIO ※SSI 時は起動直後に High 出力（外部 PU なし）      |
@@ -349,7 +349,7 @@ ST-Link V2 互換品（10 ピンの側面に `1 RST / 2 SWDIO / 3・4 GND / 5 SW
 - **PCBA 指定**：片面（表面）のみ。表面実装部品 131 個はすべて JLC 実装、コネクタ 6 個＋ピンヘッダ 4 個は手はんだ（`pancake_bom_hand.csv`）。
 - **発注プレビューでの必確認事項**：
   - **Q1〜Q7（FET）のリード（1〜4 番）がパッドに乗っているか**（JLC の原点ずれ 0.936mm を `export_jlc.py` で補正済み）
-  - **D1（SMBJ30A）・C1〜C3（電解）・D3（SS16）・D7〜D9（RB160M-30）・U6（ISO1044）・U10（L78M05）の向き・極性**
+  - **D1（SMBJ30A）・C1〜C3（電解）・D3（SS16）・D7〜D9（RB160M-30）・U6（TPT71044）・U10（L78M05）の向き・極性**
 
 ### 試作基板が届いたら（安全な立ち上げ 5 ステップ）
 
@@ -407,6 +407,10 @@ ST-Link V2 互換品（10 ピンの側面に `1 RST / 2 SWDIO / 3・4 GND / 5 SW
 <details class="orca-details">
 <summary>開発ログ・設計変更の詳細履歴（2026-11-22 〜 2026-12-02）を開く</summary>
 
+- **2026-12-04（絶縁 CAN を TPT71044 に）**
+  - U6 を TI ISO1044BD（SOIC-8 狭幅、C2878198）→ 3PEAK TPT71044-SOAR（WSOP-8 幅広、C37730598、拡張部品）へ変更。ISO1044BD は JLC・LCSC とも在庫 3 個で 5 枚の実装に足りず、日本でも入手しにくいため。TPT71044 は JLC に 1804 個、CAN FD 5Mbps、VCCA 2.25〜5.5V（+3V3 のまま）、VCCB 4.5〜5.5V（L78M05 の 5V のまま）、絶縁 5kVrms（データシート `datasheet/TPT71044(絶縁CANトランシーバ).pdf` Rev.A.3 で確認）。
+  - ピン配置が ISO1044 と違う（1 VCCA・2 TXD・3 RXD・4 GNDA は同じ、5 GNDB・6 CANL・7 CANH・8 VCCB）。回路図の記号を `pancake:TPT71044` にして番号を付け直した。
+  - 基板（`tools/swap_u6_tpt71044.py`）：フットプリントを `SOIC-8_7.5x5.85mm_P1.27mm` にし、中心を (31.4,14.0)→(31.0,14.0)（絶縁の隙間 x=29.6〜33.2 は本体の下）。CANL は外側から JP2 へ・本体の下（絶縁側）を通って D6.2 へ、CANH は外側を x=23.35 で下りて D6.1→JP3 の線に合流。C42 を 8 番の左下、C40 を 4 番の右、C39 を 1 番の下へ移した。DRC はエラー・未接続・回路図不一致 0。部品の外形枠（コートヤード）の重なりが U6・C39・C40・C42・D6・C14 のあいだで 7 件増えたが、部品本体どうしは 0.3mm 以上離れている。CPL の回転補正は 0°（`jlc_rotation.py`、誤差 0.03mm）。
 - **2026-12-04（SWD を 2×5 ボックスヘッダに）**
   - J7 を JST PH 5 ピン（変換ケーブルが要り、抜き差ししにくい）→ XFCN BH254V-10P（C492442、2×5 ボックスヘッダ、手はんだ）。並びは手持ちの ST-Link V2 互換品（1 RST, 2 SWDIO, 3・4 GND, 5 SWIM, 6 SWCLK, 7・8 3.3V, 9・10 5V）と同じにして、フラットケーブル 1 本でつなぐ。基板側は 5・7・8 番を未接続（`tools/swd_boxheader_sch.py`）。
   - 基板（`tools/swd_boxheader_pcb.py`）：J7 は上端に横置き（270°、1 番 (76.41, 3.13)、本体 x=61.1〜81.6・y=−0.1〜8.9。R5・R6 とコートヤードを重ねないため本体が 0.1mm 基板の外へ出る）。場所を空けるため SW1 を (75.65, 14.6) へ、D4・D5・R20 を 0.8mm 下げ、R19 を (72.2, 11.2) へ移した。SWD_5V は F.Cu で 10 番へ、SWDIO は B.Cu でピンの 2 列の間を通して左へ、SWCLK は B.Cu で下へ、NRST は B.Cu で右から下りて y=12.1 を西へ（SW1 へはビア (71.6, 12.1)）。ライブラリのシルクの上の辺と 1 番の三角は基板の外に出るので消し、表の 1 番の印と裏のピン名を足した。DRC は既知の 17 件と J7 のライブラリ差分（シルクを削ったため）のみ（未接続 0・回路図不一致 0）。

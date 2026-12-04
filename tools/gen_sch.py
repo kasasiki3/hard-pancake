@@ -255,9 +255,10 @@ MCU_RIGHT = {0: _io("8", "PA0"), 1: _io("9", "PA1"), 2: _io("15", "PA7"), 3: _io
 # 2026-11-29 CA-IS2062A（LGA-16、JLCのエコノミーPCBAで載らない・LCSCで単体販売なし）→ TI ISO1044BDR（SOIC-8、CAN FD 5Mbps、C2878225）。2026-12-03 JLCの棚のリール品が2個になったので同じチップのチューブ品 ISO1044BD（C2878198）へ。
 # 絶縁電源は内蔵しないので、CAN側の5VはRJ45の4-5番の12V（バスから来る）をL78M05で落として作る
 U6_LEFT = {0: ("3", "RXD", "output"), 1: ("2", "TXD", "input"),
-           8: ("1", "VCC1", "power_in"), 12: ("4", "GND1", "power_in")}
-U6_RIGHT = {0: ("6", "CANH", "bidirectional"), 1: ("5", "CANL", "bidirectional"),
-            4: ("8", "VCC2", "power_in"), 12: ("7", "GND2", "power_in")}
+           8: ("1", "VCCA", "power_in"), 12: ("4", "GNDA", "power_in")}
+# 2026-12-04 ISO1044BD が在庫3個で足りず 3PEAK TPT71044-SOAR（WSOP-8 幅広、C37730598）へ。バス側のピン番号が違う（5 GNDB・6 CANL・7 CANH・8 VCCB）
+U6_RIGHT = {0: ("7", "CANH", "bidirectional"), 1: ("6", "CANL", "bidirectional"),
+            4: ("8", "VCCB", "power_in"), 12: ("5", "GNDB", "power_in")}
 
 
 def ic_row(left, right, y, i):
@@ -272,7 +273,7 @@ CUSTOM = {
     "RT9013-33": make_ic("RT9013-33", "U", [
         ("1", "VIN", "power_in"), ("3", "EN", "input"), ("2", "GND", "power_in")], [
         ("5", "VOUT", "power_out"), ("4", "NC", "no_connect")]),
-    "ISO1044": make_ic("ISO1044", "U", _rows(U6_LEFT), _rows(U6_RIGHT), 25.4),
+    "TPT71044": make_ic("TPT71044", "U", _rows(U6_LEFT), _rows(U6_RIGHT), 25.4),
     "STM32G474CBT6": make_ic("STM32G474CBT6", "U", _rows(MCU_LEFT), _rows(MCU_RIGHT), 20.32),
     "GND_ISO": make_gnd_iso,
 }
@@ -287,7 +288,7 @@ FP = {
     "C1210": "Capacitor_SMD:C_1210_3225Metric", "CP10": "Capacitor_SMD:CP_Elec_10x10.5",
     "SMB": "Diode_SMD:D_SMB", "SMA": "Diode_SMD:D_SMA", "LED0603": "LED_SMD:LED_0603_1608Metric",
     "SOT23": "Package_TO_SOT_SMD:SOT-23", "SOT23-5": "Package_TO_SOT_SMD:SOT-23-5",
-    "SOT23-6": "Package_TO_SOT_SMD:SOT-23-6", "SOIC8": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+    "SOT23-6": "Package_TO_SOT_SMD:SOT-23-6", "SOIC8": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "SOIC8W": "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm",
     "XTAL3225": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
 }
 
@@ -310,7 +311,7 @@ LCSC = {
     ("XT60PW-M", None): "C98732", ("RT9013-33GB", None): "C47773", ("ESDCAN24-2BLY", None): "C246766",
     ("エンコーダ1", None): "C225449", ("エンコーダ2", None): "C225449", ("SWD", None): "C157993",
     ("RJ45", None): "C-00159", ("STM32G474CBT6", None): "C730123", ("SRV05-4", None): "C85364",
-    ("ISO1044BD", None): "C2878198", ("L78M05ABDT-TR", None): "C58069", ("16MHz", None): "C13738", ("2.2uF 100V", None): "C5449052",
+    ("TPT71044-SOAR", None): "C37730598", ("L78M05ABDT-TR", None): "C58069", ("16MHz", None): "C13738", ("2.2uF 100V", None): "C5449052",
     ("SS16", None): "C18199176", ("22uH", None): "C83454", ("NTMFS5C628NLT1G", None): "C145537",
     ("1m", None): "C459678",    # 2026-12-03 0.5mΩ RLM25FEGMR50M(C710260) → 1mΩ RLP25FEGR001（3W ±50ppm、同じTA-I、推奨ランドは0.5mΩと同じ3.1×4.0mm・間1.3mm）
     ("10k NTC", None): "C13564", ("DRV8323RHRGZR", None): "C543035",
@@ -599,9 +600,9 @@ comp(M, "SW", "Switch:SW_Push", "RESET", {"1": "NRST", "2": "GND"}, (114.3, my(4
 block("絶縁CAN: トランシーバ・保護・スプリット終端・RJ45×2の数珠つなぎ (U6の右側はGND_ISOの島)")
 U6_X = 261.62
 U6_Y = my(22) - ic_row(U6_LEFT, U6_RIGHT, 0, 0)
-comp(M, "U", "pancake:ISO1044", "ISO1044BD",
+comp(M, "U", "pancake:TPT71044", "TPT71044-SOAR",
      {"3": "CAN_RX", "2": "CAN_TX", "1": "+3V3", "4": "GND",
-      "6": "CANH", "5": "CANL", "8": "VISO", "7": "GND_ISO"}, (U6_X, U6_Y), fp="SOIC8")
+      "7": "CANH", "6": "CANL", "8": "VISO", "5": "GND_ISO"}, (U6_X, U6_Y), fp="SOIC8W")
 # 2026-11-29 C38（+5Vの10µF、CA-IS2062AのVDDP用）はISO1044で+5Vを使わなくなったので欠番。C39は+5V→VCC1(+3V3)の100nF
 _counts["C"] += 1
 C(M, "100nF", "+3V3", "GND", (246.38, my(44)))

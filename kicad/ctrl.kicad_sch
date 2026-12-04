@@ -3951,7 +3951,7 @@
 				)
 			)
 		)
-		(symbol "pancake:ISO1044"
+		(symbol "pancake:TPT71044"
 			(pin_names
 				(offset 1.016)
 			)
@@ -3966,7 +3966,7 @@
 					)
 				)
 			)
-			(property "Value" "ISO1044"
+			(property "Value" "TPT71044"
 				(at 0 -22.86 0)
 				(effects
 					(font
@@ -4001,7 +4001,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "ISO1044_0_1"
+			(symbol "TPT71044_0_1"
 				(rectangle
 					(start -12.7 17.78)
 					(end 12.7 -20.32)
@@ -4014,7 +4014,7 @@
 					)
 				)
 			)
-			(symbol "ISO1044_1_1"
+			(symbol "TPT71044_1_1"
 				(pin output line
 					(at -17.78 15.24 0)
 					(length 5.08)
@@ -4054,7 +4054,7 @@
 				(pin power_in line
 					(at -17.78 -5.08 0)
 					(length 5.08)
-					(name "VCC1"
+					(name "VCCA"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4072,7 +4072,7 @@
 				(pin power_in line
 					(at -17.78 -15.24 0)
 					(length 5.08)
-					(name "GND1"
+					(name "GNDA"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4097,7 +4097,7 @@
 							)
 						)
 					)
-					(number "6"
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4115,7 +4115,7 @@
 							)
 						)
 					)
-					(number "5"
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4126,7 +4126,7 @@
 				(pin power_in line
 					(at 17.78 5.08 180)
 					(length 5.08)
-					(name "VCC2"
+					(name "VCCB"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4144,14 +4144,14 @@
 				(pin power_in line
 					(at 17.78 -15.24 180)
 					(length 5.08)
-					(name "GND2"
+					(name "GNDB"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "7"
+					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -10617,7 +10617,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pancake:ISO1044")
+		(lib_id "pancake:TPT71044")
 		(at 261.62 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10634,7 +10634,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "ISO1044BD"
+		(property "Value" "TPT71044-SOAR"
 			(at 279.4 102.14 0)
 			(effects
 				(font
@@ -10643,7 +10643,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+		(property "Footprint" "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm"
 			(at 261.62 121.92 0)
 			(effects
 				(font
@@ -10661,7 +10661,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C2878198"
+		(property "LCSC" "C37730598"
 			(at 261.62 121.92 0)
 			(effects
 				(font

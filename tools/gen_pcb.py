@@ -200,7 +200,7 @@ PLACE = {
     "R18": (61.9, 25.4, 90),
     "C37": (67.0, 26.4, -90),
     "R17": (57, 27.4, 0),
-    "U6": (31.4, 14.0, -180),
+    "U6": (31.0, 14.0, -180),    # 2026-12-04 TPT71044（WSOP-8 幅広）にして 31.4→31.0。配線とまわりの部品は tools/swap_u6_tpt71044.py
     # 2026-11-29 U6をCA-IS2062A（LGA）→ISO1044BDR（SOIC-8、同じ中心・180°で1〜4番がマイコン側）。C38は欠番、C39・C40はVCC1(+3V3)
     "C39": (35.6, 15.3, 90),     # VCC1（1番、y=15.9）のすぐ横
     "C40": (37.0, 12.8, 90),
@@ -830,9 +830,9 @@ def place():
     # 裏面シルク: 性能・IN/OUT・ピン配置（FETの放熱シート領域 x=14..65, y=50..66 を避けた空きに配置。2026-11-29）
     text("PANCAKE ESC V1", 80.2, 51.8, .95, B_Cu)
     for i, ln in enumerate(("3PH BLDC / DC DRV", "IN: 10-25.2V (3-6S)", "OUT: 40A pk / 13A cont",
-                            "PWM: 20-40kHz (6x)", "CSA: 1mR x20 +-70A", "MCU: STM32G474 170MHz"):
+                            "PWM: 20-40kHz (6x)", "CSA: 1mR x20 +-70A", "MCU: STM32G474 170MHz")):
         text(ln, 80.2, 53.7 + 1.55 * i, .8, B_Cu)
-    for i, ln in enumerate(("DRV8323RH 60/120mA", "VDS OCP: 0.26V 4us", "PROTECT: I2t + NTC", "CAN ISO: ISO1044")):
+    for i, ln in enumerate(("DRV8323RH 60/120mA", "VDS OCP: 0.26V 4us", "PROTECT: I2t + NTC", "CAN ISO: TPT71044")):    # 2026-12-04 U6 を TPT71044 へ（tools/swap_u6_tpt71044.py）
         text(ln, 39.0, 2.5 + 1.6 * i, .8, B_Cu)
     for i, ln in enumerate(("CAN-FD IN/OUT (ISO)", "MAX 5Mbps", "1-2:CAN1 3-6:CAN2", "4-5:12V  7-8:GND")):
         text(ln, 19.5, 2.5 + 1.6 * i, .8, B_Cu)
