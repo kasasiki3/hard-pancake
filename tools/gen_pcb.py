@@ -821,16 +821,16 @@ def place():
     text("RESET", 79.9, 7.9, .8)
     text("1", 77.2, 10.9, .8)
     text("2", 81.0, 10.9, .8)
-    text("HARD PANCAKE r1", 25.3, 28.9, .9)
+    text("PANCAKE ESC V1", 25.3, 28.9, .9)
     text("CAN", 17.7, 33.6, .9)
     text("ISOLATED", 27.0, 9.6, .8)
     # SOA〜SOC（電流のアンプ出力）は2.6mm間隔なので1.0mmの文字では3文字が重なる。IA〜ICにする（2026-12-01）
     for i, t in enumerate(("IA", "IB", "IC", "FLT", "DVD", "GND")):
         text(t, 54.6 + 2.6 * i, 27.7 if i == 4 else 30.75, .8)    # IA〜FLT・GNDはTPの下（上はR17と重なる）、DVDは上（GNDを上に書くとDVDとC37・R38にかかる）
     # 裏面シルク: 性能・IN/OUT・ピン配置（FETの放熱シート領域 x=14..65, y=50..66 を避けた空きに配置。2026-11-29）
-    text("HARD PANCAKE r1", 80.2, 51.8, .95, B_Cu)
-    for i, ln in enumerate(("3PH BLDC / DC DRV", "IN: 10-25.2V (3-6S)", "OUT: 50A pk / 6A cont",
-                            "PWM: 20-40kHz (6x)", "CSA: 0.5mR x40 +-70A", "MCU: STM32G474 170MHz", "EXT 30A FUSE REQ")):
+    text("PANCAKE ESC V1", 80.2, 51.8, .95, B_Cu)
+    for i, ln in enumerate(("3PH BLDC / DC DRV", "IN: 10-25.2V (3-6S)", "OUT: 40A pk / 13A cont",
+                            "PWM: 20-40kHz (6x)", "CSA: 1mR x20 +-70A", "MCU: STM32G474 170MHz"):
         text(ln, 80.2, 53.7 + 1.55 * i, .8, B_Cu)
     for i, ln in enumerate(("DRV8323RH 60/120mA", "VDS OCP: 0.26V 4us", "PROTECT: I2t + NTC", "CAN ISO: ISO1044")):
         text(ln, 39.0, 2.5 + 1.6 * i, .8, B_Cu)

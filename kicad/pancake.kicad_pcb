@@ -38510,7 +38510,7 @@
 			)
 		)
 	)
-	(gr_text "HARD PANCAKE r1"
+	(gr_text "PANCAKE ESC V1"
 		(at 25.3 28.9 0)
 		(layer "F.SilkS")
 		(uuid "24043e1b-08a1-48e3-b456-6c98dc2521a7")
@@ -39307,7 +39307,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "HARD PANCAKE r1"
+	(gr_text "PANCAKE ESC V1"
 		(at 80.2 51.8 0)
 		(layer "B.SilkS")
 		(uuid "f20b0ba7-78b6-4dd8-a44c-37d9cdc7c05f")
@@ -39343,7 +39343,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "OUT: 50A pk / 6A cont"
+	(gr_text "OUT: 40A pk / 13A cont"
 		(at 80.2 56.8 0)
 		(layer "B.SilkS")
 		(uuid "437f6f25-f857-40dd-a216-e12206739d0c")
@@ -39367,7 +39367,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "CSA: 0.5mR x40 +-70A"
+	(gr_text "CSA: 1mR x20 +-70A"
 		(at 80.2 59.9 0)
 		(layer "B.SilkS")
 		(uuid "9da9bdf0-2784-4c4d-aeaa-cbe5f3004abd")
@@ -39383,18 +39383,6 @@
 		(at 80.2 61.45 0)
 		(layer "B.SilkS")
 		(uuid "1be44fdc-044f-4b79-a65b-dbd1c2dfca65")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.16)
-			)
-			(justify mirror)
-		)
-	)
-	(gr_text "EXT 30A FUSE REQ"
-		(at 80.2 63 0)
-		(layer "B.SilkS")
-		(uuid "18761039-42e5-4f96-abb5-86fcf9ec2827")
 		(effects
 			(font
 				(size 1 1)
