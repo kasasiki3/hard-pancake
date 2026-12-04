@@ -785,7 +785,7 @@ def place():
     text("+++", 3.4, 45.6 + DY, .9, B_Cu)
     text("---", 3.4, 52.8 + DY, .9, B_Cu)
     # 1番ピンから順に並べた信号名 (JST XA 6ピン、縦置き、1番ピンが上)。パッドの位置から左に書く。ENC1だけSSIにも使える
-    for ref, nm in (("J5", "ENC1"), ("J6", "ENC2")):
+    for ref, nm in (("J5", "ENC1 3V3"), ("J6", "ENC2 5V")):    # 2026-12-04 電源電圧が違うので表にも書く
         f = b.FindFootprintByReference(ref)
         ps = sorted(f.Pads(), key=lambda p: int(p.GetNumber()))
         for p, t in zip(ps, ("V", "G", "G", "A", "B", "Z")):
